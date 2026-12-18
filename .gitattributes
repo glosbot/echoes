@@ -1,0 +1,8 @@
+# Every file is stored and checked out byte-for-byte: no line-ending conversion.
+# Contracts, manifests and STEP parts in this repository are bound by SHA-256, so a
+# checkout that rewrites line endings would break the hash checks.
+* -text
+*.png binary
+*.jpg binary
+*.step -text -diff
+*.stp -text -diff
