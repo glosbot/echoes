@@ -1,0 +1,99 @@
+(kicad_sch
+	(version 20250114)
+	(generator "fixture")
+	(uuid "00000000-0000-0000-0000-000000000101")
+	(paper "A4")
+	(title_block
+		(title "USB input")
+		(rev "r1.0")
+	)
+	(lib_symbols
+		(symbol "Device:R"
+			(property "Reference" "R"
+				(at 0 0 0)
+			)
+			(symbol "R_1_1"
+				(pin passive line
+					(at 0 3.81 270)
+					(length 1.27)
+					(name "~")
+					(number "1")
+				)
+			)
+		)
+	)
+	(hierarchical_label "VBUS"
+		(shape output)
+		(at 101.6 50.8 0)
+		(uuid "00000000-0000-0000-0000-000000000111")
+	)
+	(hierarchical_label "USB_DP"
+		(shape bidirectional)
+		(at 101.6 55.88 0)
+		(uuid "00000000-0000-0000-0000-000000000112")
+	)
+	(global_label "CC1"
+		(shape passive)
+		(at 76.2 63.5 0)
+		(uuid "00000000-0000-0000-0000-000000000113")
+	)
+	(symbol
+		(lib_id "Connector:USB_C_Receptacle_USB2.0_16P")
+		(at 50.8 55.88 0)
+		(uuid "00000000-0000-0000-0000-000000000121")
+		(property "Reference" "J1"
+			(at 50.8 40 0)
+		)
+		(property "Value" "USB-C 16P"
+			(at 50.8 42 0)
+		)
+		(property "Footprint" "Connector_USB:USB_C_Receptacle_GCT_USB4105"
+			(at 50.8 44 0)
+		)
+		(property "SUPPLIER_PN" "C2765186"
+			(at 50.8 46 0)
+		)
+		(dnp no)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 76.2 68.58 0)
+		(uuid "00000000-0000-0000-0000-000000000122")
+		(property "Reference" "R1"
+			(at 78 68 0)
+		)
+		(property "Value" "5.1k"
+			(at 78 70 0)
+		)
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
+			(at 78 72 0)
+		)
+		(dnp no)
+	)
+	(symbol
+		(lib_id "Device:C")
+		(at 88.9 55.88 0)
+		(uuid "00000000-0000-0000-0000-000000000123")
+		(property "Reference" "C1"
+			(at 90 55 0)
+		)
+		(property "Value" "10uF 25V"
+			(at 90 57 0)
+		)
+		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
+			(at 90 59 0)
+		)
+		(dnp no)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 50.8 76.2 0)
+		(uuid "00000000-0000-0000-0000-000000000124")
+		(property "Reference" "#PWR01"
+			(at 50.8 80 0)
+		)
+		(property "Value" "GND"
+			(at 50.8 78 0)
+		)
+	)
+)

@@ -1,0 +1,709 @@
+{
+ "schema": "echoes.icefinder.led_positions/board revision",
+ "frame": "pendant xy (mm), seen from the Face, 90 deg = top loop; ring ids 0..59 clockwise from 12 o'clock, centre ids 60..77 bottom-up serpentine",
+ "chain": "D101 (id 0) DI <- U104 B (LED_DIN) ... D178 (id 77) DO open",
+ "leds": [
+  {
+   "id": 0,
+   "ref": "D101",
+   "x": -0.0,
+   "y": 29.4,
+   "angle_deg": 90.0,
+   "body_rotation_xy_deg": 90.0,
+   "group": "ring"
+  },
+  {
+   "id": 1,
+   "ref": "D102",
+   "x": 3.0731,
+   "y": 29.2389,
+   "angle_deg": 84.0,
+   "body_rotation_xy_deg": 84.0,
+   "group": "ring"
+  },
+  {
+   "id": 2,
+   "ref": "D103",
+   "x": 6.1126,
+   "y": 28.7576,
+   "angle_deg": 78.0,
+   "body_rotation_xy_deg": 78.0,
+   "group": "ring"
+  },
+  {
+   "id": 3,
+   "ref": "D104",
+   "x": 9.0851,
+   "y": 27.961,
+   "angle_deg": 72.0,
+   "body_rotation_xy_deg": 72.0,
+   "group": "ring"
+  },
+  {
+   "id": 4,
+   "ref": "D105",
+   "x": 11.9581,
+   "y": 26.8582,
+   "angle_deg": 66.0,
+   "body_rotation_xy_deg": 66.0,
+   "group": "ring"
+  },
+  {
+   "id": 5,
+   "ref": "D106",
+   "x": 14.7,
+   "y": 25.4611,
+   "angle_deg": 60.0,
+   "body_rotation_xy_deg": 60.0,
+   "group": "ring"
+  },
+  {
+   "id": 6,
+   "ref": "D107",
+   "x": 17.2808,
+   "y": 23.7851,
+   "angle_deg": 54.0,
+   "body_rotation_xy_deg": 54.0,
+   "group": "ring"
+  },
+  {
+   "id": 7,
+   "ref": "D108",
+   "x": 19.6724,
+   "y": 21.8484,
+   "angle_deg": 48.0,
+   "body_rotation_xy_deg": 48.0,
+   "group": "ring"
+  },
+  {
+   "id": 8,
+   "ref": "D109",
+   "x": 21.8485,
+   "y": 19.6725,
+   "angle_deg": 42.0,
+   "body_rotation_xy_deg": 42.0,
+   "group": "ring"
+  },
+  {
+   "id": 9,
+   "ref": "D110",
+   "x": 23.7851,
+   "y": 17.2808,
+   "angle_deg": 36.0,
+   "body_rotation_xy_deg": 36.0,
+   "group": "ring"
+  },
+  {
+   "id": 10,
+   "ref": "D111",
+   "x": 25.4611,
+   "y": 14.7,
+   "angle_deg": 30.0,
+   "body_rotation_xy_deg": 30.0,
+   "group": "ring"
+  },
+  {
+   "id": 11,
+   "ref": "D112",
+   "x": 26.8582,
+   "y": 11.9581,
+   "angle_deg": 24.0,
+   "body_rotation_xy_deg": 24.0,
+   "group": "ring"
+  },
+  {
+   "id": 12,
+   "ref": "D113",
+   "x": 27.961,
+   "y": 9.0852,
+   "angle_deg": 18.0,
+   "body_rotation_xy_deg": 18.0,
+   "group": "ring"
+  },
+  {
+   "id": 13,
+   "ref": "D114",
+   "x": 28.7576,
+   "y": 6.1125,
+   "angle_deg": 12.0,
+   "body_rotation_xy_deg": 12.0,
+   "group": "ring"
+  },
+  {
+   "id": 14,
+   "ref": "D115",
+   "x": 29.239,
+   "y": 3.0731,
+   "angle_deg": 6.0,
+   "body_rotation_xy_deg": 6.0,
+   "group": "ring"
+  },
+  {
+   "id": 15,
+   "ref": "D116",
+   "x": 29.4,
+   "y": 0.0,
+   "angle_deg": 0.0,
+   "body_rotation_xy_deg": 0.0,
+   "group": "ring"
+  },
+  {
+   "id": 16,
+   "ref": "D117",
+   "x": 29.2389,
+   "y": -3.0731,
+   "angle_deg": 354.0,
+   "body_rotation_xy_deg": 354.0,
+   "group": "ring"
+  },
+  {
+   "id": 17,
+   "ref": "D118",
+   "x": 28.7576,
+   "y": -6.1126,
+   "angle_deg": 348.0,
+   "body_rotation_xy_deg": 348.0,
+   "group": "ring"
+  },
+  {
+   "id": 18,
+   "ref": "D119",
+   "x": 27.961,
+   "y": -9.0851,
+   "angle_deg": 342.0,
+   "body_rotation_xy_deg": 342.0,
+   "group": "ring"
+  },
+  {
+   "id": 19,
+   "ref": "D120",
+   "x": 26.8582,
+   "y": -11.9581,
+   "angle_deg": 336.0,
+   "body_rotation_xy_deg": 336.0,
+   "group": "ring"
+  },
+  {
+   "id": 20,
+   "ref": "D121",
+   "x": 25.4611,
+   "y": -14.7,
+   "angle_deg": 330.0,
+   "body_rotation_xy_deg": 330.0,
+   "group": "ring"
+  },
+  {
+   "id": 21,
+   "ref": "D122",
+   "x": 23.7851,
+   "y": -17.2808,
+   "angle_deg": 324.0,
+   "body_rotation_xy_deg": 324.0,
+   "group": "ring"
+  },
+  {
+   "id": 22,
+   "ref": "D123",
+   "x": 21.8484,
+   "y": -19.6724,
+   "angle_deg": 318.0,
+   "body_rotation_xy_deg": 318.0,
+   "group": "ring"
+  },
+  {
+   "id": 23,
+   "ref": "D124",
+   "x": 19.6725,
+   "y": -21.8485,
+   "angle_deg": 312.0,
+   "body_rotation_xy_deg": 312.0,
+   "group": "ring"
+  },
+  {
+   "id": 24,
+   "ref": "D125",
+   "x": 17.2808,
+   "y": -23.7851,
+   "angle_deg": 306.0,
+   "body_rotation_xy_deg": 306.0,
+   "group": "ring"
+  },
+  {
+   "id": 25,
+   "ref": "D126",
+   "x": 14.7,
+   "y": -25.4611,
+   "angle_deg": 300.0,
+   "body_rotation_xy_deg": 300.0,
+   "group": "ring"
+  },
+  {
+   "id": 26,
+   "ref": "D127",
+   "x": 11.9581,
+   "y": -26.8582,
+   "angle_deg": 294.0,
+   "body_rotation_xy_deg": 294.0,
+   "group": "ring"
+  },
+  {
+   "id": 27,
+   "ref": "D128",
+   "x": 9.0852,
+   "y": -27.961,
+   "angle_deg": 288.0,
+   "body_rotation_xy_deg": 288.0,
+   "group": "ring"
+  },
+  {
+   "id": 28,
+   "ref": "D129",
+   "x": 6.1125,
+   "y": -28.7576,
+   "angle_deg": 282.0,
+   "body_rotation_xy_deg": 282.0,
+   "group": "ring"
+  },
+  {
+   "id": 29,
+   "ref": "D130",
+   "x": 3.0731,
+   "y": -29.239,
+   "angle_deg": 276.0,
+   "body_rotation_xy_deg": 276.0,
+   "group": "ring"
+  },
+  {
+   "id": 30,
+   "ref": "D131",
+   "x": 0.0,
+   "y": -29.4,
+   "angle_deg": 270.0,
+   "body_rotation_xy_deg": 270.0,
+   "group": "ring"
+  },
+  {
+   "id": 31,
+   "ref": "D132",
+   "x": -3.0731,
+   "y": -29.2389,
+   "angle_deg": 264.0,
+   "body_rotation_xy_deg": 264.0,
+   "group": "ring"
+  },
+  {
+   "id": 32,
+   "ref": "D133",
+   "x": -6.1126,
+   "y": -28.7576,
+   "angle_deg": 258.0,
+   "body_rotation_xy_deg": 258.0,
+   "group": "ring"
+  },
+  {
+   "id": 33,
+   "ref": "D134",
+   "x": -9.0851,
+   "y": -27.961,
+   "angle_deg": 252.0,
+   "body_rotation_xy_deg": 252.0,
+   "group": "ring"
+  },
+  {
+   "id": 34,
+   "ref": "D135",
+   "x": -11.9581,
+   "y": -26.8582,
+   "angle_deg": 246.0,
+   "body_rotation_xy_deg": 246.0,
+   "group": "ring"
+  },
+  {
+   "id": 35,
+   "ref": "D136",
+   "x": -14.7,
+   "y": -25.4611,
+   "angle_deg": 240.0,
+   "body_rotation_xy_deg": 240.0,
+   "group": "ring"
+  },
+  {
+   "id": 36,
+   "ref": "D137",
+   "x": -17.2808,
+   "y": -23.7851,
+   "angle_deg": 234.0,
+   "body_rotation_xy_deg": 234.0,
+   "group": "ring"
+  },
+  {
+   "id": 37,
+   "ref": "D138",
+   "x": -19.6724,
+   "y": -21.8484,
+   "angle_deg": 228.0,
+   "body_rotation_xy_deg": 228.0,
+   "group": "ring"
+  },
+  {
+   "id": 38,
+   "ref": "D139",
+   "x": -21.8485,
+   "y": -19.6725,
+   "angle_deg": 222.0,
+   "body_rotation_xy_deg": 222.0,
+   "group": "ring"
+  },
+  {
+   "id": 39,
+   "ref": "D140",
+   "x": -23.7851,
+   "y": -17.2808,
+   "angle_deg": 216.0,
+   "body_rotation_xy_deg": 216.0,
+   "group": "ring"
+  },
+  {
+   "id": 40,
+   "ref": "D141",
+   "x": -25.4611,
+   "y": -14.7,
+   "angle_deg": 210.0,
+   "body_rotation_xy_deg": 210.0,
+   "group": "ring"
+  },
+  {
+   "id": 41,
+   "ref": "D142",
+   "x": -26.8582,
+   "y": -11.9581,
+   "angle_deg": 204.0,
+   "body_rotation_xy_deg": 204.0,
+   "group": "ring"
+  },
+  {
+   "id": 42,
+   "ref": "D143",
+   "x": -27.961,
+   "y": -9.0852,
+   "angle_deg": 198.0,
+   "body_rotation_xy_deg": 198.0,
+   "group": "ring"
+  },
+  {
+   "id": 43,
+   "ref": "D144",
+   "x": -28.7576,
+   "y": -6.1125,
+   "angle_deg": 192.0,
+   "body_rotation_xy_deg": 192.0,
+   "group": "ring"
+  },
+  {
+   "id": 44,
+   "ref": "D145",
+   "x": -29.239,
+   "y": -3.0731,
+   "angle_deg": 186.0,
+   "body_rotation_xy_deg": 186.0,
+   "group": "ring"
+  },
+  {
+   "id": 45,
+   "ref": "D146",
+   "x": -29.4,
+   "y": -0.0,
+   "angle_deg": 180.0,
+   "body_rotation_xy_deg": 180.0,
+   "group": "ring"
+  },
+  {
+   "id": 46,
+   "ref": "D147",
+   "x": -29.2389,
+   "y": 3.0731,
+   "angle_deg": 174.0,
+   "body_rotation_xy_deg": 174.0,
+   "group": "ring"
+  },
+  {
+   "id": 47,
+   "ref": "D148",
+   "x": -28.7576,
+   "y": 6.1126,
+   "angle_deg": 168.0,
+   "body_rotation_xy_deg": 168.0,
+   "group": "ring"
+  },
+  {
+   "id": 48,
+   "ref": "D149",
+   "x": -27.961,
+   "y": 9.0851,
+   "angle_deg": 162.0,
+   "body_rotation_xy_deg": 162.0,
+   "group": "ring"
+  },
+  {
+   "id": 49,
+   "ref": "D150",
+   "x": -26.8582,
+   "y": 11.9581,
+   "angle_deg": 156.0,
+   "body_rotation_xy_deg": 156.0,
+   "group": "ring"
+  },
+  {
+   "id": 50,
+   "ref": "D151",
+   "x": -25.4611,
+   "y": 14.7,
+   "angle_deg": 150.0,
+   "body_rotation_xy_deg": 150.0,
+   "group": "ring"
+  },
+  {
+   "id": 51,
+   "ref": "D152",
+   "x": -23.7851,
+   "y": 17.2808,
+   "angle_deg": 144.0,
+   "body_rotation_xy_deg": 144.0,
+   "group": "ring"
+  },
+  {
+   "id": 52,
+   "ref": "D153",
+   "x": -21.8484,
+   "y": 19.6724,
+   "angle_deg": 138.0,
+   "body_rotation_xy_deg": 138.0,
+   "group": "ring"
+  },
+  {
+   "id": 53,
+   "ref": "D154",
+   "x": -19.6725,
+   "y": 21.8485,
+   "angle_deg": 132.0,
+   "body_rotation_xy_deg": 132.0,
+   "group": "ring"
+  },
+  {
+   "id": 54,
+   "ref": "D155",
+   "x": -17.2808,
+   "y": 23.7851,
+   "angle_deg": 126.0,
+   "body_rotation_xy_deg": 126.0,
+   "group": "ring"
+  },
+  {
+   "id": 55,
+   "ref": "D156",
+   "x": -14.7,
+   "y": 25.4611,
+   "angle_deg": 120.0,
+   "body_rotation_xy_deg": 120.0,
+   "group": "ring"
+  },
+  {
+   "id": 56,
+   "ref": "D157",
+   "x": -11.9581,
+   "y": 26.8582,
+   "angle_deg": 114.0,
+   "body_rotation_xy_deg": 114.0,
+   "group": "ring"
+  },
+  {
+   "id": 57,
+   "ref": "D158",
+   "x": -9.0852,
+   "y": 27.961,
+   "angle_deg": 108.0,
+   "body_rotation_xy_deg": 108.0,
+   "group": "ring"
+  },
+  {
+   "id": 58,
+   "ref": "D159",
+   "x": -6.1125,
+   "y": 28.7576,
+   "angle_deg": 102.0,
+   "body_rotation_xy_deg": 102.0,
+   "group": "ring"
+  },
+  {
+   "id": 59,
+   "ref": "D160",
+   "x": -3.0731,
+   "y": 29.239,
+   "angle_deg": 96.0,
+   "body_rotation_xy_deg": 96.0,
+   "group": "ring"
+  },
+  {
+   "id": 60,
+   "ref": "D161",
+   "x": -0.5,
+   "y": -14.5,
+   "angle_deg": null,
+   "body_rotation_xy_deg": 0.0,
+   "group": "centre"
+  },
+  {
+   "id": 61,
+   "ref": "D162",
+   "x": 2.0,
+   "y": -8.0,
+   "angle_deg": null,
+   "body_rotation_xy_deg": 0.0,
+   "group": "centre"
+  },
+  {
+   "id": 62,
+   "ref": "D163",
+   "x": -2.0,
+   "y": -8.0,
+   "angle_deg": null,
+   "body_rotation_xy_deg": 0.0,
+   "group": "centre"
+  },
+  {
+   "id": 63,
+   "ref": "D164",
+   "x": -3.5,
+   "y": -4.0,
+   "angle_deg": null,
+   "body_rotation_xy_deg": 0.0,
+   "group": "centre"
+  },
+  {
+   "id": 64,
+   "ref": "D165",
+   "x": 3.5,
+   "y": -4.0,
+   "angle_deg": null,
+   "body_rotation_xy_deg": 0.0,
+   "group": "centre"
+  },
+  {
+   "id": 65,
+   "ref": "D166",
+   "x": 8.4,
+   "y": -0.3,
+   "angle_deg": null,
+   "body_rotation_xy_deg": 0.0,
+   "group": "centre"
+  },
+  {
+   "id": 66,
+   "ref": "D167",
+   "x": 2.5,
+   "y": 1.0,
+   "angle_deg": null,
+   "body_rotation_xy_deg": 0.0,
+   "group": "centre"
+  },
+  {
+   "id": 67,
+   "ref": "D168",
+   "x": -2.5,
+   "y": 1.0,
+   "angle_deg": null,
+   "body_rotation_xy_deg": 0.0,
+   "group": "centre"
+  },
+  {
+   "id": 68,
+   "ref": "D169",
+   "x": -7.5,
+   "y": 1.0,
+   "angle_deg": null,
+   "body_rotation_xy_deg": 0.0,
+   "group": "centre"
+  },
+  {
+   "id": 69,
+   "ref": "D170",
+   "x": -11.0,
+   "y": 6.8,
+   "angle_deg": null,
+   "body_rotation_xy_deg": 0.0,
+   "group": "centre"
+  },
+  {
+   "id": 70,
+   "ref": "D171",
+   "x": -5.0,
+   "y": 6.0,
+   "angle_deg": null,
+   "body_rotation_xy_deg": 0.0,
+   "group": "centre"
+  },
+  {
+   "id": 71,
+   "ref": "D172",
+   "x": 0.0,
+   "y": 6.0,
+   "angle_deg": null,
+   "body_rotation_xy_deg": 0.0,
+   "group": "centre"
+  },
+  {
+   "id": 72,
+   "ref": "D173",
+   "x": 5.0,
+   "y": 6.0001,
+   "angle_deg": null,
+   "body_rotation_xy_deg": 0.0,
+   "group": "centre"
+  },
+  {
+   "id": 73,
+   "ref": "D174",
+   "x": 11.0,
+   "y": 6.8,
+   "angle_deg": null,
+   "body_rotation_xy_deg": 0.0,
+   "group": "centre"
+  },
+  {
+   "id": 74,
+   "ref": "D175",
+   "x": 6.0001,
+   "y": 10.5,
+   "angle_deg": null,
+   "body_rotation_xy_deg": 0.0,
+   "group": "centre"
+  },
+  {
+   "id": 75,
+   "ref": "D176",
+   "x": 0.0,
+   "y": 11.0,
+   "angle_deg": null,
+   "body_rotation_xy_deg": 0.0,
+   "group": "centre"
+  },
+  {
+   "id": 76,
+   "ref": "D177",
+   "x": -6.0,
+   "y": 11.0,
+   "angle_deg": null,
+   "body_rotation_xy_deg": 0.0,
+   "group": "centre"
+  },
+  {
+   "id": 77,
+   "ref": "D178",
+   "x": -2.5,
+   "y": 15.5,
+   "angle_deg": null,
+   "body_rotation_xy_deg": 0.0,
+   "group": "centre"
+  }
+ ]
+}

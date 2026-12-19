@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Echoes roadmap</title>
+<meta name="description" content="Echoes roadmap: what ships in the first release, what comes next for the CAD driver and the PCB pipeline.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: a drafting sheet. One narrow reading column, numbered sheets like a drawing set,
+   mono callouts for anything a machine prints. Orange is reserved for "mock / not proven",
+   the same meaning it has on mock bodies in the CAD model. */
+:root {
+  --paper: #f3f4f1;
+  --panel: #ffffff;
+  --ink: #171b26;
+  --muted: #5b6272;
+  --rule: #d5d8d2;
+  --resin: #1c2f8f;       /* the deep-blue resin of the IceFinder face */
+  --resin-soft: #e4e8f7;
+  --mock: #c2540a;        /* mock bodies are orange: not the real thing yet */
+  --mock-soft: #fbe9d8;
+  --ok: #1d6b45;
+  --ok-soft: #dff1e6;
+  --slate: #2b3242;       /* the viewport background of the renders */
+  --display: "Archivo", "Arial Narrow", system-ui, sans-serif;
+  --body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #12151d; --panel: #1a1f2b; --ink: #e9ebf0; --muted: #9aa2b3; --rule: #2e3545;
+    --resin: #8fa4ff; --resin-soft: #1f2748; --mock: #f0934a; --mock-soft: #3a2413;
+    --ok: #6fd3a0; --ok-soft: #16301f; --slate: #232938;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #12151d; --panel: #1a1f2b; --ink: #e9ebf0; --muted: #9aa2b3; --rule: #2e3545;
+  --resin: #8fa4ff; --resin-soft: #1f2748; --mock: #f0934a; --mock-soft: #3a2413;
+  --ok: #6fd3a0; --ok-soft: #16301f; --slate: #232938;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 400 16px/1.5 var(--body); }
+a { color: var(--resin); text-underline-offset: 3px; }
+.wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+header.top { border-bottom: 1px solid var(--rule); }
+header.top .wrap { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding-top: 14px; padding-bottom: 12px; flex-wrap: wrap; }
+.brand { font: 800 15px/1 var(--display); font-stretch: 125%; letter-spacing: .14em; text-transform: uppercase; color: var(--ink); text-decoration: none; }
+nav { display: flex; flex-wrap: wrap; gap: 10px 16px; font: 500 13px/1 var(--mono); }
+nav a { text-decoration: none; color: var(--muted); padding-bottom: 3px; }
+nav a[aria-current] { color: var(--ink); border-bottom: 2px solid var(--resin); }
+h1 { font: 800 clamp(38px, 9vw, 68px)/.95 var(--display); font-stretch: 68%; margin: 40px 0 10px; text-wrap: balance; }
+.lede { font-size: 18px; color: var(--muted); max-width: 40em; margin: 0 0 20px; }
+.legend { display: flex; flex-wrap: wrap; gap: 14px 20px; font: 400 12.5px/1 var(--mono); color: var(--muted); margin: 0 0 26px; align-items: center; }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.chip { font: 500 10.5px/1 var(--mono); letter-spacing: .05em; padding: 4px 6px; border-radius: 4px; border: 1px solid var(--rule); color: var(--muted); }
+.chip.cad { color: var(--resin); border-color: var(--resin); background: var(--resin-soft); }
+.chip.pcb { color: var(--mock); border-color: var(--mock); background: var(--mock-soft); }
+.chip.both { color: var(--ink); border-color: var(--ink); }
+.chip.tools { color: var(--muted); border-color: var(--rule); border-style: dashed; }
+.dot { width: 10px; height: 10px; border-radius: 50%; border: 2px solid var(--muted); flex: none; }
+.dot.done { background: var(--ok); border-color: var(--ok); }
+.dot.doing { background: var(--resin); border-color: var(--resin); }
+.lanes { display: grid; grid-template-columns: 1fr; gap: 16px; }
+@media (min-width: 860px) { .lanes { grid-template-columns: repeat(4, 1fr); align-items: start; } }
+.lane { background: var(--panel); border: 1px solid var(--rule); border-radius: 10px; padding: 16px 14px 6px; }
+.lane.now { border-color: var(--resin); border-width: 2px; }
+.lane h2 { font: 800 30px/1 var(--display); font-stretch: 70%; margin: 0; }
+.lane .when { font: 400 12px/1.2 var(--mono); color: var(--muted); margin: 6px 0 12px; }
+.lane ul { list-style: none; margin: 0; padding: 0; }
+.lane li { display: grid; grid-template-columns: 12px 1fr; gap: 10px; padding: 11px 0; border-top: 1px solid var(--rule); align-items: start; }
+.lane li .dot { margin-top: 5px; }
+.lane li b { display: block; font-weight: 600; font-size: 15px; line-height: 1.3; }
+.lane li small { display: block; color: var(--muted); font-size: 13px; margin-top: 3px; }
+.lane li b.chip { display: inline-block; margin-top: 7px; font: 500 10.5px/1 var(--mono); }
+section { padding: 38px 0 6px; }
+.sheet { font: 400 12px/1 var(--mono); color: var(--muted); letter-spacing: .06em; margin-bottom: 10px; }
+h3 { font: 750 clamp(26px, 6vw, 36px)/1.05 var(--display); font-stretch: 78%; margin: 0 0 8px; }
+section p { color: var(--muted); max-width: 44em; margin: 0 0 16px; }
+.ladder { list-style: none; margin: 0; padding: 0; counter-reset: rung; display: grid; gap: 8px; }
+.ladder li { counter-increment: rung; display: grid; grid-template-columns: 34px 1fr auto; gap: 12px; align-items: center; background: var(--panel); border: 1px solid var(--rule); border-radius: 8px; padding: 12px 14px; }
+.ladder li::before { content: counter(rung); font: 800 22px/1 var(--display); font-stretch: 75%; color: var(--mock); }
+.ladder b { font-weight: 600; display: block; }
+.ladder small { color: var(--muted); font-size: 13px; }
+.ladder .eff { font: 500 12px/1 var(--mono); color: var(--muted); white-space: nowrap; }
+@media (min-width: 860px) { .ladder li:nth-child(1){margin-right:25%} .ladder li:nth-child(2){margin-left:5%;margin-right:20%} .ladder li:nth-child(3){margin-left:10%;margin-right:15%} .ladder li:nth-child(4){margin-left:15%;margin-right:10%} .ladder li:nth-child(5){margin-left:20%;margin-right:5%} .ladder li:nth-child(6){margin-left:25%} }
+.bars { display: grid; gap: 10px; max-width: 640px; }
+.barrow { display: grid; grid-template-columns: 150px 1fr 34px; gap: 10px; align-items: center; font-size: 14px; }
+.barrow i { display: block; height: 14px; border-radius: 3px; background: var(--mock); }
+.barrow i.a { background: var(--muted); } .barrow i.b { background: var(--resin); }
+.barrow span:last-child { font: 500 13px/1 var(--mono); font-variant-numeric: tabular-nums; text-align: right; }
+.track { background: var(--rule); border-radius: 3px; }
+footer { border-top: 1px solid var(--rule); margin-top: 44px; padding: 24px 0 50px; font-size: 13.5px; color: var(--muted); }
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="index.html">Echoes</a>
+  <nav><a href="index.html">Overview</a><a href="intro.html">Intro</a><a href="start.html">Get started</a><a href="why.html">Why</a><a href="roadmap.html" aria-current="page">Roadmap</a><a href="inventory/index.html">Inventory</a></nav>
+</div></header>
+
+<main class="wrap">
+<h1>Roadmap</h1>
+<p class="lede">CAD works today. PCB is a preview. The goal is one ecosystem where an enclosure and its board are designed together.</p>
+<div class="legend">
+  <span><i class="dot done"></i>done</span><span><i class="dot doing"></i>in progress</span><span><i class="dot"></i>open</span>
+  <span><b class="chip cad">CAD</b></span><span><b class="chip pcb">PCB</b></span><span><b class="chip both">BOTH</b></span><span><b class="chip tools">TOOLS</b></span>
+</div>
+
+<div class="lanes">
+  <div class="lane now">
+    <h2>Now</h2><div class="when">today</div>
+    <ul>
+      <li><i class="dot done"></i><div><b><a href="inventory/index.html">Filament inventory</a></b><small>Starts empty. Edits stay in this tab until you save a browser copy or a JSON backup.</small><b class="chip tools">TOOLS</b></div></li>
+      <li><i class="dot done"></i><div><b>Your designs cannot be wiped</b><small>The driver only touches documents it created.</small><b class="chip cad">CAD</b></div></li>
+      <li><i class="dot done"></i><div><b>Files stay byte-exact</b><small>Hash-bound parts survive any checkout.</small><b class="chip both">BOTH</b></div></li>
+      <li><i class="dot done"></i><div><b>One 20-second check</b><small><code>python tools/check.py</code></small><b class="chip cad">CAD</b></div></li>
+      <li><i class="dot done"></i><div><b>Honest status everywhere</b><small>Verified, partly, not validated.</small><b class="chip both">BOTH</b></div></li>
+      <li><i class="dot doing"></i><div><b>PCB install marked experimental</b><small>Known blockers listed up front.</small><b class="chip pcb">PCB</b></div></li>
+      <li><i class="dot done"></i><div><b>Asset rights confirmed</b><small>Artwork and CAD parts released under the repo’s share-alike licences (2026-12-18).</small><b class="chip both">BOTH</b></div></li>
+      <li><i class="dot"></i><div><b>Public release</b><small>Not yet released.</small><b class="chip both">BOTH</b></div></li>
+    </ul>
+  </div>
+  <div class="lane">
+    <h2>Next</h2><div class="when">first two weeks</div>
+    <ul>
+      <li><i class="dot"></i><div><b>An LED board in one command</b><small>Stock parts, picture-first guide.</small><b class="chip pcb">PCB</b></div></li>
+      <li><i class="dot"></i><div><b>PCB tools install on a clean PC</b><small>With evidence generated locally.</small><b class="chip pcb">PCB</b></div></li>
+      <li><i class="dot done"></i><div><b>One IceFinder placement data set</b><small>Open rows 50 → 15, none hidden.</small><b class="chip both">BOTH</b></div></li>
+      <li><i class="dot"></i><div><b>Settle the 15 open rows</b><small>7 owner decisions, 8 need data.</small><b class="chip both">BOTH</b></div></li>
+      <li><i class="dot"></i><div><b>Panel seen live in Fusion, builds proven on macOS</b><small>Builds run on Windows. The panel is browser-checked only.</small><b class="chip cad">CAD</b></div></li>
+      <li><i class="dot"></i><div><b>Private designs that share code</b><small>Folders that import from each other.</small><b class="chip cad">CAD</b></div></li>
+    </ul>
+  </div>
+  <div class="lane">
+    <h2>Then</h2><div class="when">one to two months</div>
+    <ul>
+      <li><i class="dot"></i><div><b>A board that fits its own case</b><small>Paired example, with one that fails on purpose.</small><b class="chip both">BOTH</b></div></li>
+      <li><i class="dot"></i><div><b>Quick build and release tracks</b><small>Play fast, or collect evidence for a fab.</small><b class="chip pcb">PCB</b></div></li>
+      <li><i class="dot"></i><div><b>All gates implemented</b><small>Five have no checker today.</small><b class="chip pcb">PCB</b></div></li>
+      <li><i class="dot"></i><div><b>Populated boards back in Fusion</b><small>IceFinder, both boards, as 3D models.</small><b class="chip both">BOTH</b></div></li>
+    </ul>
+  </div>
+  <div class="lane">
+    <h2>Later</h2><div class="when">after that</div>
+    <ul>
+      <li><i class="dot"></i><div><b>Hosted inventory portal</b><small>Optional sign-in and private sync across devices. Keep local use available.</small><b class="chip both">BOTH</b></div></li>
+      <li><i class="dot"></i><div><b>Measured prototype results</b><small>Printed, assembled, tolerances corrected.</small><b class="chip both">BOTH</b></div></li>
+      <li><i class="dot"></i><div><b>Any fab, any parts source</b><small>Plug-in importers, hand assembly.</small><b class="chip pcb">PCB</b></div></li>
+      <li><i class="dot"></i><div><b>Start a case and a board together</b><small>One template, one command.</small><b class="chip both">BOTH</b></div></li>
+    </ul>
+  </div>
+</div>
+
+<section>
+  <div class="sheet">PCB · FROM PREVIEW TO PROVEN</div>
+  <h3>Six steps to remove “not validated”</h3>
+  <p>None has been run from the public repository yet. The label comes off one capability at a time.</p>
+  <ol class="ladder">
+    <li><div><b>Install on a clean Windows machine</b><small>Isolated tools, your KiCad settings untouched</small></div><span class="eff">½–1 day</span></li>
+    <li><div><b>Capability demo routes a board</b><small>Zero unrouted nets, checks pass</small></div><span class="eff">1–2 days</span></li>
+    <li><div><b>3D calibration and four-layer routing</b><small>Fresh evidence for the first gate</small></div><span class="eff">1–2 days</span></li>
+    <li><div><b>LED test board, full package</b><small>Gerbers, drills, parts list, 3D model inspected</small></div><span class="eff">1–3 days</span></li>
+    <li><div><b>Every test with the tools present</b><small>One design through all implemented gates</small></div><span class="eff">2–4 days</span></li>
+    <li><div><b>Missing gates, board back into CAD</b><small>Then a manufactured board and a fit test</small></div><span class="eff">3–6 weeks</span></li>
+  </ol>
+</section>
+
+<section>
+  <div class="sheet">ICEFINDER · CAD MEETS PCB</div>
+  <h3>What the cross-check found</h3>
+  <p>The enclosure’s limits now reach both boards, as typed zones in a hash-bound contract. No part had to move.</p>
+  <div class="bars" role="img" aria-label="Open rows before and after">
+    <div class="barrow"><span>Before</span><div class="track"><i class="a" style="width:100%"></i></div><span>50</span></div>
+    <div class="barrow"><span>Now</span><div class="track"><i class="" style="width:30%"></i></div><span>15</span></div>
+    <div class="barrow"><span>· owner decisions</span><div class="track"><i class="" style="width:14%"></i></div><span>7</span></div>
+    <div class="barrow"><span>· missing data</span><div class="track"><i class="" style="width:16%"></i></div><span>8</span></div>
+  </div>
+  <p style="margin-top:16px">56 checks run. The 15 open rows are real questions: a capacitor rule, a microphone pocket 0.18&nbsp;mm short, antenna connectors, and enclosure heights not yet published. Independently reviewed; accepted as a plan-level check.</p>
+</section>
+</main>
+
+<footer><div class="wrap">Estimates are engineering effort, not dates. This page changes as work lands. <a href="index.html">Back to the overview</a>.</div></footer>
+</body>
+</html>

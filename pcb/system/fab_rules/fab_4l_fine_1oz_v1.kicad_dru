@@ -1,0 +1,82 @@
+(version 1)
+# EXAMPLE fab profile: replace the numbers with your own fab's published capabilities
+# (pcb/docs/your-own-fab-and-supplier.md).
+# fab_4l_fine_1oz_v1 - fab_4l_std_1oz_v1 PLUS fine-pitch relaxations that apply ONLY inside rule areas named
+# FP_A1 / FP_A2 / FP_A3 / FP_A4 / FP_B1 / FP_B2 / FP_B3 (pcbsys-owned; the areas cover the fine-pitch connector escapes and
+# fine-pitch IC corridors of two example boards).
+# Everything outside an FP_ area keeps the standard values below, byte-for-byte the std rules (same names, same
+# order); the FP rules come after them, so they win only where their condition matches (KiCad: later rule wins).
+# Source: https://fab.example/capabilities/pcb-capabilities, (multilayer 1 oz track/space
+# 0.09/0.09 mm; via hole to track 0.2 mm; pad to track 0.1 mm; via hole-to-hole 0.2 mm; 0.2/0.25 mm via holes with a
+# diameter below 0.45 mm cost more -> 0.45/0.20 is the no-surcharge fine via); verify at quote against your own
+# snapshot of the page.
+# Copy next to a board as <board>.kicad_dru; G5 checks that the copy is byte-identical. The board's .kicad_pro
+# board-setup minimums must be at or below the FP values (0.10 / 0.10 / via 0.45 / 0.20 / ring 0.125 / hole
+# clearance 0.20) or KiCad's implicit board-setup rule would still flag FP copper; the std rules below keep the
+# standard values everywhere else.
+(rule "fab4l track width"
+	(constraint track_width (min 0.15mm)))
+(rule "fab4l clearance"
+	(constraint clearance (min 0.15mm)))
+(rule "fab4l via drill"
+	(condition "A.Type == 'Via'")
+	(constraint hole_size (min 0.3mm)))
+(rule "fab4l via diameter"
+	(condition "A.Type == 'Via'")
+	(constraint via_diameter (min 0.7mm)))
+(rule "fab4l PTH drill"
+	(condition "A.Type == 'Pad' && A.Pad_Type == 'Through-hole'")
+	(constraint hole_size (min 0.3mm)))
+(rule "fab4l NPTH drill"
+	(condition "A.Type == 'Pad' && A.Pad_Type == 'NPTH, mechanical'")
+	(constraint hole_size (min 0.5mm)))
+(rule "fab4l annular ring"
+	(constraint annular_width (min 0.2mm)))
+(rule "fab4l hole to hole"
+	(constraint hole_to_hole (min 0.5mm)))
+(rule "fab4l via to track"
+	(condition "A.Type == 'Via' && B.Type == 'Track'")
+	(constraint clearance (min 0.2mm)))
+(rule "fab4l copper to edge"
+	(constraint edge_clearance (min 0.3mm)))
+(rule "fab4l silk width"
+	(layer "?.Silkscreen")
+	(constraint text_thickness (min 0.15mm)))
+(rule "fab4l silk text height"
+	(layer "?.Silkscreen")
+	(constraint text_height (min 1.0mm)))
+(rule "fab4l silk to pad"
+	(constraint silk_clearance (min 0.15mm)))
+(rule "fab4l hole clearance"
+	(constraint hole_clearance (min 0.25mm)))
+# ---- fine pitch, inside the FP_ rule areas named above only ----
+(rule "fp track width"
+	(condition "A.Type == 'Track' && (A.intersectsArea('FP_A1') || A.intersectsArea('FP_A2') || A.intersectsArea('FP_A3') || A.intersectsArea('FP_A4') || A.intersectsArea('FP_B1') || A.intersectsArea('FP_B2') || A.intersectsArea('FP_B3'))")
+	(constraint track_width (min 0.1mm)))
+(rule "fp clearance"
+	(condition "!(A.Type == 'Pad' && B.Type == 'Pad') && (A.intersectsArea('FP_A1') || A.intersectsArea('FP_A2') || A.intersectsArea('FP_A3') || A.intersectsArea('FP_A4') || A.intersectsArea('FP_B1') || A.intersectsArea('FP_B2') || A.intersectsArea('FP_B3')) && (B.intersectsArea('FP_A1') || B.intersectsArea('FP_A2') || B.intersectsArea('FP_A3') || B.intersectsArea('FP_A4') || B.intersectsArea('FP_B1') || B.intersectsArea('FP_B2') || B.intersectsArea('FP_B3'))")
+	(constraint clearance (min 0.1mm)))
+(rule "fp via drill"
+	(condition "A.Type == 'Via' && (A.intersectsArea('FP_A1') || A.intersectsArea('FP_A2') || A.intersectsArea('FP_A3') || A.intersectsArea('FP_A4') || A.intersectsArea('FP_B1') || A.intersectsArea('FP_B2') || A.intersectsArea('FP_B3'))")
+	(constraint hole_size (min 0.2mm)))
+(rule "fp via diameter"
+	(condition "A.Type == 'Via' && (A.intersectsArea('FP_A1') || A.intersectsArea('FP_A2') || A.intersectsArea('FP_A3') || A.intersectsArea('FP_A4') || A.intersectsArea('FP_B1') || A.intersectsArea('FP_B2') || A.intersectsArea('FP_B3'))")
+	(constraint via_diameter (min 0.45mm)))
+(rule "fp via annular ring"
+	(condition "A.Type == 'Via' && (A.intersectsArea('FP_A1') || A.intersectsArea('FP_A2') || A.intersectsArea('FP_A3') || A.intersectsArea('FP_A4') || A.intersectsArea('FP_B1') || A.intersectsArea('FP_B2') || A.intersectsArea('FP_B3'))")
+	(constraint annular_width (min 0.125mm)))
+(rule "fp via to track"
+	(condition "A.Type == 'Via' && B.Type == 'Track' && (A.intersectsArea('FP_A1') || A.intersectsArea('FP_A2') || A.intersectsArea('FP_A3') || A.intersectsArea('FP_A4') || A.intersectsArea('FP_B1') || A.intersectsArea('FP_B2') || A.intersectsArea('FP_B3')) && (B.intersectsArea('FP_A1') || B.intersectsArea('FP_A2') || B.intersectsArea('FP_A3') || B.intersectsArea('FP_A4') || B.intersectsArea('FP_B1') || B.intersectsArea('FP_B2') || B.intersectsArea('FP_B3'))")
+	(constraint clearance (min 0.1mm)))
+(rule "fp via hole clearance"
+	(condition "A.Type == 'Via' && (A.intersectsArea('FP_A1') || A.intersectsArea('FP_A2') || A.intersectsArea('FP_A3') || A.intersectsArea('FP_A4') || A.intersectsArea('FP_B1') || A.intersectsArea('FP_B2') || A.intersectsArea('FP_B3'))")
+	(constraint hole_clearance (min 0.2mm)))
+(rule "fp via hole to hole"
+	(condition "A.Type == 'Via' && B.Type == 'Via' && (A.intersectsArea('FP_A1') || A.intersectsArea('FP_A2') || A.intersectsArea('FP_A3') || A.intersectsArea('FP_A4') || A.intersectsArea('FP_B1') || A.intersectsArea('FP_B2') || A.intersectsArea('FP_B3')) && (B.intersectsArea('FP_A1') || B.intersectsArea('FP_A2') || B.intersectsArea('FP_A3') || B.intersectsArea('FP_A4') || B.intersectsArea('FP_B1') || B.intersectsArea('FP_B2') || B.intersectsArea('FP_B3'))")
+	(constraint hole_to_hole (min 0.25mm)))
+# pcbsys rules-loaded sentinel: nothing on a real board is on net PCBSYS_CANARY. pcbsys adds a 1.0 mm
+# canary track on that net to a scratch copy of every board it DRCs; a missing "max width 0.5000 mm"
+# track_width violation proves the rule file was not loaded (kicad-cli silently drops a malformed file).
+(rule "pcbsys canary sentinel"
+	(condition "A.NetName == 'PCBSYS_CANARY'")
+	(constraint track_width (max 0.5mm)))

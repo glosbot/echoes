@@ -1,0 +1,230 @@
+{
+  "note": "RE-CAPTURED 2026-07-29 (design-directed, latest wins): the wall CUT SET drops the SEAM RIBBONS (index-4 pieces, wall_L1..4_seam_A/B), the L5 lip layer, and ALL drill circles. 24 boards = G1-G6 x L1-L4. Same contract: 12.7 gap / 25.4 edge margin / 5.0 grid, deterministic packer.",
+  "sheet_mm": [
+    1219.2,
+    2438.4
+  ],
+  "gap": 12.7,
+  "grid_mm": 5.0,
+  "edge_margin_mm": 25.4,
+  "part_count": 24,
+  "sheet_count": 2,
+  "placements": [
+    {
+      "part_id": "wall_L1_G5",
+      "sheet_index": 1,
+      "x": 30.0,
+      "y": 30.0,
+      "w": 1037.7407,
+      "h": 1756.6641,
+      "rotation_deg": 0.0
+    },
+    {
+      "part_id": "wall_L2_G5",
+      "sheet_index": 1,
+      "x": 115.0,
+      "y": 30.0,
+      "w": 1037.7407,
+      "h": 1756.6641,
+      "rotation_deg": 180.0
+    },
+    {
+      "part_id": "wall_L3_G5",
+      "sheet_index": 1,
+      "x": 30.0,
+      "y": 310.0,
+      "w": 1037.7407,
+      "h": 1756.6641,
+      "rotation_deg": 180.0
+    },
+    {
+      "part_id": "wall_L4_G5",
+      "sheet_index": 1,
+      "x": 30.0,
+      "y": 510.0,
+      "w": 1037.7407,
+      "h": 1756.6641,
+      "rotation_deg": 0.0
+    },
+    {
+      "part_id": "wall_L1_G1",
+      "sheet_index": 1,
+      "x": 820.0,
+      "y": 30.0,
+      "w": 179.7078,
+      "h": 1258.3463,
+      "rotation_deg": 148.17
+    },
+    {
+      "part_id": "wall_L2_G1",
+      "sheet_index": 1,
+      "x": 890.0,
+      "y": 30.0,
+      "w": 179.7078,
+      "h": 1258.3463,
+      "rotation_deg": 148.17
+    },
+    {
+      "part_id": "wall_L3_G1",
+      "sheet_index": 1,
+      "x": 960.0,
+      "y": 30.0,
+      "w": 179.7078,
+      "h": 1258.3463,
+      "rotation_deg": 148.17
+    },
+    {
+      "part_id": "wall_L4_G1",
+      "sheet_index": 1,
+      "x": 30.0,
+      "y": 695.0,
+      "w": 179.7078,
+      "h": 1258.3463,
+      "rotation_deg": 328.17
+    },
+    {
+      "part_id": "wall_L1_G2",
+      "sheet_index": 1,
+      "x": 215.0,
+      "y": 1010.0,
+      "w": 150.0589,
+      "h": 1084.0352,
+      "rotation_deg": 46.01
+    },
+    {
+      "part_id": "wall_L2_G2",
+      "sheet_index": 1,
+      "x": 325.0,
+      "y": 1270.0,
+      "w": 150.0589,
+      "h": 1084.0352,
+      "rotation_deg": 46.01
+    },
+    {
+      "part_id": "wall_L1_G3",
+      "sheet_index": 1,
+      "x": 190.0,
+      "y": 30.0,
+      "w": 518.5537,
+      "h": 640.3529,
+      "rotation_deg": 90.0
+    },
+    {
+      "part_id": "wall_L2_G3",
+      "sheet_index": 1,
+      "x": 600.0,
+      "y": 30.0,
+      "w": 242.8967,
+      "h": 788.6015,
+      "rotation_deg": 298.03
+    },
+    {
+      "part_id": "wall_L3_G3",
+      "sheet_index": 1,
+      "x": 485.0,
+      "y": 1465.0,
+      "w": 242.8967,
+      "h": 788.6015,
+      "rotation_deg": 118.03
+    },
+    {
+      "part_id": "wall_L1_G6",
+      "sheet_index": 1,
+      "x": 1090.0,
+      "y": 30.0,
+      "w": 81.6118,
+      "h": 741.1689,
+      "rotation_deg": 155.52
+    },
+    {
+      "part_id": "wall_L2_G6",
+      "sheet_index": 1,
+      "x": 175.0,
+      "y": 1100.0,
+      "w": 81.6118,
+      "h": 741.1689,
+      "rotation_deg": 335.52
+    },
+    {
+      "part_id": "wall_L3_G6",
+      "sheet_index": 1,
+      "x": 385.0,
+      "y": 2255.0,
+      "w": 741.1689,
+      "h": 81.6118,
+      "rotation_deg": 245.52
+    },
+    {
+      "part_id": "wall_L4_G6",
+      "sheet_index": 1,
+      "x": 365.0,
+      "y": 2315.0,
+      "w": 741.1689,
+      "h": 81.6118,
+      "rotation_deg": 245.52
+    },
+    {
+      "part_id": "wall_L3_G2",
+      "sheet_index": 2,
+      "x": 30.0,
+      "y": 30.0,
+      "w": 789.1743,
+      "h": 758.652,
+      "rotation_deg": 0.0
+    },
+    {
+      "part_id": "wall_L4_G2",
+      "sheet_index": 2,
+      "x": 140.0,
+      "y": 30.0,
+      "w": 789.1743,
+      "h": 758.652,
+      "rotation_deg": 0.0
+    },
+    {
+      "part_id": "wall_L4_G3",
+      "sheet_index": 2,
+      "x": 575.0,
+      "y": 30.0,
+      "w": 518.5537,
+      "h": 640.3529,
+      "rotation_deg": 90.0
+    },
+    {
+      "part_id": "wall_L1_G4",
+      "sheet_index": 2,
+      "x": 1035.0,
+      "y": 30.0,
+      "w": 147.926,
+      "h": 617.6583,
+      "rotation_deg": 118.92
+    },
+    {
+      "part_id": "wall_L2_G4",
+      "sheet_index": 2,
+      "x": 30.0,
+      "y": 75.0,
+      "w": 324.6396,
+      "h": 575.4597,
+      "rotation_deg": 270.0
+    },
+    {
+      "part_id": "wall_L3_G4",
+      "sheet_index": 2,
+      "x": 310.0,
+      "y": 270.0,
+      "w": 324.6396,
+      "h": 575.4597,
+      "rotation_deg": 270.0
+    },
+    {
+      "part_id": "wall_L4_G4",
+      "sheet_index": 2,
+      "x": 30.0,
+      "y": 305.0,
+      "w": 324.6396,
+      "h": 575.4597,
+      "rotation_deg": 270.0
+    }
+  ]
+}

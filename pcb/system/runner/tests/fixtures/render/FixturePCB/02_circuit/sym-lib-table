@@ -1,0 +1,4 @@
+(sym_lib_table
+  (version 7)
+  (lib (name "FixturePCB_local")(type "KiCad")(uri "${KIPRJMOD}/lib/FixturePCB_local.kicad_sym")(options "")(descr ""))
+)

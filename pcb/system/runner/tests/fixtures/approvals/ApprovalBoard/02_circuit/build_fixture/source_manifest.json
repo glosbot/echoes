@@ -1,0 +1,180 @@
+{
+ "J1": {
+  "assembled": true,
+  "block": "1 USB input",
+  "board_only": false,
+  "class": "ext",
+  "dnp": false,
+  "footprint": "Connector_USB:USB_C_Receptacle_GCT_USB4105",
+  "supplier_pn": "C2765186",
+  "manufacturer": "fixture",
+  "mpn": "FIX-USB-C16P",
+  "nc_pins": [],
+  "note": "fixture part",
+  "pins": {
+   "1": "VBUS",
+   "2": "USB_DP",
+   "3": "CC1",
+   "4": "GND"
+  },
+  "symbol": "Device:X",
+  "value": "USB-C 16P"
+ },
+ "R1": {
+  "assembled": true,
+  "block": "1 USB input",
+  "board_only": false,
+  "class": "base",
+  "dnp": false,
+  "footprint": "Resistor_SMD:R_0402_1005Metric",
+  "supplier_pn": "C25905",
+  "manufacturer": "fixture",
+  "mpn": "FIX-5.1k",
+  "nc_pins": [],
+  "note": "fixture part",
+  "pins": {
+   "1": "CC1",
+   "2": "GND"
+  },
+  "symbol": "Device:X",
+  "value": "5.1k"
+ },
+ "C1": {
+  "assembled": true,
+  "block": "1 USB input",
+  "board_only": false,
+  "class": "base",
+  "dnp": false,
+  "footprint": "Capacitor_SMD:C_0805_2012Metric",
+  "supplier_pn": "C15850",
+  "manufacturer": "fixture",
+  "mpn": "FIX-10uF25V",
+  "nc_pins": [],
+  "note": "fixture part",
+  "pins": {
+   "1": "VBUS",
+   "2": "GND"
+  },
+  "symbol": "Device:X",
+  "value": "10uF 25V"
+ },
+ "U2": {
+  "assembled": true,
+  "block": "2 charger",
+  "board_only": false,
+  "class": "ext",
+  "dnp": false,
+  "footprint": "Package_SON:WSON-10",
+  "supplier_pn": "C9900001",
+  "manufacturer": "fixture",
+  "mpn": "FIX-BQ25185",
+  "nc_pins": [],
+  "note": "fixture part",
+  "pins": {
+   "1": "VBUS",
+   "2": "EN",
+   "3": "GND",
+   "4": "ISET",
+   "5": "BAT"
+  },
+  "symbol": "Device:X",
+  "value": "BQ25185"
+ },
+ "R3": {
+  "assembled": true,
+  "block": "2 charger",
+  "board_only": false,
+  "class": "base",
+  "dnp": false,
+  "footprint": "Resistor_SMD:R_0402_1005Metric",
+  "supplier_pn": "C11702",
+  "manufacturer": "fixture",
+  "mpn": "FIX-1k",
+  "nc_pins": [],
+  "note": "fixture part",
+  "pins": {
+   "1": "ISET",
+   "2": "GND"
+  },
+  "symbol": "Device:X",
+  "value": "1k"
+ },
+ "C2": {
+  "assembled": true,
+  "block": "2 charger",
+  "board_only": false,
+  "class": "base",
+  "dnp": false,
+  "footprint": "Capacitor_SMD:C_0603_1608Metric",
+  "supplier_pn": "C19666",
+  "manufacturer": "fixture",
+  "mpn": "FIX-4.7uF",
+  "nc_pins": [],
+  "note": "fixture part",
+  "pins": {
+   "1": "BAT",
+   "2": "GND"
+  },
+  "symbol": "Device:X",
+  "value": "4.7uF"
+ },
+ "U3": {
+  "assembled": true,
+  "block": "3 temp window",
+  "board_only": false,
+  "class": "ext",
+  "dnp": false,
+  "footprint": "Package_SON:X2SON-5",
+  "supplier_pn": "C2869798",
+  "manufacturer": "fixture",
+  "mpn": "FIX-TLV3691",
+  "nc_pins": [],
+  "note": "fixture part",
+  "pins": {
+   "1": "EN",
+   "2": "GND",
+   "3": "USB_DP",
+   "4": "NTC"
+  },
+  "symbol": "Device:X",
+  "value": "TLV3691"
+ },
+ "R4": {
+  "assembled": true,
+  "block": "3 temp window",
+  "board_only": false,
+  "class": "base",
+  "dnp": false,
+  "footprint": "Resistor_SMD:R_0402_1005Metric",
+  "supplier_pn": "C25744",
+  "manufacturer": "fixture",
+  "mpn": "FIX-10k",
+  "nc_pins": [],
+  "note": "fixture part",
+  "pins": {
+   "1": "VBUS",
+   "2": "NTC"
+  },
+  "symbol": "Device:X",
+  "value": "10k"
+ },
+ "TH1": {
+  "assembled": true,
+  "block": "3 temp window",
+  "board_only": false,
+  "class": "base",
+  "dnp": false,
+  "footprint": "Resistor_SMD:R_0402_1005Metric",
+  "supplier_pn": "C77131",
+  "manufacturer": "fixture",
+  "mpn": "FIX-NTC10k",
+  "nc_pins": [],
+  "note": "fixture part",
+  "pins": {
+   "1": "NTC",
+   "2": "GND"
+  },
+  "symbol": "Device:X",
+  "value": "NTC 10k"
+ }
+}

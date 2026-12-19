@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Get started with Echoes: install, build, verify</title>
+<meta name="description" content="Step-by-step instructions for Echoes: requirements, install, health check, building and verifying the example designs, adding your own family, running the checks, uninstalling and troubleshooting.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Same drafting-sheet language as the overview: one reading column, numbered sheets,
+   mono for anything a machine prints, orange reserved for "mock / not proven". */
+:root {
+  --paper: #f3f4f1;
+  --panel: #ffffff;
+  --ink: #171b26;
+  --muted: #5b6272;
+  --rule: #d5d8d2;
+  --resin: #1c2f8f;
+  --resin-soft: #e4e8f7;
+  --mock: #c2540a;
+  --mock-soft: #fbe9d8;
+  --ok: #1d6b45;
+  --ok-soft: #dff1e6;
+  --slate: #2b3242;
+  --display: "Archivo", "Arial Narrow", system-ui, sans-serif;
+  --body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #12151d; --panel: #1a1f2b; --ink: #e9ebf0; --muted: #9aa2b3; --rule: #2e3545;
+    --resin: #8fa4ff; --resin-soft: #1f2748; --mock: #f0934a; --mock-soft: #3a2413;
+    --ok: #6fd3a0; --ok-soft: #16301f; --slate: #232938;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #12151d; --panel: #1a1f2b; --ink: #e9ebf0; --muted: #9aa2b3; --rule: #2e3545;
+  --resin: #8fa4ff; --resin-soft: #1f2748; --mock: #f0934a; --mock-soft: #3a2413;
+  --ok: #6fd3a0; --ok-soft: #16301f; --slate: #232938;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 400 17px/1.6 var(--body); }
+img { max-width: 100%; height: auto; display: block; }
+a { color: var(--resin); text-underline-offset: 3px; }
+a:focus-visible { outline: 2px solid var(--resin); outline-offset: 3px; border-radius: 2px; }
+code, .mono { font-family: var(--mono); font-size: .88em; }
+p code, li code, td code, .expect code, .contract code { overflow-wrap: anywhere; }
+.wrap { max-width: 760px; margin: 0 auto; padding: 0 20px; }
+
+header.top { border-bottom: 1px solid var(--rule); }
+header.top .wrap { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding-top: 14px; padding-bottom: 12px; flex-wrap: wrap; }
+.brand { font: 800 15px/1 var(--display); font-stretch: 125%; letter-spacing: .14em; text-transform: uppercase; color: var(--ink); text-decoration: none; }
+nav { display: flex; flex-wrap: wrap; gap: 10px 16px; font: 500 13px/1 var(--mono); }
+nav a { text-decoration: none; color: var(--muted); padding-bottom: 3px; }
+nav a[aria-current] { color: var(--ink); border-bottom: 2px solid var(--resin); }
+
+.hero { padding: 44px 0 26px; }
+.hero h1 { font: 800 clamp(38px, 10.5vw, 72px)/.95 var(--display); font-stretch: 68%; letter-spacing: -.01em; margin: 0 0 18px; text-wrap: balance; }
+.hero h1 em { font-style: normal; color: var(--resin); }
+.hero p.lede { font-size: 19px; max-width: 34em; margin: 0 0 18px; }
+.toc { display: flex; flex-wrap: wrap; gap: 6px 14px; font: 400 13px/1.4 var(--mono); margin: 18px 0 0; padding: 0; list-style: none; max-width: none; }
+.toc li { margin: 0; }
+
+figure { margin: 22px 0; }
+figure img { border-radius: 8px; border: 1px solid var(--rule); background: var(--slate); width: 100%; }
+figcaption { font-size: 13px; color: var(--muted); margin-top: 8px; }
+
+section { padding: 34px 0; border-top: 1px solid var(--rule); }
+.sheet { font: 400 12px/1 var(--mono); color: var(--muted); letter-spacing: .06em; margin-bottom: 10px; }
+h2 { font: 750 clamp(27px, 6.6vw, 38px)/1.05 var(--display); font-stretch: 78%; margin: 0 0 14px; text-wrap: balance; }
+h3 { font: 650 19px/1.25 var(--display); font-stretch: 90%; margin: 22px 0 6px; }
+p { margin: 0 0 14px; max-width: 65ch; }
+ul, ol { padding-left: 20px; margin: 0 0 14px; max-width: 65ch; }
+li { margin-bottom: 6px; }
+.small { font-size: 14px; color: var(--muted); }
+
+.halves { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 12px; margin: 18px 0; }
+.card { background: var(--panel); border: 1px solid var(--rule); border-radius: 8px; padding: 16px; min-width: 0; }
+.card h3 { margin-top: 0; }
+.card p, .card ul { font-size: 15px; }
+.card > :last-child { margin-bottom: 0; }
+.contract { background: var(--resin-soft); border: 1px solid var(--resin); border-radius: 8px; padding: 14px 16px; margin: 0 0 14px; font-size: 15px; }
+.contract b { font-family: var(--display); }
+.expect { border-left: 4px solid var(--ok); background: var(--ok-soft); padding: 10px 14px; border-radius: 0 8px 8px 0; margin: 0 0 16px; font-size: 15px; }
+.expect b { color: var(--ok); }
+
+.pill { display: inline-block; font: 500 11.5px/1 var(--mono); padding: 5px 8px; border-radius: 999px; white-space: nowrap; border: 1px solid transparent; }
+.pill.ok { background: var(--ok-soft); color: var(--ok); border-color: var(--ok); }
+.pill.mock { background: var(--mock-soft); color: var(--mock); border-color: var(--mock); }
+.pill.part { background: var(--resin-soft); color: var(--resin); border-color: var(--resin); }
+
+.tablewrap { overflow-x: auto; margin: 16px 0; border: 1px solid var(--rule); border-radius: 8px; background: var(--panel); }
+table { border-collapse: collapse; width: 100%; font-size: 14.5px; min-width: 460px; }
+th, td { text-align: left; padding: 9px 12px; border-bottom: 1px solid var(--rule); vertical-align: top; }
+th { font: 500 11.5px/1.2 var(--mono); color: var(--muted); letter-spacing: .05em; text-transform: uppercase; }
+tr:last-child td { border-bottom: 0; }
+td.n { font-family: var(--mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+.warn { border-left: 4px solid var(--mock); background: var(--mock-soft); padding: 12px 14px; border-radius: 0 8px 8px 0; margin: 0 0 16px; font-size: 15px; }
+.warn b { color: var(--mock); }
+pre { background: var(--slate); color: #dfe6f5; font: 400 13px/1.55 var(--mono); padding: 14px; border-radius: 8px; overflow-x: auto; margin: 14px 0; max-width: 100%; }
+pre code { font-size: inherit; }
+pre .c { color: #8e99b3; }
+
+.diagram { margin: 22px auto; max-width: 620px; }
+.diagram svg { width: 100%; height: auto; display: block; }
+.diagram .scroller { overflow-x: auto; }
+.diagram .scroller svg { min-width: 520px; }
+.diagram .bx { fill: var(--panel); stroke: var(--rule); stroke-width: 1.2; }
+.diagram .hm { fill: var(--resin-soft); stroke: var(--resin); stroke-width: 1.4; }
+.diagram .t { fill: var(--ink); font: 600 13px var(--body); }
+.diagram .s { fill: var(--muted); font: 400 11px var(--mono); }
+.diagram .n { fill: var(--resin); font: 500 11px var(--mono); }
+.diagram .ar { stroke: var(--muted); stroke-width: 1.4; fill: none; }
+.diagram .arh { fill: var(--muted); }
+
+footer { border-top: 1px solid var(--rule); padding: 26px 0 50px; font-size: 13.5px; color: var(--muted); }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="index.html">Echoes</a>
+    <nav aria-label="Site"><a href="index.html">Overview</a><a href="intro.html">Intro</a><a href="start.html" aria-current="page">Get started</a><a href="why.html">Why</a><a href="roadmap.html">Roadmap</a><a href="inventory/index.html">Inventory</a></nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+<div class="hero">
+  <h1>Get started, <em>step by step</em>.</h1>
+  <p class="lede">From a fresh clone to a verified build, then your own design. Every command below is the real one; each step ends in something you can check.</p>
+  <ul class="toc" aria-label="On this page">
+    <li><a href="#needs">01 Requirements</a></li>
+    <li><a href="#install">02 Install</a></li>
+    <li><a href="#first">03 First build</a></li>
+    <li><a href="#panel">04 The panel</a></li>
+    <li><a href="#examples">05 Larger examples</a></li>
+    <li><a href="#own">06 Your own family</a></li>
+    <li><a href="#checks">07 Repo checks</a></li>
+    <li><a href="#uninstall">08 Uninstall</a></li>
+    <li><a href="#trouble">09 Troubleshooting</a></li>
+    <li><a href="#inventory">10 Inventory</a></li>
+    <li><a href="#contribute">11 Contribute</a></li>
+  </ul>
+</div>
+
+<section id="needs">
+  <div class="sheet">SHEET 01 · REQUIREMENTS</div>
+  <h2>What you need</h2>
+  <ul>
+    <li><b>Fusion 360</b>, installed, and an account to sign in to it.</li>
+    <li><b>Python 3.10 or newer.</b> The command line uses only the standard library.</li>
+    <li><b>git</b>, to clone the repository.</li>
+  </ul>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>System</th><th>State</th></tr></thead>
+      <tbody>
+        <tr><td>Windows</td><td><span class="pill ok">tested</span> builds, verify and the bootstrap script run</td></tr>
+        <tr><td>macOS</td><td><span class="pill mock">untested</span> the commands are documented; none has been proven on a Mac</td></tr>
+        <tr><td>Linux</td><td>the offline tests run; Fusion 360 itself does not, and <code>doctor</code> checks for Windows or macOS</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Get the code and work from the repository root. Every command on this page assumes that folder.</p>
+<pre><code>git clone https://github.com/glosbot/echoes.git
+cd echoes</code></pre>
+  <p class="small">On Windows, if <code>python</code> is not found, use <code>py -3.13</code> in its place (any 3.10 or newer). On macOS, use <code>python3</code>.</p>
+</section>
+
+<section id="install">
+  <div class="sheet">SHEET 02 · INSTALL</div>
+  <h2>Install in five steps</h2>
+  <figure class="diagram">
+    <div class="scroller"><svg viewBox="0 0 620 120" role="img" aria-labelledby="instTitle" xmlns="http://www.w3.org/2000/svg">
+      <title id="instTitle">Install order: doctor, install, start Fusion, health, verify hello_box</title>
+      <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="arh" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+      <rect class="bx" x="4" y="20" width="108" height="72" rx="8"/><text class="n" x="58" y="42" text-anchor="middle">01</text><text class="t" x="58" y="62" text-anchor="middle">doctor</text><text class="s" x="58" y="80" text-anchor="middle">check machine</text>
+      <path class="ar" d="M112,56 L128,56" marker-end="url(#ah)"/>
+      <rect class="bx" x="130" y="20" width="108" height="72" rx="8"/><text class="n" x="184" y="42" text-anchor="middle">02</text><text class="t" x="184" y="62" text-anchor="middle">install</text><text class="s" x="184" y="80" text-anchor="middle">copy add-in</text>
+      <path class="ar" d="M238,56 L254,56" marker-end="url(#ah)"/>
+      <rect class="hm" x="256" y="20" width="108" height="72" rx="8"/><text class="n" x="310" y="42" text-anchor="middle">03</text><text class="t" x="310" y="62" text-anchor="middle">start Fusion</text><text class="s" x="310" y="80" text-anchor="middle">you do this</text>
+      <path class="ar" d="M364,56 L380,56" marker-end="url(#ah)"/>
+      <rect class="bx" x="382" y="20" width="108" height="72" rx="8"/><text class="n" x="436" y="42" text-anchor="middle">04</text><text class="t" x="436" y="62" text-anchor="middle">health</text><text class="s" x="436" y="80" text-anchor="middle">ok: true</text>
+      <path class="ar" d="M490,56 L506,56" marker-end="url(#ah)"/>
+      <rect class="bx" x="508" y="20" width="108" height="72" rx="8"/><text class="n" x="562" y="42" text-anchor="middle">05</text><text class="t" x="562" y="62" text-anchor="middle">verify</text><text class="s" x="562" y="80" text-anchor="middle">pass: true</text>
+    </svg></div>
+    <figcaption>The highlighted step is the one only a person does.</figcaption>
+  </figure>
+
+  <h3>Optional: a virtual environment with a short command</h3>
+  <p>The bootstrap script finds Python 3.10 or newer, creates <code>.venv</code> in the repository, installs the command line there and runs the doctor. It is safe to run twice. It does not touch Fusion. It needs network access once, to fetch the packaging tools.</p>
+<pre><code><span class="c"># Windows (PowerShell)</span>
+powershell -ExecutionPolicy Bypass -File setup/bootstrap.ps1
+.venv\Scripts\Activate.ps1
+
+<span class="c"># macOS (untested)</span>
+bash setup/bootstrap.sh
+source .venv/bin/activate</code></pre>
+  <div class="expect"><b>Expect</b> exit code 0 and <code>bootstrap ok</code>. The last line is JSON from the doctor with <code>"blocking": []</code>. Checks listed under <code>"setup_pending"</code> fail until you install and start Fusion; that is expected. A nonzero exit is a real failure: read the <code>bootstrap FAILED:</code> line.</div>
+  <p>Inside the activated environment, <code>echoes &lt;command&gt;</code> is the same as <code>python cli/echoes.py &lt;command&gt;</code>. The rest of this page writes the long form, which always works. The command line runs from a checkout only.</p>
+
+  <h3>1. Check the machine</h3>
+<pre><code>python cli/echoes.py doctor
+python cli/echoes.py doctor --json   <span class="c"># the same, as one JSON object</span></code></pre>
+  <div class="expect"><b>Expect</b> a list of checks, each with a fix for anything that failed. Before install and before Fusion starts, the add-in, config, exec, server and token checks show <code>todo</code>. That is expected.</div>
+
+  <h3>2. Install the add-in</h3>
+<pre><code>python cli/echoes.py install</code></pre>
+  <p>This copies the add-in into Fusion's AddIns folder and writes the driver's <code>config.json</code>. It also <b>enables running Python inside Fusion</b> (<code>/api/exec</code>), because <code>verify</code> needs it, and prints that it did. Anything that can read the driver's token can then run Python inside Fusion with your permissions.</p>
+<pre><code>python cli/echoes.py install --no-exec   <span class="c"># turn it off: generate still works, verify and exec stop</span>
+python cli/echoes.py install --exec      <span class="c"># turn it back on</span></code></pre>
+  <p class="small">Restart Fusion after either. A later plain <code>install</code> keeps the choice already in <code>config.json</code>. If you edited files inside the installed copy, <code>install</code> moves that copy to a backup folder next to Fusion's AddIns folder instead of deleting it, and prints where. Re-run <code>install</code> and restart Fusion after changing anything under <code>driver/addin/</code>.</p>
+  <p class="small"><b>Developer tool.</b> With Fusion running, <code>python cli/echoes.py reload</code> copies the add-in again and restarts it in place: server, menu entry, panel and the cached driver and design modules, in a few seconds. It reloads code, so it needs exec on; it refuses while a job runs. The first install, and turning exec on or off, still need a Fusion start.</p>
+  <p class="small"><code>install</code> may also remove a stale duplicate registration of the add-in from Fusion's script list. It does that only while Fusion is closed (while it runs, <code>install</code> stops and asks you to close it) and writes a <code>.echoes-backup</code> copy of each edited file first.</p>
+
+  <h3>3. Start Fusion 360</h3>
+  <p>Start it, or restart it if it was open. Sign in if it asks. The add-in starts with Fusion. If it did not, enable <b>EchoesDriver</b> once in <i>Utilities → Add-Ins</i>.</p>
+
+  <h3>4. Health check</h3>
+<pre><code>python cli/echoes.py health --wait 120</code></pre>
+  <div class="expect"><b>Expect</b> a line starting <code>ok:</code> with the driver's name, version and pending job count. <code>--wait</code> keeps asking for up to that many seconds while Fusion starts.</div>
+</section>
+
+<section id="first">
+  <div class="sheet">SHEET 03 · FIRST BUILD</div>
+  <h2>List, build, verify, render</h2>
+
+  <h3>See what is there</h3>
+<pre><code>python cli/echoes.py models             <span class="c"># model ids, each with its family</span>
+python cli/echoes.py schema hello_box   <span class="c"># the parameter contract: keys, defaults, ranges, steps</span></code></pre>
+  <p>The example model ids are <code>hello_box</code>, <code>te_sign_v3</code> and <code>icefinder_v0</code>.</p>
+
+  <h3>Build the hello box</h3>
+<pre><code>python cli/echoes.py generate hello_box
+python cli/echoes.py generate hello_box --set width=80 --set lid_enabled=false</code></pre>
+  <p><code>generate</code> creates a scratch document named <code>echoes_hello_box</code> the first time, switches to it and builds there. It never builds into a document you opened yourself, and once you save a scratch document it is yours: the next <code>generate</code> makes a new one. Values after <code>--set</code> are read as JSON when they parse, so <code>false</code> and <code>80</code> become a boolean and a number. <code>--params-json</code> takes a whole JSON object instead. <code>--no-wait</code> returns a job id at once; read it later with <code>python cli/echoes.py result &lt;job_id&gt;</code>.</p>
+
+  <h3>Verify it</h3>
+<pre><code>python cli/echoes.py verify hello_box</code></pre>
+  <div class="expect"><b>Expect</b> <code>VERIFY:{"pass": true, "errors": []}</code> and exit code 0. The payload builds the defaults in its own scratch document, checks two solid bodies, their bounding boxes, material in the walls, floor and lid, and void in the cavity; then rebuilds without the lid and expects one body.</div>
+
+  <h3>Take a picture</h3>
+<pre><code>python cli/echoes.py render                  <span class="c"># saves the current viewport as a PNG and prints its path</span>
+python cli/echoes.py render --dir renders    <span class="c"># or into a folder you choose</span></code></pre>
+  <p class="small">Without <code>--dir</code>, pictures go to <code>renders</code> in the driver's config folder. Render shows whatever the viewport shows; probes, not pictures, are the proof. Any command takes <code>--json</code> to print exactly one JSON object.</p>
+</section>
+
+<section id="panel">
+  <div class="sheet">SHEET 04 · THE PANEL</div>
+  <h2>The same thing with sliders</h2>
+  <p>In Fusion: <b>Solid → Create → Echoes Driver</b>. Pick <code>hello_box</code>, move the sliders, press <b>Generate</b>. Like the command line, the panel builds in its own Echoes document for that design (made on the first press, reused after) and never in your documents; the trash button clears only that document.</p>
+  <p>The panel lists the designs it can build. Parametric ones get sliders and <b>Generate</b>. IceFinder is a fixed design: it shows a short note and one <b>Build</b> button that runs the family's own build and checks, the same as <code>verify icefinder</code> (sheet 05). It takes several minutes and Fusion stays busy until it ends; the panel then says whether all checks passed, or which failed. Build runs family code, so it needs exec on, like <code>verify</code>. <code>models</code> lists every design and marks how each is built.</p>
+  <p><b>My designs</b> adds a folder of your own design families: press <b>My designs</b>, choose <b>Add a folder</b>, pick the folder, tick the designs to show, and save. The list lives in the driver's config on your machine, never in the repository.</p>
+</section>
+
+<section id="examples">
+  <div class="sheet">SHEET 05 · LARGER EXAMPLES</div>
+  <h2>IceFinder and the TE sign</h2>
+
+  <h3>IceFinder: Build or verify, never Generate</h3>
+  <p>IceFinder is built by its own build and checks: <b>Build</b> in the panel, or the command below. <code>generate icefinder_v0</code> refuses and names it. The plan files the build reads ship with the repository. Fusion's own Python has no numpy, so after you change the layout, contract or board inputs one step runs on your machine first and rewrites them; the build refuses stale ones and names that step.</p>
+<pre><code>python cli/echoes.py verify icefinder
+
+<span class="c"># only after changing the layout, contract or board inputs (needs numpy)</span>
+python -B -X utf8 families/icefinder/05_tests/make_verify_snapshots.py</code></pre>
+  <div class="expect"><b>Expect</b> one <code>VERIFY:</code> line. The last recorded run passed on Windows with 54 passing gates. A pass covers exactly the checks listed in the family's intent; it does not close the open requirements, and nothing has been printed or fit-approved.</div>
+  <p class="small">The family's offline tests need numpy and jsonschema; the list is in <a href="https://github.com/glosbot/echoes/blob/main/families/icefinder/README.md">its README</a>.</p>
+
+  <h3>The TE sign: a long build</h3>
+  <p>A full build of <code>te_sign_v3</code> takes about eight minutes. The command line submits it without blocking; do not retry while it runs.</p>
+<pre><code>python cli/echoes.py verify te_sign --deadline 1200
+python cli/echoes.py verify te_sign --deadline 1200 --define ISOLATED_LAYER=back_panel   <span class="c"># one layer only</span></code></pre>
+  <p class="small">The one-layer form is the fast loop while you work on one part. Run the full build once at the end to catch effects between layers. Layer names are in <a href="https://github.com/glosbot/echoes/blob/main/families/te_sign/README.md">its README</a>.</p>
+</section>
+
+<section id="own">
+  <div class="sheet">SHEET 06 · YOUR OWN FAMILY</div>
+  <h2>Add a design of your own</h2>
+  <ol>
+    <li><b>Make the folder.</b> Under <code>families/</code>, or in a folder of your own added through <b>My designs</b>. Use the same layout as <code>hello_box</code>: <code>intent.md</code>, <code>01_components/</code>, <code>02_models/&lt;id&gt;_model.py</code>, <code>05_tests/verify_&lt;family&gt;.py</code>.</li>
+    <li><b>Write the intent first.</b> Start from <a href="https://github.com/glosbot/echoes/blob/main/templates/design_intent.md">the intent template</a>; the rules are in <a href="https://github.com/glosbot/echoes/blob/main/docs/design-intent.md">design intent</a>. Tag every number that matters.</li>
+    <li><b>Write the component and the schema.</b> One set of defaults that equals the schema and the intent table. Validate inputs and fail with a clear message: the driver does not enforce ranges, and it lists unknown keys as <code>ignored_keys</code> instead of rejecting them.</li>
+    <li><b>Copy the verify payload</b> from <code>families/hello_box/05_tests/verify_hello_box.py</code> and change the checks: expected numbers computed from the parameters, probes on the feature and on its neighbours, at least one non-default configuration.</li>
+    <li><b>Run the loop.</b></li>
+  </ol>
+<pre><code>python cli/echoes.py models                    <span class="c"># your model id is listed</span>
+python cli/echoes.py schema &lt;model_id&gt;         <span class="c"># keys, defaults, ranges match the intent table</span>
+python cli/echoes.py verify &lt;family&gt;           <span class="c"># VERIFY:{"pass": true, ...}</span>
+python cli/echoes.py generate &lt;model_id&gt; --set &lt;key&gt;=&lt;edge value&gt;</code></pre>
+  <p>The verify payload contract, the globals it receives and the helpers it calls are in <a href="https://github.com/glosbot/echoes/blob/main/driver/README.md">the driver README</a>. The full walk-through from a brief to a verified family, the copy-paste actions and the manufacturing skills are in the agent guides, reached from <a href="https://github.com/glosbot/echoes/blob/main/AGENTS.md">AGENTS.md</a>. They are written for agents and work just as well for people.</p>
+  <div class="contract"><b>Two things that save hours.</b> Fusion caches Python, so payloads reload your modules; the driver does this for you. And never guess a sketch plane's axes: on the XZ and YZ planes, convert points with <code>sketch.modelToSketchSpace()</code>.</div>
+</section>
+
+<section id="checks">
+  <div class="sheet">SHEET 07 · REPO CHECKS</div>
+  <h2>Run the checks</h2>
+<pre><code>python tools/check.py             <span class="c"># about 20 seconds, no Fusion, no dependencies</span>
+python tools/check.py --all       <span class="c"># everything in tests/, about a minute</span>
+python tools/check_integrity.py   <span class="c"># hash-bound files are byte-identical to their manifests</span></code></pre>
+  <p>The quick check covers what protects you: hash-bound files intact, the driver never touching a document it does not own, install and uninstall, the server's token, host and exec guards, and the hello_box example. It also runs the inventory page tests when node is on PATH, and prints a skip line when it is not.</p>
+<pre><code>python -m unittest discover -s tests/driver -t .   <span class="c"># the driver tests alone, offline, against a fake Fusion API</span>
+
+cd families/te_sign/05_tests                          <span class="c"># the TE sign's offline suite (needs its listed packages)</span>
+python -m pytest -q</code></pre>
+  <p class="small">Each family keeps its own offline tests in <code>families/&lt;name&gt;/05_tests/</code>. Geometry is proven only inside Fusion, with <code>verify</code>. Line endings matter: hash-bound files are checked byte for byte, and the repository's settings keep them exact.</p>
+</section>
+
+<section id="uninstall">
+  <div class="sheet">SHEET 08 · UNINSTALL</div>
+  <h2>Remove it</h2>
+<pre><code>python cli/echoes.py uninstall            <span class="c"># removes the installed add-in copy</span>
+python cli/echoes.py uninstall --purge    <span class="c"># also deletes the driver's own files in its config folder</span></code></pre>
+  <ul>
+    <li>An unchanged copy is deleted. A copy you changed is <b>moved</b> to a backup folder next to Fusion's AddIns folder, never deleted, and the output names it.</li>
+    <li>A folder that <code>install</code> did not create is refused, and nothing changes.</li>
+    <li><code>--purge</code> deletes only the files the driver writes there (config, <code>server.json</code>, logs, renders) and removes the folder only if it is then empty. Anything else is left and listed. It refuses a link, a drive root, your home folder or the repository. It does not delete the backups.</li>
+    <li>The <code>.venv</code> from the bootstrap lives inside the repository folder; deleting the clone removes it.</li>
+  </ul>
+</section>
+
+<section id="trouble">
+  <div class="sheet">SHEET 09 · TROUBLESHOOTING</div>
+  <h2>When something goes wrong</h2>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>You see</th><th>What it means</th><th>Do this</th></tr></thead>
+      <tbody>
+        <tr><td><code>health</code> fails, or connections are refused</td><td>Fusion is not running, the add-in did not start, or a job is holding Fusion's main thread</td><td>Run <code>doctor</code> and follow its fix. If a long job is running, wait for it. If nothing answers, restart Fusion.</td></tr>
+        <tr><td>A build takes minutes</td><td>Possibly normal: the TE sign takes about eight</td><td>Know the family's normal time (its README says). One status check after the deadline is fine; <b>a retry loop is not</b>. Each stuck request makes it worse.</td></tr>
+        <tr><td>A job will not stop</td><td>Jobs cannot be cancelled. A timeout only limits how long the caller waits</td><td>Wait, or restart Fusion.</td></tr>
+        <tr><td><code>exec is disabled ... "allow_exec"</code></td><td>Exec was turned off at install</td><td>Only if you want it: <code>install --exec</code>, then restart Fusion.</td></tr>
+        <tr><td>A 409 refusal</td><td>The active document was not created by the driver, or it has been saved</td><td>Use <code>generate</code> (it makes its own scratch document) or <code>generate --here</code> only in a driver-owned one.</td></tr>
+        <tr><td>Your edit seems to have no effect</td><td>Fusion caches Python</td><td>Build through the driver, which reloads modules. After editing the add-in or the server, run <code>reload</code> (or <code>install</code> and restart Fusion).</td></tr>
+        <tr><td>Tempted to open a second Fusion</td><td>The driver works with one Fusion instance</td><td>Do not launch a second one; restart the one you have.</td></tr>
+        <tr><td><code>config</code> check fails, server does not start</td><td>A malformed <code>config.json</code>, for example <code>"false"</code> in quotes</td><td>Booleans must be real JSON booleans; the check names the key.</td></tr>
+        <tr><td>icefinder: a snapshot refusal</td><td>The layout, contract or board inputs changed after the shipped plan files were made</td><td>Run <code>make_verify_snapshots.py</code> (needs numpy, see sheet 05), then build again.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Where to look:</p>
+  <ul>
+    <li><b>Config, token and logs</b> live in the driver's config folder: <code>%APPDATA%\EchoesDriver</code> on Windows, <code>~/Library/Application Support/EchoesDriver</code> on macOS.</li>
+    <li>Each job writes <code>logs/job_&lt;id&gt;.txt</code> there; the add-in writes <code>logs/addin.log</code>.</li>
+    <li>What is running right now (there is no command for this; the bundled client asks the server):</li>
+  </ul>
+<pre><code>python -c "import sys, json; sys.path.insert(0, 'driver/client'); import echoes_client as ec; print(json.dumps(ec.call('GET', '/api/queue'), indent=2))"</code></pre>
+</section>
+
+<section id="inventory">
+  <div class="sheet">SHEET 10 · INVENTORY</div>
+  <h2>Use the filament inventory</h2>
+  <ol>
+    <li><b>Open</b> <a href="inventory/index.html">the inventory</a>. The shelf starts empty. The standalone page works offline.</li>
+    <li><b>Add or restore.</b> <i>Add filament</i> for a colour, finish and material; or <i>Import JSON</i> to restore a backup. Import checks the file and asks before replacing the whole library; it does not merge, so export first.</li>
+    <li><b>Find a match.</b> Search by colour, brand or code; filter by material or use.</li>
+    <li><b>Keep a copy.</b> Nothing auto-saves. Save a browser copy on a trusted device, or download a JSON backup and keep it privately, outside the repository.</li>
+  </ol>
+  <p class="small">Swatches illustrate colour; they do not measure what is left. The backup format and every limit are in <a href="inventory/guide.html">the guide</a>.</p>
+</section>
+
+<section id="contribute">
+  <div class="sheet">SHEET 11 · CONTRIBUTE</div>
+  <h2>Send your change back</h2>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>You changed</th><th>Do this</th></tr></thead>
+      <tbody>
+        <tr><td>Docs only</td><td>Open the pull request.</td></tr>
+        <tr><td>Code</td><td><code>python tools/check.py</code>, and any test near your change.</td></tr>
+        <tr><td>Geometry</td><td>Also <code>python cli/echoes.py verify &lt;family&gt;</code> in Fusion if you have it. Paste the <code>VERIFY:</code> line.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <ul>
+    <li>Keep a design's intent, its component defaults and its schema in step.</li>
+    <li>Say what you could not test. That is fine; hiding it is not.</li>
+    <li>Keep generated output, renders, exports, machine paths and personal data out of commits.</li>
+    <li>Contributions are accepted under the same licence as the files they change. <a href="why.html">Why these licences</a>.</li>
+  </ul>
+  <p class="small">The CI workflow runs on every push to main and every pull request (ubuntu).</p>
+
+  <h3>The PCB engine</h3>
+  <div class="warn"><b>Experimental, not validated.</b> Its installer is Windows-only and has never been executed from this repository; only offline tests have run. If you want to help prove it, start with <a href="https://github.com/glosbot/echoes/blob/main/pcb/README.md">its README</a> and the six steps on the <a href="roadmap.html">roadmap</a>. Do not rely on its output for a real board.</div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">Echoes code is AGPL-3.0-or-later, designs CERN-OHL-S-2.0, docs and pictures CC-BY-SA-4.0 (paths in <a href="https://github.com/glosbot/echoes/blob/main/LICENSING.md">LICENSING.md</a>). Fusion 360 and KiCad are products of their owners and are not part of this project.</div>
+</footer>
+
+</body>
+</html>

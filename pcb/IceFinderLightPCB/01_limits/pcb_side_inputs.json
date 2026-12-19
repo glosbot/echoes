@@ -1,0 +1,109 @@
+{
+ "schema_id": "echoes.pcb.pcb_side_inputs",
+ "schema_version": "1.1.0",
+ "design_id": "IceFinderLightPCB",
+ "provenance": "PCB-side authored inputs of the icefinder light board for the contract adapter (pcbsys/adapters/icefinder.py, contract.board = light). Outline, holes, zones and the anchors' positions come from contract 0.4 at export; this file carries only the PCB-side items: fabrication profile, layer count (the contract leaves it unresolved, 2|4), thickness check, hole kinds, copper-to-edge, chord, anchor rotations / tolerances, assembly side. Anchor rotations are derived from the light placement read-back (2026-12-13); footprint local axes not independently confirmed. fit_status is not an input: it follows the contract status (draft -> plan_only). The fabrication profile is the example profile of this repository; replace it with your fab's (pcb/docs/your-own-fab-and-supplier.md).",
+ "cad_family": "families/icefinder",
+ "contract": {
+  "path": "00_contract/mechanical_interface.json",
+  "schema_path": "00_contract/mechanical_interface_v2.schema.json",
+  "sha256_path": "00_contract/mechanical_interface.sha256",
+  "expected_schema_id": "echoes.icefinder_v0.mechanical_interface/2",
+  "accepted_versions": [
+   "0.4"
+  ],
+  "board": "light"
+ },
+ "param_overrides": {},
+ "export_parameters": {
+  "board": {
+   "fabrication_profile_id": "fab_4l_fine_1oz_v1",
+   "layer_count": 4,
+   "thickness_mm": 0.8,
+   "note": "4 layers, 0.8 mm: check 0.8 mm against your fab's 4-layer thickness list (the example profile marks it unconfirmed)"
+  },
+  "clearances": {
+   "metal_part_to_antenna_mm": 15.0,
+   "copper_to_edge_mm": 0.3
+  },
+  "tolerances": {
+   "assembly_placement_mm": 0.1,
+   "assembly_rotation_deg": 2.0
+  },
+  "overhang_margin_mm": 0.25,
+  "outline_tessellation_chord_mm": 0.01,
+  "holes": {
+   "H1": {
+    "kind": "clear",
+    "plated": false
+   },
+   "H2": {
+    "kind": "clear",
+    "plated": false
+   },
+   "H3": {
+    "kind": "clear",
+    "plated": false
+   }
+  },
+  "anchors": {
+   "MODE_SW": {
+    "kind": "switch",
+    "tol_xy_mm": 0.15,
+    "tol_deg": 1.0,
+    "tol_z_mm": 0.2,
+    "rot_deg": 255.5,
+    "datum": "MODE switch origin on the 194.5 deg ray at origin_R (contract edge_parts.mode), light underside, actuator along the ray; rot_deg 255.5 derived from placement read-back (light_placement.json SW101 rot_k 44.5 in the drawer-frame board, +60 to the page frame = 104.5, bottom side -> CAD 255.5), footprint local axes not independently confirmed (was the estimate 284.5)"
+   },
+   "SLIDE_SW": {
+    "kind": "switch",
+    "tol_xy_mm": 0.15,
+    "tol_deg": 1.0,
+    "tol_z_mm": 0.2,
+    "rot_deg": 184.4,
+    "datum": "slide switch origin on the 265.6 deg ray at origin_R (contract edge_parts.slide), light underside, knob along the ray; rot_deg 184.4 derived from placement read-back (light_placement.json SW102 rot_k 115.6, +60 = 175.6, bottom side -> CAD 184.4), footprint local axes not independently confirmed (was the estimate 355.6)"
+   },
+   "CONN_J102": {
+    "kind": "connector",
+    "tol_xy_mm": 0.1,
+    "tol_deg": 1.0,
+    "tol_z_mm": 0.1,
+    "rot_deg": 30.0,
+    "datum": "board-to-board plug centre at interconnect.position dt, light underside; rot_deg 30.0 derived from placement read-back (light_placement.json J102 rot_k 270, +60 = 330, bottom side -> CAD 30), footprint local axes and pin correspondence not independently confirmed (was the estimate 150.0)"
+   }
+  },
+  "collision_participants": [
+   {
+    "name": "GNSS coax 1.13 on the light underside",
+    "kind": "cable",
+    "required": true
+   }
+  ]
+ },
+ "transforms": {
+  "step": {
+   "export_command": "kicad-cli pcb export step --include-tracks --include-pads --user-origin=100x100mm (Z datum calibrated by pcbsys step-cal)",
+   "xy": "x_step = x_cad ; y_step = y_cad (KiCad STEP export is right-handed with Y up; the user origin removes origin_offset_mm)",
+   "z": "z_cad = z_step + (cad_constraints.board.z_top - measured_step_z_of_board_top_mm)",
+   "z_offset_source": "measured at G0 by `pcbsys step-cal` (kicad-cli pcb export step --no-components --include-tracks --include-pads; OpenCASCADE reader): STEP z of the top outer-copper pad face = measured_step_z_of_board_top_mm (KiCad 9.0.8: t - 0.05); never assumed",
+   "measured_step_z_of_board_top_mm": null
+  },
+  "calibration": {
+   "status": "unverified",
+   "report_path": null,
+   "report_sha256": null,
+   "toolchain_lock_sha256": null
+  }
+ },
+ "manufacturer_facts": [],
+ "pcb_choices": [
+  {
+   "id": "assembly_side",
+   "decision_id": "IF-C0.3-light",
+   "key": "assembly_side",
+   "value": "both",
+   "rationale": "contract 0.3: LEDs and the microphone on the light top; connector, switches and sensors on the light underside (B.Cu, frames.pcb.light)"
+  }
+ ],
+ "proposed_cad_changes": []
+}

@@ -1,0 +1,45 @@
+(version 1)
+# fab_4l_std_1oz_v1 - EXAMPLE 4-layer fab profile (pcbsys-owned). Replace the numbers with your own fab's published
+# capabilities (pcb/docs/your-own-fab-and-supplier.md). Design values from
+# profiles.json (at or above the vendor minimums on https://fab.example/capabilities/pcb-capabilities,
+# re-read at G0; keep your own snapshot of the page).
+# Copy next to a board as <board>.kicad_dru; G5 checks that the copy is byte-identical.
+(rule "fab4l track width"
+	(constraint track_width (min 0.15mm)))
+(rule "fab4l clearance"
+	(constraint clearance (min 0.15mm)))
+(rule "fab4l via drill"
+	(condition "A.Type == 'Via'")
+	(constraint hole_size (min 0.3mm)))
+(rule "fab4l via diameter"
+	(condition "A.Type == 'Via'")
+	(constraint via_diameter (min 0.7mm)))
+(rule "fab4l PTH drill"
+	(condition "A.Type == 'Pad' && A.Pad_Type == 'Through-hole'")
+	(constraint hole_size (min 0.3mm)))
+(rule "fab4l NPTH drill"
+	(condition "A.Type == 'Pad' && A.Pad_Type == 'NPTH, mechanical'")
+	(constraint hole_size (min 0.5mm)))
+(rule "fab4l annular ring"
+	(constraint annular_width (min 0.2mm)))
+(rule "fab4l hole to hole"
+	(constraint hole_to_hole (min 0.5mm)))
+(rule "fab4l via to track"
+	(condition "A.Type == 'Via' && B.Type == 'Track'")
+	(constraint clearance (min 0.2mm)))
+(rule "fab4l copper to edge"
+	(constraint edge_clearance (min 0.3mm)))
+(rule "fab4l silk width"
+	(layer "?.Silkscreen")
+	(constraint text_thickness (min 0.15mm)))
+(rule "fab4l silk text height"
+	(layer "?.Silkscreen")
+	(constraint text_height (min 1.0mm)))
+(rule "fab4l silk to pad"
+	(constraint silk_clearance (min 0.15mm)))
+# pcbsys rules-loaded sentinel: nothing on a real board is on net PCBSYS_CANARY. pcbsys adds a 1.0 mm
+# canary track on that net to a scratch copy of every board it DRCs; a missing "max width 0.5000 mm"
+# track_width violation proves the rule file was not loaded (kicad-cli silently drops a malformed file).
+(rule "pcbsys canary sentinel"
+	(condition "A.NetName == 'PCBSYS_CANARY'")
+	(constraint track_width (max 0.5mm)))

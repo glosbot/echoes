@@ -1,0 +1,40 @@
+# Pinned runtimes, venvs, downloads, headless KiCad config (created by system/setup/install_tools.ps1)
+.tools/
+
+# Python caches
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Generated per-run output (re-creatable; evidence you want to keep belongs in a report, not here)
+system/flow_runs/
+**/results/*/work/
+**/review_copies/
+**/06_exports/*/work/
+**/03_layout/route/
+**/02_circuit/build/
+# ...except test fixtures: the tests read these committed stand-in build files (git check-ignore must print nothing
+# for any file under system/*/tests/fixtures/)
+!system/*/tests/fixtures/**/02_circuit/build/
+
+# Parts-supplier snapshots (`pcbsys parts-snapshot`): raw supplier responses and the evidence file with the full
+# request URLs. They stay on your machine; un-ignore one deliberately if you decide to publish it.
+**/reports/parts_raw/
+**/reports/parts_evidence_*.json
+!system/*/tests/fixtures/**/reports/parts_raw/
+!system/*/tests/fixtures/**/reports/parts_evidence_*.json
+
+# Vendor-derived libraries fetched on your machine (see system/libs/README.md)
+system/libs/fab/
+TestBoard1LedPCB/lib/Echoes_FAB.*
+TestBoard1LedPCB/kicad/
+
+# Scratch and KiCad GUI per-user files (the GUI rewrites any project it opens; never open a working project)
+tmp/
+*.kicad_prl
+*-backups/
+fp-info-cache
+*.lck
+_autosave-*
+*-bak
+TestBoard1LedPCB/lib/import_ids.json

@@ -1,0 +1,13 @@
+{
+  "schema_id": "echoes.pcb.flow",
+  "schema_version": "1.0.0",
+  "name": "s0_demo",
+  "note": "The S0 capability demo circuit (pcb/CapabilityDemoPCB, read-only). Used by pcbsys tests as the end-to-end flow fixture; its scripts import the shared adapters from system/pcbsys/boardkit.",
+  "root": "src",
+  "circuit": {"script": "circuit.py", "args": ["{out}"], "netlist": "demo.net",
+              "schematic": "demo.kicad_sch", "source_manifest": "source_manifest.json"},
+  "layout": {"script": "place.py", "args": ["{sch_net}", "{board}", "{out}/placement.json", "{fp_dir}"],
+             "board": "demo.kicad_pcb"},
+  "rules": {"rule_file": "demo.kicad_dru"},
+  "bom_fields": "Reference,Value,Footprint,SUPPLIER_PN,${QUANTITY}"
+}

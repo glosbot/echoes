@@ -1,0 +1,164 @@
+{
+ "design": "ExampleBoardPCB",
+ "budget": "04_checks/electrical_budget.json",
+ "rows": [
+  {
+   "id": "reproduce",
+   "requirement": "budget == output of its declared generator (G8 must reproduce it)",
+   "generator": "pcb/ExampleBoardPCB/04_checks/budget_gen.py",
+   "generator_sha256": "292ffe26a6da204575fdea97dfa541d5baaad27f3c9d31756eedb102cb1838ad",
+   "exit_code": 0,
+   "isolation": "-I -B -X utf8, cwd = a fresh temp dir",
+   "regenerated_sha256": "d88c83b7f27e506969ab44c3064971455defca72fa4d945aece53bacf7397376",
+   "budget_sha256": "d88c83b7f27e506969ab44c3064971455defca72fa4d945aece53bacf7397376",
+   "status": "PASS",
+   "detail": "byte-identical (47159 bytes)"
+  },
+  {
+   "id": "circuit_binding",
+   "requirement": "built pack and its R_ILIM / R_ISET equal the budget row (D16)",
+   "pack": "LP543450_1000_1C",
+   "board_protector_populated": false,
+   "parts": {
+    "R_ILIM (TPS2553 ILIM)": {
+     "ref": "R10",
+     "circuit_k": 29.4,
+     "budget_k": 29.4
+    },
+    "R_ISET (BQ25185 ISET)": {
+     "ref": "R3",
+     "circuit_k": 1.0,
+     "budget_k": 1.0
+    }
+   },
+   "status": "PASS",
+   "detail": "circuit values == budget row; board protector variant == manifest"
+  },
+  {
+   "id": "R14_usb_input_mA",
+   "requirement": "USB input worst case <= 500 mA (ILIM500 max + VBUS-domain loads)",
+   "recomputed": 501.09,
+   "unit": "mA",
+   "ilim500_max_mA": 498.0,
+   "vbus_domain_mA": 3.087,
+   "unquantified_in_sum": [],
+   "unquantified_elsewhere": [
+    "usb_r6.no_pack_cap = {\"sys_W_min\": 1.98, \"firmware_total_cap_W\": 1.69}"
+   ],
+   "outside_the_sum_by_owner": [],
+   "proven_lower_bound": 500.087,
+   "stated": 501.1,
+   "limit": "<= 500.0",
+   "op": "<=",
+   "status": "FAIL",
+   "limit_violation": true,
+   "detail": "LIMIT VIOLATED: 501.1 not <= 500.0 (the quantified contributors alone reach 500.087) | also contributors not quantified: contributor(s) named as unquantified (a number against 'unspecified' is no guaranteed maximum) [\"usb_r6.vbus_domain_outside_ilim_mA key 'BQ25185 IQ_IN max (may sit outside the ILI",
+   "closed_world_open": true
+  },
+  {
+   "id": "R09_off_state_uA",
+   "requirement": "OFF drain (sum of guaranteed maxima at spec points) <= R09 limit",
+   "recomputed": 9.5,
+   "unit": "uA",
+   "variant": "U3/Q1 DNP",
+   "unquantified_in_sum": [
+    "BQ25185 CE pin leakage through R5 100 k from SYS (SLUSF65B 5.5 LOGIC PINS gives the CE pin VIL 0.4 V / VIH 1.3 V only and no input-leakage row; the ILKG 1 uA row is STAT1/STAT2): the owner's ruling D26"
+   ],
+   "unquantified_elsewhere": [
+    "off_state_uA.over_temperature_extra_uA = \"ESTIMATE 1..5 uA more over temperature (FET IDSS, TPS2553-1 IIN_off at 85 C; no datasheet maximum is cited at that poin"
+   ],
+   "outside_the_sum_by_owner": [],
+   "stated": 9.5,
+   "limit": "<= 15.0",
+   "op": "<=",
+   "status": "BLOCKED",
+   "detail": "OFF contributors not quantified: UNKNOWN / non-numeric inside the sum [\"BQ25185 CE pin leakage through R5 100 k from SYS (SLUSF65B 5.5 LOGIC PINS gives the CE pin VIL 0.4 V / VIH 1.3 V only and no input-leakage row; the ILKG 1 uA row is STAT1/STAT2): the owner's ruling D26\"]; drain outside the checked su"
+  },
+  {
+   "id": "J2_connector_margin",
+   "requirement": "J2 strip connector: rating margin over the hardware bound >= 30 %",
+   "recomputed": 26.2,
+   "unit": "%",
+   "bound_A": 0.738,
+   "rating_A": 1.0,
+   "budget_key": "j2_margin_vs_1A_pct",
+   "stated": 26.2,
+   "limit": ">= 30.0",
+   "op": ">=",
+   "status": "FAIL",
+   "limit_violation": true,
+   "detail": "LIMIT VIOLATED: 26.2 not >= 30.0"
+  },
+  {
+   "id": "J1_connector_margin",
+   "requirement": "J1 pack connector (JST ACH 2 A/contact) margin over IOS_max >= 30 %",
+   "unit": "%",
+   "bound_A": 0.967,
+   "rating_A": 2.0,
+   "stated": 51.7,
+   "limit": ">= 30.0",
+   "op": ">=",
+   "status": "PASS",
+   "limit_violation": false,
+   "detail": "within limit"
+  },
+  {
+   "id": "thermal_charger_U2",
+   "requirement": "charger worst dissipation: T_amb + P x theta_JA <= T_J max - 20 K",
+   "unit": "C",
+   "P_W": 0.99,
+   "theta_ja_C_per_W": 68.3,
+   "ambient_C": 34.0,
+   "tj_max_C": 125.0,
+   "stated": 101.6,
+   "limit": "<= 105.0",
+   "op": "<=",
+   "status": "PASS",
+   "limit_violation": false,
+   "detail": "within limit"
+  }
+ ],
+ "waiver_notes": [],
+ "open_intent_items_blocking_G8": [
+  {
+   "id": "D6b",
+   "where": "design_intent.md:663"
+  },
+  {
+   "id": "K5",
+   "where": "design_intent.md:736"
+  },
+  {
+   "id": "D8",
+   "where": "design_intent.md:779"
+  },
+  {
+   "id": "D14b",
+   "where": "design_intent.md:781"
+  },
+  {
+   "id": "D16",
+   "where": "design_intent.md:782"
+  },
+  {
+   "id": "D22",
+   "where": "design_intent.md:785"
+  },
+  {
+   "id": "D23",
+   "where": "design_intent.md:785"
+  },
+  {
+   "id": "D26",
+   "where": "design_intent.md:786"
+  }
+ ],
+ "intent_errors": [],
+ "summary": {
+  "PASS": 4,
+  "FAIL": 2,
+  "BLOCKED": 1,
+  "WAIVED": 0
+ },
+ "_fixture_note": "trimmed copy of the real G8 g8_budget_check.json (7 of 21 rows, real field shapes)"
+}

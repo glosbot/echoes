@@ -1,0 +1,964 @@
+{
+ "evidence_class": "paper study (analytic geometry, KiCad 9 courtyards, frozen base STEP sections); not a KiCad layout, not a Fusion check, not printed",
+ "date": "",
+ "chains": {
+  "untuned": {
+   "brain_top": [
+    3.67,
+    3.93,
+    4.19
+   ],
+   "standoff_gap_S": [
+    3.87,
+    4.0,
+    4.21
+   ],
+   "light_underside": [
+    7.54,
+    7.93,
+    8.4
+   ],
+   "light_underside_rss": [
+    7.737,
+    7.97,
+    8.203
+   ],
+   "light_top": [
+    8.24,
+    8.73,
+    9.3
+   ],
+   "light_top_rss": [
+    8.517,
+    8.77,
+    9.023
+   ]
+  },
+  "tuned": {
+   "brain_top": [
+    3.81,
+    3.93,
+    4.05
+   ],
+   "standoff_gap_S": [
+    3.87,
+    4.0,
+    4.21
+   ],
+   "light_underside": [
+    7.68,
+    7.93,
+    8.26
+   ],
+   "light_underside_rss": [
+    7.8,
+    7.97,
+    8.14
+   ],
+   "light_top": [
+    8.38,
+    8.73,
+    9.16
+   ],
+   "light_top_rss": [
+    8.573,
+    8.77,
+    8.967
+   ]
+  }
+ },
+ "tolerances": {
+  "boss_top_print": 0.1,
+  "brain_t": 0.16,
+  "light_t": 0.1,
+  "standoff_L": 0.13,
+  "seat": [
+   0.0,
+   0.08
+  ],
+  "brain_t_measured": 0.02,
+  "shell_crown_print": 0.1,
+  "lid_feature_print": 0.1,
+  "part_solder": 0.05,
+  "body_h_evqpu": 0.1,
+  "body_h_ssss8": 0.1,
+  "usb_h": 0.1,
+  "plug_h": 0.2,
+  "rec_h": 0.2
+ },
+ "connector": {
+  "receptacle": "Molex 52991-0208 , SD-52991-004 rev D: housing height 2.27, general tol +-0.2, 20 ckt A 4.5 / B 5.2 / C 8.8, width 5.4",
+  "plug": "Molex 53916-0208 , SD-53916-001 rev C: housing height 3.37 +-0.2, 20 ckt A 7.3 / B 4.5 / C 5.24, width (4.1); (W/O BOSS, W/O NAIL) = no polarising boss",
+  "mated_height": "(4) REFERENCE only, sheet 2 of SD-53916-001 'MATED DRAWING (REF.)'; no tolerance printed",
+  "effective_mating_length": "(0.85) reference, SD-53916-001 sheet 2",
+  "insertion_force_20ckt_initial_N": 21.5,
+  "withdrawal_force_20ckt_initial_min_N": 4.9,
+  "durability_cycles": 30,
+  "current_per_contact_A": 0.5,
+  "contact_resistance_mohm": "60 initial / 70 after durability",
+  "source_of_force_cycle_numbers": "Molex product specification 529910000-PS-000; re-read it before freezing",
+  "parallel_mating": "Molex catalogue page A-16 (MX07): 'Use only one connector per daughterboard in order to insure proper mating alignment'; product specification parallel-mating clause",
+  "polarised_to_pcb": "No (Molex part pages for 52991, e.g. 529910308 / 529910708 data sheets)"
+ },
+ "stack": {
+  "standoff_gap_S_range": [
+   3.87,
+   4.0,
+   4.21
+  ],
+  "S_minus_ref_4.0": [
+   -0.13,
+   0.0,
+   0.21
+  ],
+  "contact_engagement_if_full_seat_is_exactly_4.00": [
+   0.64,
+   0.85
+  ],
+  "compression_if_full_seat_is_exactly_4.00": 0.13,
+  "housing_sum_nested_check": "2.27 + 3.37 = 5.64 vs 4.0 ref: housings nest 1.64; the full-seat height has no published tolerance",
+  "light_board_flex_force_to_absorb_compression_N_EST": 6.7
+ },
+ "allowed_height_rule": "allowed height = worst-low underside (or S_min over brain parts) - lower obstacle worst-high top - solder 0.05 - 0.10 clearance",
+ "allowed_height_area_summary": {
+  "light_board_area_mm2": 3212.8,
+  "area_allowed_ge_2.0": 1313.7,
+  "area_1.0_to_2.0": 741.2,
+  "area_0.5_to_1.0": 1092.9,
+  "area_lt_0.5": 60.1
+ },
+ "light_underside_parts": [
+  {
+   "ref": "U4",
+   "part": "GNSS MAX-M10S",
+   "face": "light underside",
+   "height": 2.5,
+   "z_nominal": [
+    5.43,
+    7.93
+   ],
+   "worst_case_air_to_lowest_obstacle": 0.47,
+   "limiting_obstacle": "brain top D1 charge LED h 0.80",
+   "all_obstacles": [
+    [
+     0.47,
+     "brain top D1 charge LED h 0.80"
+    ],
+    [
+     0.67,
+     "brain top RSV_RAIL1 RESERVE rail-ready/backfeed part (SOT-563 class, <= 1.0 tall: sits under the upper GNSS) h 0.60"
+    ],
+    [
+     0.72,
+     "brain top R19 SDA pull-up h 0.55"
+    ],
+    [
+     0.72,
+     "brain top R20 SCL pull-up h 0.55"
+    ],
+    [
+     0.72,
+     "brain top R6 LED 1k h 0.55"
+    ],
+    [
+     0.72,
+     "brain top RSV_RAIL2 RESERVE rail-ready/backfeed passive (0402) h 0.55"
+    ]
+   ],
+   "pass_min_0.10": true
+  },
+  {
+   "ref": "J3",
+   "part": "GNSS U.FL",
+   "face": "light underside",
+   "height": 2.5,
+   "z_nominal": [
+    5.43,
+    7.93
+   ],
+   "worst_case_air_to_lowest_obstacle": 1.32,
+   "limiting_obstacle": "brain substrate top (S_min 3.87)",
+   "all_obstacles": [
+    [
+     1.32,
+     "brain substrate top (S_min 3.87)"
+    ]
+   ],
+   "pass_min_0.10": true
+  },
+  {
+   "ref": "C9",
+   "part": "GNSS decoupling",
+   "face": "light underside",
+   "height": 0.55,
+   "z_nominal": [
+    7.38,
+    7.93
+   ],
+   "worst_case_air_to_lowest_obstacle": 3.27,
+   "limiting_obstacle": "brain substrate top (S_min 3.87)",
+   "all_obstacles": [
+    [
+     3.27,
+     "brain substrate top (S_min 3.87)"
+    ]
+   ],
+   "pass_min_0.10": true
+  },
+  {
+   "ref": "C20",
+   "part": "RF shunt DNP",
+   "face": "light underside",
+   "height": 0.55,
+   "z_nominal": [
+    7.38,
+    7.93
+   ],
+   "worst_case_air_to_lowest_obstacle": 1.62,
+   "limiting_obstacle": "brain top SW3 RESET button h 1.60",
+   "all_obstacles": [
+    [
+     1.62,
+     "brain top SW3 RESET button h 1.60"
+    ],
+    [
+     3.27,
+     "brain substrate top (S_min 3.87)"
+    ]
+   ],
+   "pass_min_0.10": true
+  },
+  {
+   "ref": "C21",
+   "part": "RF shunt DNP",
+   "face": "light underside",
+   "height": 0.55,
+   "z_nominal": [
+    7.38,
+    7.93
+   ],
+   "worst_case_air_to_lowest_obstacle": 1.62,
+   "limiting_obstacle": "brain top SW3 RESET button h 1.60",
+   "all_obstacles": [
+    [
+     1.62,
+     "brain top SW3 RESET button h 1.60"
+    ],
+    [
+     3.27,
+     "brain substrate top (S_min 3.87)"
+    ]
+   ],
+   "pass_min_0.10": true
+  },
+  {
+   "ref": "R21",
+   "part": "GNSS RF 0R",
+   "face": "light underside",
+   "height": 0.55,
+   "z_nominal": [
+    7.38,
+    7.93
+   ],
+   "worst_case_air_to_lowest_obstacle": 1.62,
+   "limiting_obstacle": "brain top SW3 RESET button h 1.60",
+   "all_obstacles": [
+    [
+     1.62,
+     "brain top SW3 RESET button h 1.60"
+    ],
+    [
+     3.27,
+     "brain substrate top (S_min 3.87)"
+    ]
+   ],
+   "pass_min_0.10": true
+  },
+  {
+   "ref": "U5",
+   "part": "IMU",
+   "face": "light underside",
+   "height": 0.86,
+   "z_nominal": [
+    7.07,
+    7.93
+   ],
+   "worst_case_air_to_lowest_obstacle": 0.67,
+   "limiting_obstacle": "drawer roof / sweep 6.10",
+   "all_obstacles": [
+    [
+     0.67,
+     "drawer roof / sweep 6.10"
+    ]
+   ],
+   "pass_min_0.10": true
+  },
+  {
+   "ref": "C10",
+   "part": "IMU dec",
+   "face": "light underside",
+   "height": 0.55,
+   "z_nominal": [
+    7.38,
+    7.93
+   ],
+   "worst_case_air_to_lowest_obstacle": 0.98,
+   "limiting_obstacle": "drawer roof / sweep 6.10",
+   "all_obstacles": [
+    [
+     0.98,
+     "drawer roof / sweep 6.10"
+    ]
+   ],
+   "pass_min_0.10": true
+  },
+  {
+   "ref": "C11",
+   "part": "IMU dec",
+   "face": "light underside",
+   "height": 0.55,
+   "z_nominal": [
+    7.38,
+    7.93
+   ],
+   "worst_case_air_to_lowest_obstacle": 0.98,
+   "limiting_obstacle": "drawer roof / sweep 6.10",
+   "all_obstacles": [
+    [
+     0.98,
+     "drawer roof / sweep 6.10"
+    ]
+   ],
+   "pass_min_0.10": true
+  },
+  {
+   "ref": "U6",
+   "part": "compass",
+   "face": "light underside",
+   "height": 0.7,
+   "z_nominal": [
+    7.23,
+    7.93
+   ],
+   "worst_case_air_to_lowest_obstacle": 0.93,
+   "limiting_obstacle": "hook column M-",
+   "all_obstacles": [
+    [
+     0.93,
+     "hook column M-"
+    ]
+   ],
+   "pass_min_0.10": true
+  },
+  {
+   "ref": "C12",
+   "part": "compass dec",
+   "face": "light underside",
+   "height": 0.55,
+   "z_nominal": [
+    7.38,
+    7.93
+   ],
+   "worst_case_air_to_lowest_obstacle": 1.08,
+   "limiting_obstacle": "hook column M-",
+   "all_obstacles": [
+    [
+     1.08,
+     "hook column M-"
+    ]
+   ],
+   "pass_min_0.10": true
+  },
+  {
+   "ref": "C13",
+   "part": "compass C1 220n",
+   "face": "light underside",
+   "height": 0.55,
+   "z_nominal": [
+    7.38,
+    7.93
+   ],
+   "worst_case_air_to_lowest_obstacle": null,
+   "limiting_obstacle": "none (free space)",
+   "all_obstacles": [],
+   "pass_min_0.10": true
+  },
+  {
+   "ref": "C181",
+   "part": "KEMET T520B 330u (2.1 max) [electrical]",
+   "face": "light underside",
+   "height": 2.1,
+   "z_nominal": [
+    5.83,
+    7.93
+   ],
+   "worst_case_air_to_lowest_obstacle": 1.72,
+   "limiting_obstacle": "brain substrate top (S_min 3.87)",
+   "all_obstacles": [
+    [
+     1.72,
+     "brain substrate top (S_min 3.87)"
+    ]
+   ],
+   "pass_min_0.10": true
+  },
+  {
+   "ref": "C182",
+   "part": "KEMET T520B 330u (2.1 max) [electrical]",
+   "face": "light underside",
+   "height": 2.1,
+   "z_nominal": [
+    5.83,
+    7.93
+   ],
+   "worst_case_air_to_lowest_obstacle": 1.72,
+   "limiting_obstacle": "brain substrate top (S_min 3.87)",
+   "all_obstacles": [
+    [
+     1.72,
+     "brain substrate top (S_min 3.87)"
+    ]
+   ],
+   "pass_min_0.10": true
+  },
+  {
+   "ref": "C183",
+   "part": "KEMET T520B 330u (2.1 max) [electrical]",
+   "face": "light underside",
+   "height": 2.1,
+   "z_nominal": [
+    5.83,
+    7.93
+   ],
+   "worst_case_air_to_lowest_obstacle": 1.72,
+   "limiting_obstacle": "brain substrate top (S_min 3.87)",
+   "all_obstacles": [
+    [
+     1.72,
+     "brain substrate top (S_min 3.87)"
+    ]
+   ],
+   "pass_min_0.10": true
+  },
+  {
+   "ref": "C184 (DNP)",
+   "part": "KEMET T520B 330u (2.1 max) [electrical]",
+   "face": "light underside",
+   "height": 2.1,
+   "z_nominal": [
+    5.83,
+    7.93
+   ],
+   "worst_case_air_to_lowest_obstacle": 1.72,
+   "limiting_obstacle": "brain substrate top (S_min 3.87)",
+   "all_obstacles": [
+    [
+     1.72,
+     "brain substrate top (S_min 3.87)"
+    ]
+   ],
+   "pass_min_0.10": true
+  },
+  {
+   "ref": "J102",
+   "part": "Molex 53916-0208 plug (3.37 +-0.2) mated",
+   "face": "light underside",
+   "height": 3.37,
+   "z_nominal": [
+    4.56,
+    7.93
+   ],
+   "worst_case_air_to_lowest_obstacle": null,
+   "limiting_obstacle": "none (free space)",
+   "all_obstacles": [],
+   "pass_min_0.10": true
+  },
+  {
+   "ref": "SW101",
+   "part": "MODE EVQPUB02K 1.65",
+   "face": "light underside",
+   "height": 1.65,
+   "z_nominal": [
+    6.28,
+    7.93
+   ],
+   "worst_case_air_to_lowest_obstacle": null,
+   "limiting_obstacle": "none (free space)",
+   "all_obstacles": [],
+   "pass_min_0.10": true
+  },
+  {
+   "ref": "SW102",
+   "part": "slide SSSS810701 1.40",
+   "face": "light underside",
+   "height": 1.4,
+   "z_nominal": [
+    6.53,
+    7.93
+   ],
+   "worst_case_air_to_lowest_obstacle": null,
+   "limiting_obstacle": "none (free space)",
+   "all_obstacles": [],
+   "pass_min_0.10": true
+  }
+ ],
+ "brain_top_tall_parts": [
+  {
+   "ref": "J1",
+   "part": "USB-C",
+   "face": "brain top",
+   "height": 3.26,
+   "z_nominal": [
+    3.93,
+    7.19
+   ],
+   "worst_case_air_above": 0.56,
+   "limiting": "light underside substrate",
+   "pass_min_0.10": true
+  },
+  {
+   "ref": "J2",
+   "part": "battery pads",
+   "face": "brain top",
+   "height": 2.0,
+   "z_nominal": [
+    3.93,
+    5.93
+   ],
+   "worst_case_air_above": 1.82,
+   "limiting": "light underside substrate",
+   "pass_min_0.10": true
+  },
+  {
+   "ref": "U9",
+   "part": "USB ESD",
+   "face": "brain top",
+   "height": 1.45,
+   "z_nominal": [
+    3.93,
+    5.38
+   ],
+   "worst_case_air_above": 2.37,
+   "limiting": "light underside substrate",
+   "pass_min_0.10": true
+  },
+  {
+   "ref": "SW2",
+   "part": "BOOT button",
+   "face": "brain top",
+   "height": 1.6,
+   "z_nominal": [
+    3.93,
+    5.53
+   ],
+   "worst_case_air_above": 2.22,
+   "limiting": "light underside substrate",
+   "pass_min_0.10": true
+  },
+  {
+   "ref": "SW3",
+   "part": "RESET button",
+   "face": "brain top",
+   "height": 1.6,
+   "z_nominal": [
+    3.93,
+    5.53
+   ],
+   "worst_case_air_above": 1.62,
+   "limiting": "C20",
+   "pass_min_0.10": true
+  },
+  {
+   "ref": "U3",
+   "part": "LDO 3V3",
+   "face": "brain top",
+   "height": 1.45,
+   "z_nominal": [
+    3.93,
+    5.38
+   ],
+   "worst_case_air_above": 2.37,
+   "limiting": "light underside substrate",
+   "pass_min_0.10": true
+  },
+  {
+   "ref": "C7",
+   "part": "LDO out 10u",
+   "face": "brain top",
+   "height": 1.45,
+   "z_nominal": [
+    3.93,
+    5.38
+   ],
+   "worst_case_air_above": 2.37,
+   "limiting": "light underside substrate",
+   "pass_min_0.10": true
+  },
+  {
+   "ref": "U10",
+   "part": "LED current limit",
+   "face": "brain top",
+   "height": 1.45,
+   "z_nominal": [
+    3.93,
+    5.38
+   ],
+   "worst_case_air_above": 2.37,
+   "limiting": "light underside substrate",
+   "pass_min_0.10": true
+  },
+  {
+   "ref": "Q5",
+   "part": "reverse block FET",
+   "face": "brain top",
+   "height": 1.25,
+   "z_nominal": [
+    3.93,
+    5.18
+   ],
+   "worst_case_air_above": 2.57,
+   "limiting": "light underside substrate",
+   "pass_min_0.10": true
+  },
+  {
+   "ref": "RSV_Q5a",
+   "part": "RESERVE Q5 fix part (SOT-23 class)",
+   "face": "brain top",
+   "height": 1.25,
+   "z_nominal": [
+    3.93,
+    5.18
+   ],
+   "worst_case_air_above": 2.57,
+   "limiting": "light underside substrate",
+   "pass_min_0.10": true
+  },
+  {
+   "ref": "Q4",
+   "part": "charge inhibit FET",
+   "face": "brain top",
+   "height": 1.25,
+   "z_nominal": [
+    3.93,
+    5.18
+   ],
+   "worst_case_air_above": 2.57,
+   "limiting": "light underside substrate",
+   "pass_min_0.10": true
+  }
+ ],
+ "above_light_board": [
+  {
+   "item": "ring/centre LED WS2812B-2020 0.84",
+   "z_nominal": [
+    8.73,
+    9.57
+   ],
+   "z_worst_high": 10.05,
+   "to_diffuser_bottom_12.0_not_designed": 1.95,
+   "to_Face_13.40": 3.35
+  },
+  {
+   "item": "light-board screw head DIN 84 / ISO 1207 M2.5 brass, dk max 4.50, k max 1.60 [standard table, re-verify on the supplier sheet]",
+   "z_nominal": [
+    8.73,
+    10.33
+   ],
+   "z_worst_high": 10.76,
+   "to_diffuser_bottom_12.0_not_designed": 1.24,
+   "to_Face_13.40": 2.64
+  },
+  {
+   "item": "mic TDK T3902 0.98 on the light TOP at the POWER tab root",
+   "z_nominal": [
+    8.73,
+    9.71
+   ],
+   "z_worst_high": 10.19,
+   "note": "inside the bore (R31.65..33.45), not under the window crown"
+  }
+ ],
+ "region_clearances": [
+  {
+   "what": "light underside over the pack (+0.5)",
+   "area_mm2": 1095.1,
+   "allowed_height_worst": 0.73,
+   "nominal_gap_to_pack_top": 1.43
+  },
+  {
+   "what": "light underside over the drawer sweep",
+   "area_mm2": 532.6,
+   "allowed_height_worst": 1.43,
+   "nominal_gap": 1.83
+  },
+  {
+   "what": "light underside over the USB receptacle",
+   "area_mm2": 34.7,
+   "allowed_height_worst": 0.41,
+   "nominal_gap": 0.74
+  },
+  {
+   "zone": "IMU",
+   "over": "drawer swept envelope (pocket top 6.10)",
+   "overlap_mm2": 13.85,
+   "allowed_height_worst": 1.43
+  },
+  {
+   "zone": "compass",
+   "over": "hook column M-",
+   "overlap_mm2": 6.72,
+   "allowed_height_worst": 1.53
+  },
+  {
+   "zone": "bulk zone",
+   "over": "pack (top 6.50 + 0.30 swelling allowance [EST])",
+   "overlap_mm2": 3.01,
+   "allowed_height_worst": 0.73
+  },
+  {
+   "zone": "bulk zone",
+   "over": "drawer swept envelope (pocket top 6.10)",
+   "overlap_mm2": 1.34,
+   "allowed_height_worst": 1.43
+  },
+  {
+   "zone": "bulk zone",
+   "over": "hook column T-",
+   "overlap_mm2": 12.99,
+   "allowed_height_worst": 3.93
+  },
+  {
+   "zone": "bulk zone",
+   "over": "hook column T+",
+   "overlap_mm2": 12.39,
+   "allowed_height_worst": 3.93
+  },
+  {
+   "zone": "bulk zone",
+   "over": "hook column X_f",
+   "overlap_mm2": 1.12,
+   "allowed_height_worst": 1.53
+  },
+  {
+   "zone": "bulk zone",
+   "over": "drawer tail block",
+   "overlap_mm2": 55.27,
+   "allowed_height_worst": 2.93
+  },
+  {
+   "what": "ring LEDs whose 2x2 body lies inside the requested GNSS ground reservation",
+   "led_ids": [
+    50,
+    51,
+    52,
+    53,
+    54
+   ]
+  }
+ ],
+ "pack_budget_zstack": {
+  "pack_thickness_GT_sample": 10.1,
+  "lid_face": -4.1,
+  "max_under_pack_stack_for_top_6.50": 0.5,
+  "swelling_allowance_EST": 0.3,
+  "rows": [
+   {
+    "option": "A Lid face = platform, 0.5 foam tape [EST generic PE foam 0.5]",
+    "under_pack_stack": 0.5,
+    "pack_top_Z": 6.5,
+    "gap_to_light_underside_nominal": 1.43,
+    "gap_worst_tuned": 1.18,
+    "gap_worst_untuned": 1.04,
+    "allowed_light_underside_part_height_over_pack_tuned_EST": 0.78
+   },
+   {
+    "option": "B raised 0.5 platform + 1.0 tape (as worded)",
+    "under_pack_stack": 1.5,
+    "pack_top_Z": 7.5,
+    "gap_to_light_underside_nominal": 0.43,
+    "gap_worst_tuned": 0.18,
+    "gap_worst_untuned": 0.04,
+    "allowed_light_underside_part_height_over_pack_tuned_EST": -0.22
+   },
+   {
+    "option": "C Lid face platform + 3M 4032 0.79 tape [EST 1/32 in]",
+    "under_pack_stack": 0.79,
+    "pack_top_Z": 6.79,
+    "gap_to_light_underside_nominal": 1.14,
+    "gap_worst_tuned": 0.89,
+    "gap_worst_untuned": 0.75,
+    "allowed_light_underside_part_height_over_pack_tuned_EST": 0.49
+   },
+   {
+    "option": "D 1.0 tape, platform recessed 0.5 into the Lid plate (skin 1.1)",
+    "under_pack_stack": 0.5,
+    "pack_top_Z": 6.5,
+    "gap_to_light_underside_nominal": 1.43,
+    "gap_worst_tuned": 1.18,
+    "gap_worst_untuned": 1.04,
+    "allowed_light_underside_part_height_over_pack_tuned_EST": 0.78
+   },
+   {
+    "option": "E coil+ferrite 0.6 stacked under the pack + 0.5 tape (not pocketed)",
+    "under_pack_stack": 1.1,
+    "pack_top_Z": 7.1,
+    "gap_to_light_underside_nominal": 0.83,
+    "gap_worst_tuned": 0.58,
+    "gap_worst_untuned": 0.44,
+    "allowed_light_underside_part_height_over_pack_tuned_EST": 0.18
+   },
+   {
+    "option": "F coil+ferrite 0.6 in a 0.65 Lid pocket (skin 0.95) + 0.5 tape",
+    "under_pack_stack": 0.5,
+    "pack_top_Z": 6.5,
+    "gap_to_light_underside_nominal": 1.43,
+    "gap_worst_tuned": 1.18,
+    "gap_worst_untuned": 1.04,
+    "allowed_light_underside_part_height_over_pack_tuned_EST": 0.78
+   }
+  ],
+  "note": "allowed height uses worst-case tuned light underside, 0.10 min clearance and a 0.30 swelling allowance [EST]; pack production thickness tolerance is [GT needed]"
+ },
+ "pack_platform_budget": [
+  {
+   "option": "L literal addendum stack (coil 0.3 + ferrite 0.3 + pad 1.0 + tape 1.0)",
+   "items_mm": [
+    [
+     "coil",
+     0.3
+    ],
+    [
+     "ferrite",
+     0.3
+    ],
+    [
+     "pad",
+     1.0
+    ],
+    [
+     "tape",
+     1.0
+    ]
+   ],
+   "pocketed_into_lid_plate": 0.0,
+   "under_pack_above_lid_face": 2.6,
+   "pack_top_Z": 8.6,
+   "gap_nominal_to_light_underside_7.93": -0.67,
+   "gap_worst_tuned_7.68": -0.92,
+   "gap_worst_tuned_after_0.30_swell_EST": -1.22,
+   "verdict": "FAIL (interference)"
+  },
+  {
+   "option": "L' same with the real 146236-2102 (0.27 incl. ferrite), not pocketed",
+   "items_mm": [
+    [
+     "coil+ferrite",
+     0.27
+    ],
+    [
+     "pad",
+     1.0
+    ],
+    [
+     "tape",
+     1.0
+    ]
+   ],
+   "pocketed_into_lid_plate": 0.0,
+   "under_pack_above_lid_face": 2.27,
+   "pack_top_Z": 8.27,
+   "gap_nominal_to_light_underside_7.93": -0.34,
+   "gap_worst_tuned_7.68": -0.59,
+   "gap_worst_tuned_after_0.30_swell_EST": -0.89,
+   "verdict": "FAIL (interference)"
+  },
+  {
+   "option": "P1 RECOMMENDED: coil pocketed 0.35 in the Lid plate, pad = Lid face, tape 0.5 [EST]",
+   "items_mm": [
+    [
+     "coil+ferrite",
+     0.27
+    ],
+    [
+     "tape",
+     0.5
+    ]
+   ],
+   "pocketed_into_lid_plate": 0.27,
+   "under_pack_above_lid_face": 0.5,
+   "pack_top_Z": 6.5,
+   "gap_nominal_to_light_underside_7.93": 1.43,
+   "gap_worst_tuned_7.68": 1.18,
+   "gap_worst_tuned_after_0.30_swell_EST": 0.88,
+   "verdict": "OK (>= 0.10 worst case incl. 0.30 swelling [EST])"
+  },
+  {
+   "option": "P2 coil pocketed, pad = Lid face, tape 1.0 [EST]",
+   "items_mm": [
+    [
+     "coil+ferrite",
+     0.27
+    ],
+    [
+     "tape",
+     1.0
+    ]
+   ],
+   "pocketed_into_lid_plate": 0.27,
+   "under_pack_above_lid_face": 1.0,
+   "pack_top_Z": 7.0,
+   "gap_nominal_to_light_underside_7.93": 0.93,
+   "gap_worst_tuned_7.68": 0.68,
+   "gap_worst_tuned_after_0.30_swell_EST": 0.38,
+   "verdict": "OK (>= 0.10 worst case incl. 0.30 swelling [EST])"
+  },
+  {
+   "option": "P3 coil pocketed, raised pad 0.5, tape 0.5",
+   "items_mm": [
+    [
+     "coil+ferrite",
+     0.27
+    ],
+    [
+     "pad",
+     0.5
+    ],
+    [
+     "tape",
+     0.5
+    ]
+   ],
+   "pocketed_into_lid_plate": 0.27,
+   "under_pack_above_lid_face": 1.0,
+   "pack_top_Z": 7.0,
+   "gap_nominal_to_light_underside_7.93": 0.93,
+   "gap_worst_tuned_7.68": 0.68,
+   "gap_worst_tuned_after_0.30_swell_EST": 0.38,
+   "verdict": "OK (>= 0.10 worst case incl. 0.30 swelling [EST])"
+  },
+  {
+   "option": "P4 coil pocketed, raised pad 1.0, tape 1.0 (pad >= 1.0 as read)",
+   "items_mm": [
+    [
+     "coil+ferrite",
+     0.27
+    ],
+    [
+     "pad",
+     1.0
+    ],
+    [
+     "tape",
+     1.0
+    ]
+   ],
+   "pocketed_into_lid_plate": 0.27,
+   "under_pack_above_lid_face": 2.0,
+   "pack_top_Z": 8.0,
+   "gap_nominal_to_light_underside_7.93": -0.07,
+   "gap_worst_tuned_7.68": -0.32,
+   "gap_worst_tuned_after_0.30_swell_EST": -0.62,
+   "verdict": "FAIL (interference)"
+  }
+ ]
+}

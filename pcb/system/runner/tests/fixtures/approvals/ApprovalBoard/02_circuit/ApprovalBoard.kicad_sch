@@ -1,0 +1,84 @@
+(kicad_sch
+	(version 20250114)
+	(generator "fixture")
+	(uuid "00000000-0000-0000-0000-000000000001")
+	(paper "A4")
+	(title_block
+		(title "ApprovalBoard")
+		(rev "r1.0")
+	)
+	(lib_symbols)
+	(label "VBUS"
+		(at 50.8 50.8 0)
+		(uuid "00000000-0000-0000-0000-0000000000a1")
+	)
+	(label "USB_DP"
+		(at 50.8 55.88 0)
+		(uuid "00000000-0000-0000-0000-0000000000a2")
+	)
+	(label "EN"
+		(at 101.6 50.8 0)
+		(uuid "00000000-0000-0000-0000-0000000000a3")
+	)
+	(sheet
+		(at 25.4 25.4)
+		(size 25.4 20.32)
+		(uuid "00000000-0000-0000-0000-0000000000b1")
+		(property "Sheetname" "USB input"
+			(at 25.4 24.7 0)
+		)
+		(property "Sheetfile" "sheets/01_usb_input.kicad_sch"
+			(at 25.4 46.3 0)
+		)
+		(pin "VBUS" output
+			(at 50.8 30.48 0)
+			(uuid "00000000-0000-0000-0000-0000000000c1")
+		)
+		(pin "USB_DP" bidirectional
+			(at 50.8 35.56 0)
+			(uuid "00000000-0000-0000-0000-0000000000c2")
+		)
+	)
+	(sheet
+		(at 76.2 25.4)
+		(size 25.4 20.32)
+		(uuid "00000000-0000-0000-0000-0000000000b2")
+		(property "Sheetname" "Charger"
+			(at 76.2 24.7 0)
+		)
+		(property "Sheetfile" "sheets/02_charger.kicad_sch"
+			(at 76.2 46.3 0)
+		)
+		(pin "VBUS" input
+			(at 76.2 30.48 180)
+			(uuid "00000000-0000-0000-0000-0000000000c3")
+		)
+		(pin "EN" output
+			(at 101.6 30.48 0)
+			(uuid "00000000-0000-0000-0000-0000000000c4")
+		)
+	)
+	(sheet
+		(at 127.0 25.4)
+		(size 25.4 20.32)
+		(uuid "00000000-0000-0000-0000-0000000000b3")
+		(property "Sheetname" "Charge temperature window"
+			(at 127.0 24.7 0)
+		)
+		(property "Sheetfile" "sheets/03_charge_temp_window.kicad_sch"
+			(at 127.0 46.3 0)
+		)
+		(pin "EN" input
+			(at 127.0 30.48 180)
+			(uuid "00000000-0000-0000-0000-0000000000c5")
+		)
+		(pin "USB_DP" bidirectional
+			(at 127.0 35.56 180)
+			(uuid "00000000-0000-0000-0000-0000000000c6")
+		)
+		(pin "VBUS" input
+			(at 127.0 40.64 180)
+			(uuid "00000000-0000-0000-0000-0000000000c7")
+		)
+	)
+)

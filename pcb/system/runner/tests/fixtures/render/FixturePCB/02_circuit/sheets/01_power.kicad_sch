@@ -1,0 +1,52 @@
+(kicad_sch
+	(version 20250114)
+	(paper "A4")
+	(title_block
+		(title "FixturePCB - Power")
+		(rev "r1.2")
+	)
+	(lib_symbols
+		(symbol "Device:R"
+			(property "Reference" "R" (at 0 0 0))
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 10 10 0)
+		(unit 1)
+		(dnp no)
+		(property "Reference" "R1" (at 0 0 0))
+		(property "Value" "10k" (at 0 0 0))
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric" (at 0 0 0))
+	)
+	(symbol
+		(lib_id "Device:C")
+		(at 20 10 0)
+		(unit 1)
+		(dnp yes)
+		(property "Reference" "C1" (at 0 0 0))
+		(property "Value" "1uF" (at 0 0 0))
+		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric" (at 0 0 0))
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 10 20 0)
+		(unit 1)
+		(property "Reference" "#PWR01" (at 0 0 0))
+		(property "Value" "GND" (at 0 0 0))
+	)
+	(symbol
+		(lib_id "power:VBUS")
+		(at 10 5 0)
+		(unit 1)
+		(property "Reference" "#PWR02" (at 0 0 0))
+		(property "Value" "VBUS" (at 0 0 0))
+	)
+	(symbol
+		(lib_id "power:PWR_FLAG")
+		(at 12 5 0)
+		(unit 1)
+		(property "Reference" "#FLG01" (at 0 0 0))
+		(property "Value" "PWR_FLAG" (at 0 0 0))
+	)
+)

@@ -1,0 +1,45 @@
+{
+ "schema_id": "echoes.pcb.safety",
+ "schema_version": "1.0.0",
+ "design_id": "ApprovalBoard",
+ "items": [
+  {
+   "id": "S-01",
+   "concern": "Charging the pack with too much current",
+   "hazard": "pack heats, ages fast, can swell",
+   "mitigation": "R3 1.00 k sets 330 mA (0.33 C)",
+   "evidence": [
+    {
+     "kind": "gate_row",
+     "ref": "G8 R07_ichg_max PASS"
+    }
+   ],
+   "blocks": "fabrication",
+   "test_owner": "bench",
+   "acceptance_criteria": "E3: charge current <= 350 mA at 25 C",
+   "status": "pending_physical"
+  },
+  {
+   "id": "S-05",
+   "concern": "Pack protection thresholds not stated by the vendor",
+   "hazard": "over-discharge of the cell",
+   "mitigation": "vendor RFQ item 6",
+   "evidence": [],
+   "blocks": "first_power",
+   "test_owner": "vendor",
+   "acceptance_criteria": "the vendor states the PCM thresholds in writing",
+   "status": "open"
+  },
+  {
+   "id": "S-13",
+   "concern": "No reverse-polarity protection at the pack connector",
+   "hazard": "a reversed pack destroys the charger",
+   "mitigation": "keyed connector only",
+   "evidence": [],
+   "blocks": "intended_use",
+   "test_owner": "designer",
+   "acceptance_criteria": "keyed connector verified on the assembled board",
+   "status": "open"
+  }
+ ]
+}

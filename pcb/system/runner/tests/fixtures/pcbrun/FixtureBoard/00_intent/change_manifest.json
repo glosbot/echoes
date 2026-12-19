@@ -1,0 +1,16 @@
+{
+ "schema": "echoes.pcb.change_manifest/1",
+ "design": "FixtureBoard",
+ "revision": "r1.0",
+ "decisions": [
+  {"id": "D14b", "status": "open", "by": "fixture", "text": "fixture open decision"},
+  {"id": "D16", "status": "resolved", "by": "fixture", "text": "fixture resolved decision"}
+ ],
+ "expected_checks": {
+  "circuit_default": {"R1": ["10k", "C1"], "supplier_pn_lines": [4, 2, 2], "absent_supplier_pn": ["C999"]},
+  "circuit_nav_dnp": {"supplier_pn_lines": [3, 1, 2]},
+  "schematic": {"sheets": 3, "checks_pass": true, "erc_violations": 0, "title_revision": "r1.0"},
+  "sheet_text_absent": ["PENDING the owner"],
+  "gates": {"G8": "prose: not machine-checkable"}
+ }
+}

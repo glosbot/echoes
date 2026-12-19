@@ -1,0 +1,26 @@
+{
+ "schema": "echoes.pcb.lines/1",
+ "design": "FixtureBoard",
+ "revision": "r1.0",
+ "netlist": {"path": "FixtureBoard/02_circuit/build/FixtureBoard.net",
+             "sha256": "56eead378fcc185dd938777f91fca1ba4c656fbfb152a16bfe77ae67b99b0d8d"},
+ "groups": [{"id": "rails", "title": "3.3 V supply"}, {"id": "mcu", "title": "Controller"},
+            {"id": "ground", "title": "Ground"}],
+ "lines": [
+  {"id": "P01", "group": "rails", "title": "Input through the regulator to the controller", "kind": "power",
+   "path": ["VIN", "U2.1", "U2.2", "V3", "U1.1"],
+   "taps": [{"ref": "TP1", "net": "VIN", "role": "bench pad on the input"},
+            {"ref": "R1", "net": "V3", "role": "pull-up supply end"}],
+   "what": "Raw input into the regulator, regulated 3.3 V out to the controller.",
+   "why": "The controller runs from 3.3 V only.", "numbers": "4-6 V in, 3.3 V out", "fitted": "always"},
+  {"id": "S01", "group": "mcu", "title": "Controller pin through R2 to ground", "kind": "signal",
+   "path": ["U1.2", "SIG", "R2.1", "R2.2", "GND"], "taps": [{"ref": "R1", "net": "SIG", "role": "pull-up"}],
+   "what": "A controller pin pulled up by R1 and down through R2.",
+   "why": "Sets a known level on the pin at power-up.", "fitted": "always"},
+  {"id": "G01", "group": "ground", "title": "Ground return", "kind": "ground", "path": ["GND"],
+   "taps": [{"ref": "U1", "net": "GND", "role": "controller return"},
+            {"ref": "U2", "net": "GND", "role": "regulator return"}],
+   "what": "The shared 0 V return of every part.", "why": "Every current flows back through it.",
+   "fitted": "always"}
+ ]
+}

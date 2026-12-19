@@ -1,0 +1,55 @@
+{
+ "_fixture_note": "synthetic G8 evidence for the approvals tests",
+ "design": "ApprovalBoard",
+ "rows": [
+  {
+   "id": "reproduce",
+   "requirement": "budget reproduces",
+   "status": "PASS"
+  },
+  {
+   "id": "R14_usb_input_mA",
+   "requirement": "USB input worst case <= 500 mA",
+   "limit": "<= 500.0",
+   "op": "<=",
+   "unit": "mA",
+   "stated": 501.09,
+   "recomputed": 501.09,
+   "status": "FAIL",
+   "limit_violation": true,
+   "budget_key": "usb_input_max_mA",
+   "detail": "J1 VBUS: ILIM500 498 mA + VBUS-domain 3.09 mA"
+  },
+  {
+   "id": "thermal_charger_U2",
+   "requirement": "charger dissipation within T_J max - 20 K",
+   "limit": "<= 105.0",
+   "op": "<=",
+   "unit": "C",
+   "stated": 101.6,
+   "status": "PASS",
+   "limit_violation": false
+  },
+  {
+   "id": "R07_ichg_max",
+   "requirement": "charge current <= 0.5 C",
+   "limit": "<= 500.0",
+   "op": "<=",
+   "unit": "mA",
+   "stated": 330.0,
+   "recomputed": 330.0,
+   "status": "PASS",
+   "limit_violation": false,
+   "budget_key": "charge_current_max_mA",
+   "parts": {
+    "R_ISET (BQ25185 ISET)": {
+     "ref": "R3",
+     "circuit_k": 1.0
+    }
+   }
+  }
+ ],
+ "intent_errors": [],
+ "waiver_notes": [],
+ "open_intent_items_blocking_G8": []
+}

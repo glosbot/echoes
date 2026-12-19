@@ -1,0 +1,27 @@
+{
+ "schema_id": "echoes.pcb.g8_limits",
+ "schema_version": "1.1.0",
+ "design_id": "ApprovalBoard",
+ "limits": [
+  {
+   "key": "usb_input_max_mA",
+   "value": 500.0,
+   "unit": "mA",
+   "owner": "fixture",
+   "source": {
+    "path": "00_intent/design_intent.md",
+    "quote": "USB input at most 500 mA"
+   }
+  },
+  {
+   "key": "charge_current_max_mA",
+   "value": 500.0,
+   "unit": "mA",
+   "owner": "fixture",
+   "source": {
+    "path": "00_intent/design_intent.md",
+    "quote": "charge current at most 500 mA"
+   }
+  }
+ ]
+}

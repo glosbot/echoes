@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "echoes-driver"
+version = "0.1.0"
+description = "A driver for Fusion 360: design in code, let agents build and verify the geometry."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "AGPL-3.0-or-later" }
+authors = [{ name = "Echoes authors" }]
+dependencies = []
+
+[project.scripts]
+echoes = "echoes:main"
+
+# Editable installs only: `pip install -e .` in a checkout (setup/bootstrap does this in
+# .venv). The CLI module is the only thing packaged; at run time it loads the driver from
+# the checkout's driver/ folder, and `echoes install` copies the add-in from there. A plain
+# `pip install .` therefore has no driver to load, and `echoes` stops with a message that
+# says so (see the top of cli/echoes.py).
+[tool.setuptools]
+package-dir = { "" = "cli" }
+py-modules = ["echoes"]

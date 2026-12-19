@@ -1,0 +1,8 @@
+{
+ "project": "FixturePCB",
+ "sheets": [
+  {"name": "Power", "file": "sheets/01_power.kicad_sch", "page": 2},
+  {"name": "MCU", "file": "sheets/02_mcu.kicad_sch", "page": 3}
+ ],
+ "checks": {"pass": true, "erc": {"exit_code": 0, "violations": 0}}
+}

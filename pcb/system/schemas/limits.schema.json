@@ -1,0 +1,1411 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://echoes.local/pcb/system/schemas/limits.schema.json",
+  "title": "Echoes PCB limits contract (per-design 01_limits/<limits_id>.json)",
+  "description": "The ONE CAD-to-PCB contract. Written only by the exporter (pcb/system/pcbsys/limits_export.py) which imports the Fusion family layout module READ-ONLY. Four provenance sections: cad_constraints (enforced facts, CAD-owned), manufacturer_facts (datasheet/catalog facts per part role, PCB-side authored), pcb_choices (decisions the PCB side made), proposed_cad_changes (requests; NEVER enforced until a later export carries them inside cad_constraints). All lengths mm, angles degrees CCW, frame = frames.cad. Arithmetic rules that JSON Schema cannot express are listed in x-validator-rules and enforced by 04_checks/check_limits.py --schema-only. Schema 2.1.0 adds required provenance classification and calibration evidence. Validators explicitly support this revision; validation alone is not release proof. The semantic rules below must also be implemented and passed.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_id",
+    "schema_version",
+    "artifact_kind",
+    "design_id",
+    "cad_family",
+    "identity",
+    "describes",
+    "frames",
+    "transforms",
+    "cad_constraints",
+    "manufacturer_facts",
+    "pcb_choices",
+    "proposed_cad_changes"
+  ],
+  "properties": {
+    "schema_id": {
+      "const": "echoes.pcb.limits"
+    },
+    "schema_version": {
+      "const": "2.1.0",
+      "description": "Exact contract revision supported by this schema. Older exports must be regenerated; unknown revisions are refused."
+    },
+    "design_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z][A-Za-z0-9_]*$",
+      "description": "Folder name under pcb/, e.g. ExampleBoardPCB."
+    },
+    "cad_family": {
+      "type": "string",
+      "description": "Repo-relative path of the Fusion family, forward slashes.",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "identity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "limits_id",
+        "cad_run_id",
+        "family_git_commit",
+        "family_tree_dirty",
+        "param_overrides",
+        "param_overrides_sha256",
+        "modules",
+        "modules_tree_sha256",
+        "exporter",
+        "schema_sha256",
+        "pcb_side_inputs_sha256",
+        "exported_at",
+        "input_id",
+        "describes_sha256",
+        "transforms_sha256",
+        "source_snapshot"
+      ],
+      "properties": {
+        "limits_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_]+_[0-9a-f]{12}$",
+          "description": "File basename for generated exports: <cad_run_id>_<first 12 hex of input_id>. Existing exports are immutable. Identical inputs reuse the existing bytes and original exported_at; invocation times are logged separately. Template identity is illustrative and cannot authorize a gate."
+        },
+        "cad_run_id": {
+          "type": "string",
+          "description": "rp_layout.RUN_ID (or the family's equivalent) at export time.",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "family_git_commit": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40}$"
+        },
+        "family_tree_dirty": {
+          "type": "boolean",
+          "description": "Informational: true when the declared CAD source/input manifest differs from family_git_commit, including untracked or ignored source inputs and excluding explicitly identified volatile output/cache files. Dirty source is allowed when exact source snapshot and hashes are captured and verified; it never authorizes an automatic commit."
+        },
+        "param_overrides": {
+          "type": "object",
+          "description": "The EXACT non-default CAD parameter overrides the exporter passed to derive_layout(). {} means schema defaults."
+        },
+        "param_overrides_sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "modules": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "path",
+              "sha256"
+            ],
+            "properties": {
+              "path": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              },
+              "sha256": {
+                "$ref": "#/$defs/sha256"
+              }
+            }
+          },
+          "description": "Every CAD source dependency, including transitive local imports and non-Python data read by derive_layout; repo-relative and sorted by path. Explicit source manifest includes ignored/untracked source, excludes volatile output/cache files, and must be recomputed before release."
+        },
+        "modules_tree_sha256": {
+          "$ref": "#/$defs/sha256",
+          "description": "sha256 over the sorted lines '<path>\\t<sha256>\\n' of modules[]."
+        },
+        "exporter": {
+          "anyOf": [
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "path",
+                "sha256",
+                "version"
+              ],
+              "properties": {
+                "path": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "\\S"
+                },
+                "sha256": {
+                  "$ref": "#/$defs/sha256"
+                },
+                "version": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "\\S"
+                }
+              }
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Real exporter identity for generated output. null for templates; never substitute a placeholder hash."
+        },
+        "schema_sha256": {
+          "$ref": "#/$defs/sha256",
+          "description": "sha256 of this schema file as used by the exporter."
+        },
+        "pcb_side_inputs_sha256": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/sha256"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "SHA-256 of the actual pcb_side_inputs.json bytes for generated output. null for templates with inline illustrative PCB-side data."
+        },
+        "exported_at": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time",
+          "description": "First publication timestamp for generated output; repeated identical exports reuse it. null for a hand-authored template. Invocation timestamps live in separate reports.",
+          "pattern": "^\\d{4}-(?:0[1-9]|1[0-2])-(?:0[1-9]|[12][0-9]|3[01])[Tt](?:[01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9](?:\\.\\d+)?(?:[Zz]|[+-](?:[01][0-9]|2[0-3]):[0-5][0-9])$"
+        },
+        "input_id": {
+          "$ref": "#/$defs/sha256",
+          "description": "SHA-256 of canonical JSON (sorted keys, separators comma/colon, UTF-8, ensure_ascii=false) of exactly {artifact_kind,cad_run_id,family_git_commit,family_tree_dirty,source_snapshot,param_overrides_sha256,modules_tree_sha256,exporter_sha256,schema_sha256,pcb_side_inputs_sha256,describes_sha256,transforms_sha256}. exporter_sha256 is identity.exporter.sha256 for generated output and null for templates. exported_at is excluded; reuse existing immutable bytes on repeated export."
+        },
+        "describes_sha256": {
+          "$ref": "#/$defs/sha256",
+          "description": "SHA-256 of canonical JSON of the entire describes block, including its evidence or calibration fields."
+        },
+        "transforms_sha256": {
+          "$ref": "#/$defs/sha256",
+          "description": "SHA-256 of canonical JSON of the entire transforms block, including its evidence or calibration fields."
+        },
+        "source_snapshot": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "archive_path",
+                "archive_sha256",
+                "manifest_path",
+                "manifest_sha256"
+              ],
+              "properties": {
+                "archive_path": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "\\S"
+                },
+                "archive_sha256": {
+                  "$ref": "#/$defs/sha256"
+                },
+                "manifest_path": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "\\S"
+                },
+                "manifest_sha256": {
+                  "$ref": "#/$defs/sha256"
+                }
+              }
+            }
+          ],
+          "description": "Exact retained source inputs and their path/hash manifest; null for templates or research before capture. G11 requires a verified complete snapshot whether the Git tree is clean or dirty; never fabricate archive/provenance fields."
+        }
+      }
+    },
+    "describes": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "claim",
+        "source_function"
+      ],
+      "properties": {
+        "claim": {
+          "type": "string",
+          "enum": [
+            "parameters_only",
+            "matches_built_document",
+            "illustrative_only"
+          ],
+          "description": "illustrative_only: hand-authored template, no assertion of export or model equivalence. parameters_only: real validated exporter derivation from exact inputs, no open-document equivalence assertion. matches_built_document: verified build and probe evidence for the same CAD source identity and overrides."
+        },
+        "source_function": {
+          "type": "string",
+          "description": "e.g. rp_layout.derive_layout(get_global_defaults() | param_overrides, check=True)",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "fusion_evidence": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "owned_document_token",
+            "build_job_id",
+            "probe_job_id",
+            "probe_report_sha256",
+            "build_report_path",
+            "probe_report_path",
+            "build_report_sha256"
+          ],
+          "properties": {
+            "owned_document_token": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "build_job_id": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "probe_job_id": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "probe_report_sha256": {
+              "$ref": "#/$defs/sha256"
+            },
+            "build_report_path": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S",
+              "description": "Repo-relative immutable evidence file path. Semantic validator resolves the file and checks its hash and source identity."
+            },
+            "probe_report_path": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S",
+              "description": "Repo-relative immutable evidence file path. Semantic validator resolves the file and checks its hash and source identity."
+            },
+            "build_report_sha256": {
+              "$ref": "#/$defs/sha256"
+            }
+          }
+        }
+      },
+      "if": {
+        "properties": {
+          "claim": {
+            "const": "matches_built_document"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "fusion_evidence"
+        ]
+      },
+      "else": {
+        "not": {
+          "required": [
+            "fusion_evidence"
+          ]
+        }
+      }
+    },
+    "frames": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "cad"
+      ],
+      "properties": {
+        "cad": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "id",
+            "origin",
+            "x",
+            "y",
+            "z",
+            "handedness",
+            "angle_convention",
+            "length_unit",
+            "angle_unit",
+            "board_top_is"
+          ],
+          "properties": {
+            "id": {
+              "type": "string",
+              "description": "e.g. board_cad"
+            },
+            "origin": {
+              "type": "string",
+              "description": "Prose locating the origin in the CAD, e.g. 'board axis at the Lid outer face (Z 0)'."
+            },
+            "x": {
+              "type": "string"
+            },
+            "y": {
+              "type": "string"
+            },
+            "z": {
+              "type": "string"
+            },
+            "handedness": {
+              "const": "right"
+            },
+            "angle_convention": {
+              "const": "CCW positive about +Z, 0 along +X, as seen looking toward -Z"
+            },
+            "length_unit": {
+              "const": "mm"
+            },
+            "angle_unit": {
+              "const": "deg"
+            },
+            "board_top_is": {
+              "const": "+z",
+              "description": "The board face whose outward normal is +Z of this frame is 'top' everywhere in this file, in KiCad (F.*) and in the CPL (Top)."
+            }
+          }
+        }
+      }
+    },
+    "transforms": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kicad",
+        "step",
+        "calibration"
+      ],
+      "description": "Full CAD <-> KiCad <-> STEP mapping. All three share the same origin point on the board (the CAD origin projected onto the board).",
+      "properties": {
+        "kicad": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "origin_offset_mm",
+            "x",
+            "y",
+            "rotation_top",
+            "rotation_bottom",
+            "side_map",
+            "note"
+          ],
+          "properties": {
+            "origin_offset_mm": {
+              "$ref": "#/$defs/xy",
+              "description": "KiCad page coordinates of the CAD origin (KiCad has no negative-friendly canvas by convention). Also written as the board's aux/drill origin so `--use-drill-file-origin` exports are CAD-framed."
+            },
+            "x": {
+              "const": "x_kicad = x_cad + origin_offset_mm[0]"
+            },
+            "y": {
+              "const": "y_kicad = -y_cad + origin_offset_mm[1]"
+            },
+            "rotation_top": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S",
+              "description": "Candidate convention only until G0 records asymmetric top/bottom footprint pad readbacks at 0/90/180/270 degrees. The verified report defines the adapter and required flip/rotation order. Original candidate: rot_kicad = rot_cad (KiCad displays the board from +Z with Y down; CCW on screen == CCW in CAD)"
+            },
+            "rotation_bottom": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S",
+              "description": "Candidate convention only until G0 records asymmetric top/bottom footprint pad readbacks at 0/90/180/270 degrees. The verified report defines the adapter and required flip/rotation order. Original candidate: rot_kicad = (-rot_cad) mod 360, footprint flipped to B.* (KiCad's bottom-side rotation is measured mirrored)"
+            },
+            "side_map": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "top",
+                "bottom"
+              ],
+              "properties": {
+                "top": {
+                  "const": "F"
+                },
+                "bottom": {
+                  "const": "B"
+                }
+              }
+            },
+            "note": {
+              "type": "string"
+            }
+          }
+        },
+        "step": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "export_command",
+            "xy",
+            "z",
+            "z_offset_source",
+            "measured_step_z_of_board_top_mm"
+          ],
+          "properties": {
+            "export_command": {
+              "type": "string",
+              "description": "e.g. kicad-cli pcb export step --user-origin=<ox>x<oy>mm ... (exact flags fixed at G0)"
+            },
+            "xy": {
+              "const": "x_step = x_cad ; y_step = y_cad (KiCad STEP export is right-handed with Y up; the user origin removes origin_offset_mm)"
+            },
+            "z": {
+              "const": "z_cad = z_step + (cad_constraints.board.z_top - measured_step_z_of_board_top_mm)"
+            },
+            "z_offset_source": {
+              "const": "measured at G0 by `pcbsys step-cal` (kicad-cli pcb export step --no-components --include-tracks --include-pads; OpenCASCADE reader): STEP z of the top outer-copper pad face = measured_step_z_of_board_top_mm (KiCad 9.0.8: t - 0.05); never assumed"
+            },
+            "measured_step_z_of_board_top_mm": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "description": "null until G0 has measured it; a null here makes G10 BLOCKED, never PASS."
+            }
+          }
+        },
+        "calibration": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "status",
+            "report_path",
+            "report_sha256",
+            "toolchain_lock_sha256"
+          ],
+          "properties": {
+            "status": {
+              "enum": [
+                "unverified",
+                "verified"
+              ]
+            },
+            "report_path": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "report_sha256": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/sha256"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "toolchain_lock_sha256": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/sha256"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "description": "G0 evidence for asymmetric top/bottom pad coordinates, side/rotation and CPL/STEP mapping on the pinned toolchain. Proposed formula strings alone prove nothing. unverified blocks operational G4/G6/G10 and release.",
+          "if": {
+            "properties": {
+              "status": {
+                "const": "verified"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "report_path": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              },
+              "report_sha256": {
+                "$ref": "#/$defs/sha256"
+              },
+              "toolchain_lock_sha256": {
+                "$ref": "#/$defs/sha256"
+              }
+            }
+          }
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "calibration": {
+                "properties": {
+                  "status": {
+                    "const": "verified"
+                  }
+                }
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "step": {
+                "properties": {
+                  "measured_step_z_of_board_top_mm": {
+                    "type": "number"
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "cad_constraints": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "board",
+        "outline",
+        "cutouts",
+        "holes",
+        "keepouts",
+        "height_envelopes",
+        "overhang_allowances",
+        "anchors",
+        "clearances",
+        "tolerances",
+        "z_levels",
+        "collision_participants"
+      ],
+      "description": "CAD-OWNED. Every value derived from the family layout module; the PCB side never edits these. These are the only values check_limits.py enforces.",
+      "properties": {
+        "board": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "z_bottom",
+            "z_top",
+            "thickness_mm",
+            "thickness_options_mm",
+            "layer_count",
+            "fabrication_profile_id"
+          ],
+          "properties": {
+            "z_bottom": {
+              "type": "number"
+            },
+            "z_top": {
+              "type": "number"
+            },
+            "thickness_mm": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "thickness_options_mm": {
+              "type": "array",
+              "items": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "minItems": 1,
+              "uniqueItems": true
+            },
+            "layer_count": {
+              "type": "integer",
+              "enum": [
+                2,
+                4,
+                6
+              ]
+            },
+            "fabrication_profile_id": {
+              "type": "string",
+              "description": "Must name a profile in system/fab_rules/profiles.json (e.g. fab_4l_std_1oz_v1). thickness_mm must be in that profile's thickness set."
+            }
+          }
+        },
+        "z_levels": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "number"
+          },
+          "description": "Named CAD Z levels for traceability (lid_top, ceiling_bottom, usb_axis ...). Informative; checks use the explicit fields."
+        },
+        "outline": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "polygon",
+            "tessellation_chord_mm",
+            "derived_from"
+          ],
+          "properties": {
+            "polygon": {
+              "$ref": "#/$defs/polygon",
+              "description": "Maximum substrate region (board may occupy). Already reduced by clearances.board_edge_to_wall_mm."
+            },
+            "tessellation_chord_mm": {
+              "type": "number",
+              "maximum": 0.05,
+              "exclusiveMinimum": 0,
+              "description": "Maximum chord error (sagitta), not segment edge length, in mm."
+            },
+            "derived_from": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "cutouts": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "polygon",
+              "reason",
+              "derived_from"
+            ],
+            "properties": {
+              "id": {
+                "$ref": "#/$defs/id"
+              },
+              "polygon": {
+                "$ref": "#/$defs/polygon"
+              },
+              "reason": {
+                "type": "string"
+              },
+              "derived_from": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "description": "Regions where substrate MUST be absent (battery window, pass-through drop). Board outline minus cutouts = allowed substrate. Replaces the old 'windows'/'forbidden_windows'."
+        },
+        "holes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "xy",
+              "drill_mm",
+              "keepout_dia_mm",
+              "kind",
+              "plated"
+            ],
+            "properties": {
+              "id": {
+                "$ref": "#/$defs/id"
+              },
+              "xy": {
+                "$ref": "#/$defs/xy"
+              },
+              "drill_mm": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "keepout_dia_mm": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "capture",
+                  "clear",
+                  "notch"
+                ]
+              },
+              "plated": {
+                "type": "boolean"
+              }
+            }
+          }
+        },
+        "keepouts": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "polygon",
+              "layers",
+              "forbids",
+              "reason"
+            ],
+            "properties": {
+              "id": {
+                "$ref": "#/$defs/id"
+              },
+              "polygon": {
+                "$ref": "#/$defs/polygon"
+              },
+              "layers": {
+                "type": "array",
+                "minItems": 1,
+                "uniqueItems": true,
+                "items": {
+                  "$ref": "#/$defs/copper_layer"
+                },
+                "description": "Explicit per-copper-layer list; 'all copper' is spelled out as every layer of board.layer_count."
+              },
+              "forbids": {
+                "type": "array",
+                "minItems": 1,
+                "uniqueItems": true,
+                "items": {
+                  "type": "string",
+                  "enum": [
+                    "copper",
+                    "tracks",
+                    "vias",
+                    "pours",
+                    "components_top",
+                    "components_bottom"
+                  ]
+                }
+              },
+              "reason": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "height_envelopes": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "polygon",
+              "side",
+              "z_limit_abs",
+              "available_height_mm",
+              "includes_clearance_mm"
+            ],
+            "properties": {
+              "id": {
+                "$ref": "#/$defs/id"
+              },
+              "polygon": {
+                "$ref": "#/$defs/polygon"
+              },
+              "side": {
+                "$ref": "#/$defs/side"
+              },
+              "z_limit_abs": {
+                "type": "number",
+                "description": "top: highest permitted component Z; bottom: lowest permitted component Z (CAD frame)."
+              },
+              "available_height_mm": {
+                "type": "number",
+                "minimum": 0,
+                "description": "top: z_limit_abs - board.z_top ; bottom: board.z_bottom - z_limit_abs. Validator recomputes and compares (<= 1e-6)."
+              },
+              "includes_clearance_mm": {
+                "type": "number",
+                "minimum": 0
+              }
+            }
+          },
+          "description": "Every point of the outline must be covered by at least one envelope per assembled side (validator rule)."
+        },
+        "overhang_allowances": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "polygon",
+              "side",
+              "max_beyond_outline_mm",
+              "allowed_roles"
+            ],
+            "properties": {
+              "id": {
+                "$ref": "#/$defs/id"
+              },
+              "polygon": {
+                "$ref": "#/$defs/polygon",
+                "description": "Region OUTSIDE the outline where a component body (not copper) may protrude."
+              },
+              "side": {
+                "$ref": "#/$defs/side"
+              },
+              "max_beyond_outline_mm": {
+                "type": "number",
+                "minimum": 0
+              },
+              "allowed_roles": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "description": "Outside these polygons, no courtyard may leave the outline (default: zero overhang)."
+        },
+        "anchors": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "role",
+              "kind",
+              "constraint",
+              "tol_xy_mm",
+              "tol_deg",
+              "tol_z_mm",
+              "datum"
+            ],
+            "properties": {
+              "role": {
+                "$ref": "#/$defs/id",
+                "description": "Stable functional role (USB_J3, SW1, SW2, LED_PADS_J2, HOLE_1). Refdes binding lives in 03_layout/placement.json."
+              },
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "connector",
+                  "switch",
+                  "pads",
+                  "module",
+                  "hole",
+                  "other"
+                ]
+              },
+              "constraint": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "type"
+                ],
+                "properties": {
+                  "type": {
+                    "type": "string",
+                    "enum": [
+                      "point",
+                      "ray"
+                    ]
+                  },
+                  "xy": {
+                    "$ref": "#/$defs/xy"
+                  },
+                  "rot_deg": {
+                    "type": "number"
+                  },
+                  "angle_deg": {
+                    "type": "number"
+                  },
+                  "radius_mm": {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  "z_axis": {
+                    "type": "number"
+                  },
+                  "extra": {
+                    "type": "object"
+                  }
+                },
+                "description": "point: xy and explicit rot_deg. ray: angle_deg, radius_mm and explicit rot_deg. Rotation is absolute in the CAD frame, never inferred from the ray; optional z_axis identifies the named physical datum.",
+                "allOf": [
+                  {
+                    "if": {
+                      "properties": {
+                        "type": {
+                          "const": "point"
+                        }
+                      }
+                    },
+                    "then": {
+                      "required": [
+                        "xy",
+                        "rot_deg"
+                      ],
+                      "not": {
+                        "anyOf": [
+                          {
+                            "required": [
+                              "angle_deg"
+                            ]
+                          },
+                          {
+                            "required": [
+                              "radius_mm"
+                            ]
+                          }
+                        ]
+                      }
+                    },
+                    "else": {
+                      "required": [
+                        "angle_deg",
+                        "radius_mm",
+                        "rot_deg"
+                      ],
+                      "not": {
+                        "required": [
+                          "xy"
+                        ]
+                      }
+                    }
+                  }
+                ]
+              },
+              "tol_xy_mm": {
+                "type": "number",
+                "minimum": 0
+              },
+              "tol_deg": {
+                "type": "number",
+                "minimum": 0
+              },
+              "tol_z_mm": {
+                "type": "number",
+                "minimum": 0
+              },
+              "datum": {
+                "type": "string",
+                "description": "Which feature of the part must sit at the constraint: e.g. 'receptacle shell front centre', 'actuator centre', 'pad group centroid', 'hole centre'."
+              }
+            }
+          }
+        },
+        "clearances": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "board_edge_to_wall_mm",
+            "part_to_ceiling_mm",
+            "part_to_lid_mm",
+            "copper_to_edge_mm",
+            "metal_part_to_antenna_mm"
+          ],
+          "properties": {
+            "board_edge_to_wall_mm": {
+              "type": "number",
+              "minimum": 0
+            },
+            "part_to_ceiling_mm": {
+              "type": "number",
+              "minimum": 0
+            },
+            "part_to_lid_mm": {
+              "type": "number",
+              "minimum": 0
+            },
+            "copper_to_edge_mm": {
+              "type": "number",
+              "minimum": 0
+            },
+            "metal_part_to_antenna_mm": {
+              "type": "number",
+              "minimum": 0
+            }
+          }
+        },
+        "tolerances": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "print_process_mm",
+            "board_outline_fab_mm",
+            "assembly_placement_mm",
+            "assembly_rotation_deg",
+            "stackup_thickness_mm"
+          ],
+          "properties": {
+            "print_process_mm": {
+              "type": "number",
+              "minimum": 0
+            },
+            "board_outline_fab_mm": {
+              "type": "number",
+              "minimum": 0
+            },
+            "assembly_placement_mm": {
+              "type": "number",
+              "minimum": 0
+            },
+            "assembly_rotation_deg": {
+              "type": "number",
+              "minimum": 0
+            },
+            "stackup_thickness_mm": {
+              "type": "number",
+              "minimum": 0
+            }
+          },
+          "description": "Checks apply these as extra margin: a feature passes only if it clears its limit by the applicable tolerance sum (worst case), not at nominal."
+        },
+        "collision_participants": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "name",
+              "kind",
+              "required"
+            ],
+            "properties": {
+              "name": {
+                "type": "string",
+                "description": "Fusion occurrence/body name pattern the G10 job must find."
+              },
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "printed_part",
+                  "strip",
+                  "battery",
+                  "cable",
+                  "plug",
+                  "screw",
+                  "insert",
+                  "other"
+                ]
+              },
+              "required": {
+                "type": "boolean",
+                "description": "true: G10 is BLOCKED (not PASS) if this body is missing from the built document."
+              }
+            }
+          },
+          "description": "Explicit list of what the board STEP must be tested against. Retired placeholders are NOT listed; a listed body missing = BLOCKED."
+        }
+      }
+    },
+    "manufacturer_facts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "role",
+          "mpn",
+          "manufacturer",
+          "body_mm",
+          "datum_offsets_mm",
+          "source",
+          "verified_by",
+          "verified_at"
+        ],
+        "properties": {
+          "role": {
+            "$ref": "#/$defs/id"
+          },
+          "mpn": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "manufacturer": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "supplier_pn": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "^\\S+$",
+            "description": "Optional: your parts supplier's catalogue number for this part (any non-empty token; the format is the supplier's)."
+          },
+          "body_mm": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "w",
+              "d",
+              "h"
+            ],
+            "properties": {
+              "w": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "d": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "h": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              }
+            }
+          },
+          "datum_offsets_mm": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "number"
+            },
+            "description": "Part-datum offsets from the footprint origin, e.g. actuator_centre_z_above_board, shell_front_from_origin."
+          },
+          "source": {
+            "type": "string",
+            "description": "URL of the datasheet/drawing read.",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "verified_by": {
+            "type": "string",
+            "enum": [
+              "datasheet_drawing",
+              "vendor_page",
+              "measured",
+              "unverified"
+            ]
+          },
+          "verified_at": {
+            "type": "string",
+            "format": "date"
+          }
+        }
+      },
+      "description": "PCB-SIDE AUTHORED (01_limits/pcb_side_inputs.json). Component geometry facts the CAD may later consume (K3/K4 style requests). Not enforced by check_limits; used by check_limits only to compute part datum positions from footprint positions. 'unverified' facts make any gate depending on them BLOCKED."
+    },
+    "pcb_choices": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "decision_id",
+          "key",
+          "value",
+          "rationale"
+        ],
+        "properties": {
+          "id": {
+            "$ref": "#/$defs/id"
+          },
+          "decision_id": {
+            "type": "string"
+          },
+          "key": {
+            "type": "string"
+          },
+          "value": {},
+          "rationale": {
+            "type": "string"
+          }
+        }
+      },
+      "description": "PCB-SIDE AUTHORED. Choices within CAD constraints (thickness picked from thickness_options_mm, layer count, part side). Never override a cad_constraints value; the validator refuses a choice that contradicts one."
+    },
+    "proposed_cad_changes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "status",
+          "summary",
+          "numbers",
+          "blocks_gates",
+          "raised_at"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^K[0-9]+$"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "proposed",
+              "approved_by_owner",
+              "applied_in_cad",
+              "rejected",
+              "withdrawn"
+            ]
+          },
+          "summary": {
+            "type": "string"
+          },
+          "numbers": {
+            "type": "object"
+          },
+          "blocks_gates": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^G(?:[0-9]|1[01])$"
+            },
+            "uniqueItems": true
+          },
+          "raised_at": {
+            "type": "string",
+            "format": "date"
+          },
+          "applied_in_cad_run_id": {
+            "type": "string"
+          }
+        }
+      },
+      "description": "Requests from the board to the CAD. NEVER enforced. status applied_in_cad is informative only: the change is a fact solely when a NEW export (new limits_id, new cad_run_id) carries it inside cad_constraints."
+    },
+    "artifact_kind": {
+      "type": "string",
+      "enum": [
+        "template",
+        "generated"
+      ],
+      "description": "template: illustrative data only, never an operational limits input or release evidence; generated: exporter output whose files and hashes still require independent semantic verification."
+    }
+  },
+  "$defs": {
+    "sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[A-Za-z][A-Za-z0-9_]*$"
+    },
+    "xy": {
+      "type": "array",
+      "items": {
+        "type": "number"
+      },
+      "minItems": 2,
+      "maxItems": 2
+    },
+    "side": {
+      "type": "string",
+      "enum": [
+        "top",
+        "bottom"
+      ]
+    },
+    "copper_layer": {
+      "type": "string",
+      "enum": [
+        "F.Cu",
+        "In1.Cu",
+        "In2.Cu",
+        "In3.Cu",
+        "In4.Cu",
+        "B.Cu"
+      ]
+    },
+    "polygon": {
+      "type": "array",
+      "minItems": 3,
+      "items": {
+        "$ref": "#/$defs/xy"
+      },
+      "description": "Vertices listed once, implicit closing edge (first != last), CCW in the CAD frame, non-self-intersecting, no repeated consecutive vertices. Arcs pre-tessellated at outline.tessellation_chord_mm so KiCad and checkers use identical geometry."
+    }
+  },
+  "x-validator-rules": [
+    "V0 Use Draft202012Validator with FormatChecker and assert date/date-time checkers are registered: jsonschema may silently skip date-time without its optional dependency. Provide a tested strict RFC3339/calendar parser (standard datetime is sufficient for this contract, which excludes leap seconds) or install/pin the format dependency. Invalid-calendar and missing-timezone negatives must fail. Schema success is only structural validation. artifact_kind=template is prohibited as operational limits, gate input, or fabrication evidence; generated classification alone never proves provenance.",
+    "V1 board: abs((z_top-z_bottom)-thickness_mm)<=1e-6; thickness_mm is in thickness_options_mm and the actual fabrication profile thickness set. Profile exists and layer count matches. Hole keepout_dia_mm>=drill_mm. Reject non-finite numeric values.",
+    "V2 polygons: CCW signed area>0, simple/non-self-intersecting, first vertex!=last, no zero-length edge. Tessellation error is measured as sagitta, never segment length.",
+    "V3 cutouts strictly inside outline; keepouts/height_envelopes/overhang polygons may extend outside (clipped). Proposed CAD geometry is absent from enforced cad_constraints until a new export verifies it in CAD sources.",
+    "V4 recompute envelope heights from z_limit_abs and board z; top envelopes cover all allowed substrate; bottom envelopes cover it whenever bottom assembly is selected. Resolve overlapping envelopes using the most restrictive applicable bound.",
+    "V5 keepout layers are a subset of actual board layers: 2=F.Cu/B.Cu; 4 adds In1.Cu/In2.Cu; 6 also adds In3.Cu/In4.Cu.",
+    "V06 unique anchor roles and unique IDs within each collection; point requires xy/rot_deg and ray requires angle_deg/radius_mm/rot_deg. Match every hole anchor to holes[].id and its pose. No implicit ray rotation offsets.",
+    "V7 Recompute param_overrides_sha256, modules_tree_sha256, describes_sha256 and transforms_sha256; verify schema SHA from bytes; recompute input_id using its exact documented payload; limits_id must equal cad_run_id+underscore+input_id[:12]. Generated immutable file basename must match; current.json is an exact byte copy. Existing identity is reused byte-for-byte with original exported_at; conflicting bytes are an error, invocation time goes to a separate report.",
+    "V8 matches_built_document requires both report files, matching hashes and successful build/probe results bound to the same document token, job IDs, complete CAD source manifest and param overrides. A digest string or file existence alone is insufficient. parameters_only is not proof about a built/open document.",
+    "V9 pcb_choices may repeat a cad_constraints key only with an equal value; selected thickness/layers/assembly side must satisfy declared constraints. Contradictory values are rejected. Proposed changes never override enforced geometry.",
+    "V10 transforms.calibration.status must be verified for operational G4/G6/G10 or G11; resolve calibration report/hash/toolchain identity, inspect successful asymmetric both-side coordinate/rotation and CPL/STEP tests. null STEP top or missing/mismatched evidence is BLOCKED, never PASS. Formula strings and status=verified are not evidence by themselves.",
+    "V11 unverified manufacturer facts block any checks using those dimensions/datums. Verify each referenced drawing, exact MPN, footprint, and datum evidence before use; numeric estimates cannot pass because a vendor URL exists.",
+    "V12 Generated exports require the actual exporter file and PCB-side source bytes, matching hashes, complete dependency/source manifest, and successful derive_layout(check=True) (or separately equivalent explicit constraint checks). Recompute against current files before each dependent gate; reject placeholder provenance and hand-edited generated content. Exact output equivalence is established by deterministic regeneration/reuse, not schema shape.",
+    "V13 family_tree_dirty is informational and is computed from declared source/input manifest including ignored/untracked source inputs and excluding explicit volatile outputs/caches. G11 requires the actual immutable source snapshot/archive and manifest, hashes verified against every source dependency and the current limits identity, whether clean or dirty. Dirty alone is not a release blocker, missing/mismatched snapshot is. Agents never auto-commit. source_snapshot and dirty flag both participate in input_id.",
+    "V14 All source/evidence paths are repo-relative, normalized forward slashes, no absolute path or parent traversal; resolve within the intended workspace, reject duplicate paths. Hash every transitive local import and non-Python input, not only the initial module."
+  ],
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "artifact_kind": {
+            "const": "template"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "describes": {
+            "properties": {
+              "claim": {
+                "const": "illustrative_only"
+              }
+            }
+          },
+          "identity": {
+            "properties": {
+              "exporter": {
+                "type": "null"
+              },
+              "pcb_side_inputs_sha256": {
+                "type": "null"
+              },
+              "exported_at": {
+                "type": "null"
+              },
+              "source_snapshot": {
+                "type": "null"
+              }
+            }
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "describes": {
+            "properties": {
+              "claim": {
+                "enum": [
+                  "parameters_only",
+                  "matches_built_document"
+                ]
+              }
+            }
+          },
+          "identity": {
+            "properties": {
+              "exporter": {
+                "type": "object"
+              },
+              "pcb_side_inputs_sha256": {
+                "$ref": "#/$defs/sha256"
+              },
+              "exported_at": {
+                "type": "string",
+                "format": "date-time"
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

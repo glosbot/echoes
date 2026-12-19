@@ -1,0 +1,675 @@
+{
+ "pcb_union_mm3": {
+  "MOCK_PCB_BRAIN": 3920.408,
+  "MOCK_PCB_LIGHT": 3826.806
+ },
+ "drawer_vs_wifi_coax_rise_reported": {
+  "label": "drawer travel vs the indicative Wi-Fi coax rise",
+  "poses": 27,
+  "hits": [],
+  "n_hits": 0,
+  "max_vol_mm3": 0.0
+ },
+ "gates": {
+  "drawer travel: no hit (Lid, shell, PCBs, pack, screws)": true,
+  "chassis +Z insertion (bolt A held unlocked): no hit": true,
+  "MODE press: knob by its travel clear of shell + Lid; body onto the post clear of the shell": true,
+  "slide travel: knob clear of the shell + Lid at both ends": true,
+  "USB plug metal + overmold clear of the shell and the Lid": true,
+  "screwdriver d5.0 to H1..H3: clear of the chassis + light parts": true,
+  "diffuser + mask install: axial entry + 10-deg turn clear of the shell / Face": true,
+  "diffuser underside >= 2.0 above the light board + the 78 LED tops": true,
+  "other light-board parts (mic U105 ...) >= 0.3 under the diffuser / mask": true,
+  "station screw heads >= 0.3 under the diffuser / mask": true,
+  "light board at worst-low 7.68: no hit (Lid posts, drawer, pack, brain)": true,
+  "clearance MOCK_PCB_LIGHT:LIGHT_BOARD / IF0 01 Holder Shell >= 0.29": true,
+  "clearance MOCK_PCB_LIGHT:LIGHT_BOARD / IF0 03 Back Lid >= 0.29": true,
+  "clearance MOCK_PCB_LIGHT:SW101 / IF0 03 Back Lid >= 0.09": true,
+  "clearance MOCK_PCB_LIGHT:SW101 / IF0 01 Holder Shell >= 0.14": true,
+  "clearance MOCK_PCB_LIGHT:SW102 / IF0 03 Back Lid >= 0.09": true,
+  "clearance MOCK_PCB_LIGHT:SW102 / IF0 01 Holder Shell >= 0.14": true,
+  "clearance MOCK_PCB_LIGHT:SW101_KNOB / IF0 01 Holder Shell >= 0.14": true,
+  "clearance MOCK_PCB_LIGHT:SW102_KNOB / IF0 01 Holder Shell >= 0.14": true,
+  "clearance MOCK_PCB_BRAIN:J1 / IF0 01 Holder Shell >= 0.19": true,
+  "clearance MOCK_PCB_BRAIN:BRAIN_BOARD / IF0 01 Holder Shell >= 0.19": true,
+  "clearance MOCK_PACK_LIPO_1000 / IF0 03 Back Lid >= 0.49": true,
+  "clearance MOCK_PACK_LIPO_1000 / MOCK_PCB_LIGHT:LIGHT_BOARD >= 1.00": true,
+  "clearance IF0 15 Mask Plate / IF0 01 Holder Shell >= 0.14": true,
+  "clearance IF0 15 Mask Plate / IF0 02 TE Face >= 0.19": true,
+  "clearance IF0 16 Diffuser / IF0 01 Holder Shell >= 0.14": true,
+  "clearance IF0 16 Diffuser / IF0 02 TE Face >= 0.19": true,
+  "clearance IF0 16 Diffuser / MOCK_COAX_WIFI >= 0.30": true,
+  "clearance IF0 16 Diffuser / MOCK_ANT_WIFI_FLEX >= 0.30": true,
+  "clearance IF0 16 Diffuser / MOCK_ANT_GNSS_FLEX >= 0.30": true,
+  "clearance IF0 16 Diffuser / MOCK_SCREW_M25x10_H1 >= 0.30": true,
+  "clearance IF0 16 Diffuser / MOCK_SCREW_M25x10_H2 >= 0.30": true,
+  "clearance IF0 16 Diffuser / MOCK_SCREW_M25x10_H3 >= 0.30": true,
+  "clearance IF0 16 Diffuser / MOCK_PCB_LIGHT:U105 >= 0.30": true,
+  "clearance IF0 16 Diffuser / IF0 15 Mask Plate >= 0.00": true,
+  "clearance MOCK_LID_SCREW_M2x10_286p0 / MOCK_ANT_GNSS_FLEX >= 0.00": true,
+  "clearance MOCK_LID_SCREW_M2x10_286p0 / IF0 01 Holder Shell >= 0.00": true,
+  "clearance MOCK_PCB_LIGHT:LIGHT_BOARD / IF0 09 Drawer Insert >= 0.29": true,
+  "clearance MOCK_PCB_BRAIN:BRAIN_BOARD / IF0 09 Drawer Insert >= 0.29": true,
+  "component focus declared (view-only, echoes/component_focus)": true
+ },
+ "optics_other_light_parts": {
+  "label": "other light parts raised 0.29 vs diffuser / mask",
+  "poses": 1,
+  "hits": [],
+  "n_hits": 0,
+  "max_vol_mm3": 0.0
+ },
+ "optics": {
+  "entry": {
+   "label": "diffuser + mask axial entry from the rear",
+   "poses": 9,
+   "hits": [],
+   "n_hits": 0,
+   "max_vol_mm3": 0.0
+  },
+  "turn": [
+   [
+    10.0,
+    0.0
+   ],
+   [
+    8.0,
+    0.0
+   ],
+   [
+    6.0,
+    0.0
+   ],
+   [
+    4.0,
+    0.0
+   ],
+   [
+    2.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0
+   ]
+  ],
+  "led_gap": {
+   "label": "board + 78 LEDs raised 1.99 vs diffuser / mask",
+   "poses": 1,
+   "hits": [],
+   "n_hits": 0,
+   "max_vol_mm3": 0.0,
+   "n_leds": 78,
+   "led_top_z": 9.57
+  },
+  "heads": {
+   "label": "station screw heads raised 0.29 vs diffuser / mask",
+   "poses": 1,
+   "hits": [],
+   "n_hits": 0,
+   "max_vol_mm3": 0.0
+  }
+ },
+ "light_worst_low_vs_coax_reported": 1,
+ "light_worst_low_vs_coax": {
+  "label": "light board at worst-low vs the coax (Z 6.85 rule)",
+  "poses": 1,
+  "hits": [
+   {
+    "moving": "light (no J102, no GNSS cluster)",
+    "fixed": "MOCK_COAX_GNSS",
+    "offset": [
+     0.0,
+     0.0,
+     -0.25
+    ],
+    "vol_mm3": 2.31488
+   }
+  ],
+  "n_hits": 1,
+  "max_vol_mm3": 2.314882
+ },
+ "drawer_sweep": {
+  "label": "drawer travel",
+  "poses": 27,
+  "hits": [],
+  "n_hits": 0,
+  "max_vol_mm3": 0.00021
+ },
+ "insertion": {
+  "label": "chassis +Z insertion, bolt A held unlocked",
+  "poses": 25,
+  "hits": [],
+  "n_hits": 0,
+  "max_vol_mm3": 0.0
+ },
+ "insertion_bolt_rest_reported": {
+  "label": "chassis +Z insertion vs bolt A at REST (reported)",
+  "poses": 25,
+  "hits": [
+   {
+    "moving": "drawer",
+    "fixed": "bolt_a_rest",
+    "offset": [
+     0.0,
+     0.0,
+     -8.5
+    ],
+    "vol_mm3": 0.14034
+   },
+   {
+    "moving": "drawer",
+    "fixed": "bolt_a_rest",
+    "offset": [
+     0.0,
+     0.0,
+     -8.0
+    ],
+    "vol_mm3": 0.97289
+   },
+   {
+    "moving": "drawer",
+    "fixed": "bolt_a_rest",
+    "offset": [
+     0.0,
+     0.0,
+     -7.5
+    ],
+    "vol_mm3": 1.94089
+   },
+   {
+    "moving": "drawer",
+    "fixed": "bolt_a_rest",
+    "offset": [
+     0.0,
+     0.0,
+     -7.0
+    ],
+    "vol_mm3": 2.9126
+   },
+   {
+    "moving": "drawer",
+    "fixed": "bolt_a_rest",
+    "offset": [
+     0.0,
+     0.0,
+     -6.5
+    ],
+    "vol_mm3": 3.88431
+   },
+   {
+    "moving": "drawer",
+    "fixed": "bolt_a_rest",
+    "offset": [
+     0.0,
+     0.0,
+     -6.0
+    ],
+    "vol_mm3": 4.84502
+   },
+   {
+    "moving": "MOCK_DRAWER_FILL_PLACEHOLDER",
+    "fixed": "bolt_a_rest",
+    "offset": [
+     0.0,
+     0.0,
+     -6.0
+    ],
+    "vol_mm3": 0.05662
+   },
+   {
+    "moving": "drawer",
+    "fixed": "bolt_a_rest",
+    "offset": [
+     0.0,
+     0.0,
+     -5.5
+    ],
+    "vol_mm3": 5.26841
+   },
+   {
+    "moving": "MOCK_DRAWER_FILL_PLACEHOLDER",
+    "fixed": "bolt_a_rest",
+    "offset": [
+     0.0,
+     0.0,
+     -5.5
+    ],
+    "vol_mm3": 0.62278
+   },
+   {
+    "moving": "drawer",
+    "fixed": "bolt_a_rest",
+    "offset": [
+     0.0,
+     0.0,
+     -5.0
+    ],
+    "vol_mm3": 5.31622
+   },
+   {
+    "moving": "MOCK_DRAWER_FILL_PLACEHOLDER",
+    "fixed": "bolt_a_rest",
+    "offset": [
+     0.0,
+     0.0,
+     -5.0
+    ],
+    "vol_mm3": 1.18895
+   },
+   {
+    "moving": "drawer",
+    "fixed": "bolt_a_rest",
+    "offset": [
+     0.0,
+     0.0,
+     -4.5
+    ],
+    "vol_mm3": 5.31622
+   },
+   {
+    "moving": "MOCK_DRAWER_FILL_PLACEHOLDER",
+    "fixed": "bolt_a_rest",
+    "offset": [
+     0.0,
+     0.0,
+     -4.5
+    ],
+    "vol_mm3": 1.75512
+   },
+   {
+    "moving": "drawer",
+    "fixed": "bolt_a_rest",
+    "offset": [
+     0.0,
+     0.0,
+     -4.0
+    ],
+    "vol_mm3": 5.76843
+   },
+   {
+    "moving": "MOCK_DRAWER_FILL_PLACEHOLDER",
+    "fixed": "bolt_a_rest",
+    "offset": [
+     0.0,
+     0.0,
+     -4.0
+    ],
+    "vol_mm3": 1.81173
+   },
+   {
+    "moving": "drawer",
+    "fixed": "bolt_a_rest",
+    "offset": [
+     0.0,
+     0.0,
+     -3.5
+    ],
+    "vol_mm3": 6.89896
+   },
+   {
+    "moving": "MOCK_DRAWER_FILL_PLACEHOLDER",
+    "fixed": "bolt_a_rest",
+    "offset": [
+     0.0,
+     0.0,
+     -3.5
+    ],
+    "vol_mm3": 1.80862
+   },
+   {
+    "moving": "drawer",
+    "fixed": "bolt_a_rest",
+    "offset": [
+     0.0,
+     0.0,
+     -3.0
+    ],
+    "vol_mm3": 7.60905
+   },
+   {
+    "moving": "MOCK_DRAWER_FILL_PLACEHOLDER",
+    "fixed": "bolt_a_rest",
+    "offset": [
+     0.0,
+     0.0,
+     -3.0
+    ],
+    "vol_mm3": 1.43013
+   },
+   {
+    "moving": "drawer",
+    "fixed": "bolt_a_rest",
+    "offset": [
+     0.0,
+     0.0,
+     -2.5
+    ],
+    "vol_mm3": 6.63734
+   },
+   {
+    "moving": "MOCK_DRAWER_FILL_PLACEHOLDER",
+    "fixed": "bolt_a_rest",
+    "offset": [
+     0.0,
+     0.0,
+     -2.5
+    ],
+    "vol_mm3": 0.86396
+   },
+   {
+    "moving": "drawer",
+    "fixed": "bolt_a_rest",
+    "offset": [
+     0.0,
+     0.0,
+     -2.0
+    ],
+    "vol_mm3": 5.66563
+   },
+   {
+    "moving": "MOCK_DRAWER_FILL_PLACEHOLDER",
+    "fixed": "bolt_a_rest",
+    "offset": [
+     0.0,
+     0.0,
+     -2.0
+    ],
+    "vol_mm3": 0.2978
+   },
+   {
+    "moving": "drawer",
+    "fixed": "bolt_a_rest",
+    "offset": [
+     0.0,
+     0.0,
+     -1.5
+    ],
+    "vol_mm3": 4.62769
+   },
+   {
+    "moving": "drawer",
+    "fixed": "bolt_a_rest",
+    "offset": [
+     0.0,
+     0.0,
+     -1.0
+    ],
+    "vol_mm3": 2.67425
+   },
+   {
+    "moving": "drawer",
+    "fixed": "bolt_a_rest",
+    "offset": [
+     0.0,
+     0.0,
+     -0.5
+    ],
+    "vol_mm3": 0.60366
+   }
+  ],
+  "n_hits": 26,
+  "max_vol_mm3": 7.609048
+ },
+ "mode_press": {
+  "knob_by_travel": {
+   "label": "MODE knob pressed by its travel",
+   "poses": 1,
+   "hits": [],
+   "n_hits": 0,
+   "max_vol_mm3": 0.0
+  },
+  "body_by_backstop_gap": {
+   "label": "MODE body pushed 0.10 onto the Lid post (abuse)",
+   "poses": 1,
+   "hits": [],
+   "n_hits": 0,
+   "max_vol_mm3": 0.0
+  },
+  "knob_proud_pressed": 0.3
+ },
+ "slide_travel": {
+  "label": "slide knob both ends",
+  "poses": 2,
+  "hits": [],
+  "n_hits": 0,
+  "max_vol_mm3": 0.0
+ },
+ "usb": {
+  "metal": {
+   "shell": 0.0,
+   "lid": 0.0
+  },
+  "overmold": {
+   "shell": 0.0,
+   "lid": 0.0
+  }
+ },
+ "screwdriver": {
+  "chassis": {
+   "label": "screwdriver vs chassis",
+   "poses": 1,
+   "hits": [],
+   "n_hits": 0,
+   "max_vol_mm3": 0.0
+  },
+  "light_parts": {
+   "label": "screwdriver vs light-board parts (LEDs)",
+   "poses": 1,
+   "hits": [],
+   "n_hits": 0,
+   "max_vol_mm3": 0.0
+  }
+ },
+ "light_worst_low": {
+  "label": "light board at the worst-low underside 7.68",
+  "poses": 1,
+  "hits": [],
+  "n_hits": 0,
+  "max_vol_mm3": 0.0
+ },
+ "min_clearances_mm": [
+  {
+   "a": "MOCK_PCB_LIGHT:LIGHT_BOARD",
+   "b": "IF0 01 Holder Shell",
+   "mm": 0.2952,
+   "min_required": 0.29
+  },
+  {
+   "a": "MOCK_PCB_LIGHT:LIGHT_BOARD",
+   "b": "IF0 03 Back Lid",
+   "mm": 0.4,
+   "min_required": 0.29
+  },
+  {
+   "a": "MOCK_PCB_LIGHT:SW101",
+   "b": "IF0 03 Back Lid",
+   "mm": 0.1,
+   "min_required": 0.09
+  },
+  {
+   "a": "MOCK_PCB_LIGHT:SW101",
+   "b": "IF0 01 Holder Shell",
+   "mm": 1.38,
+   "min_required": 0.14
+  },
+  {
+   "a": "MOCK_PCB_LIGHT:SW102",
+   "b": "IF0 03 Back Lid",
+   "mm": 0.1,
+   "min_required": 0.09
+  },
+  {
+   "a": "MOCK_PCB_LIGHT:SW102",
+   "b": "IF0 01 Holder Shell",
+   "mm": 0.6,
+   "min_required": 0.14
+  },
+  {
+   "a": "MOCK_PCB_LIGHT:SW101_KNOB",
+   "b": "IF0 01 Holder Shell",
+   "mm": 1.48,
+   "min_required": 0.14
+  },
+  {
+   "a": "MOCK_PCB_LIGHT:SW102_KNOB",
+   "b": "IF0 01 Holder Shell",
+   "mm": 1.48,
+   "min_required": 0.14
+  },
+  {
+   "a": "MOCK_PCB_BRAIN:J1",
+   "b": "IF0 01 Holder Shell",
+   "mm": 0.2,
+   "min_required": 0.19
+  },
+  {
+   "a": "MOCK_PCB_BRAIN:BRAIN_BOARD",
+   "b": "IF0 01 Holder Shell",
+   "mm": 0.2,
+   "min_required": 0.19
+  },
+  {
+   "a": "MOCK_PACK_LIPO_1000",
+   "b": "IF0 03 Back Lid",
+   "mm": 0.4997,
+   "min_required": 0.49
+  },
+  {
+   "a": "MOCK_PACK_LIPO_1000",
+   "b": "MOCK_PCB_LIGHT:LIGHT_BOARD",
+   "mm": 1.43,
+   "min_required": 1.0
+  },
+  {
+   "a": "IF0 15 Mask Plate",
+   "b": "IF0 01 Holder Shell",
+   "mm": 0.15,
+   "min_required": 0.14
+  },
+  {
+   "a": "IF0 15 Mask Plate",
+   "b": "IF0 02 TE Face",
+   "mm": 0.2,
+   "min_required": 0.19
+  },
+  {
+   "a": "IF0 16 Diffuser",
+   "b": "IF0 01 Holder Shell",
+   "mm": 0.15,
+   "min_required": 0.14
+  },
+  {
+   "a": "IF0 16 Diffuser",
+   "b": "IF0 02 TE Face",
+   "mm": 0.6,
+   "min_required": 0.19
+  },
+  {
+   "a": "IF0 16 Diffuser",
+   "b": "MOCK_COAX_WIFI",
+   "mm": 0.4879,
+   "min_required": 0.3
+  },
+  {
+   "a": "IF0 16 Diffuser",
+   "b": "MOCK_ANT_WIFI_FLEX",
+   "mm": 6.4398,
+   "min_required": 0.3
+  },
+  {
+   "a": "IF0 16 Diffuser",
+   "b": "MOCK_ANT_GNSS_FLEX",
+   "mm": 2.3759,
+   "min_required": 0.3
+  },
+  {
+   "a": "IF0 16 Diffuser",
+   "b": "MOCK_SCREW_M25x10_H1",
+   "mm": 1.27,
+   "min_required": 0.3
+  },
+  {
+   "a": "IF0 16 Diffuser",
+   "b": "MOCK_SCREW_M25x10_H2",
+   "mm": 1.27,
+   "min_required": 0.3
+  },
+  {
+   "a": "IF0 16 Diffuser",
+   "b": "MOCK_SCREW_M25x10_H3",
+   "mm": 1.27,
+   "min_required": 0.3
+  },
+  {
+   "a": "IF0 16 Diffuser",
+   "b": "MOCK_PCB_LIGHT:U105",
+   "mm": 1.89,
+   "min_required": 0.3
+  },
+  {
+   "a": "IF0 16 Diffuser",
+   "b": "IF0 15 Mask Plate",
+   "mm": 0.0,
+   "min_required": 0.0
+  },
+  {
+   "a": "MOCK_LID_SCREW_M2x10_286p0",
+   "b": "MOCK_ANT_GNSS_FLEX",
+   "mm": 2.9726,
+   "min_required": 0.0
+  },
+  {
+   "a": "MOCK_LID_SCREW_M2x10_286p0",
+   "b": "IF0 01 Holder Shell",
+   "mm": 0.0,
+   "min_required": 0.0
+  },
+  {
+   "a": "MOCK_PCB_LIGHT:LIGHT_BOARD",
+   "b": "IF0 09 Drawer Insert",
+   "mm": 2.03,
+   "min_required": 0.29
+  },
+  {
+   "a": "MOCK_PCB_BRAIN:BRAIN_BOARD",
+   "b": "IF0 09 Drawer Insert",
+   "mm": 0.5,
+   "min_required": 0.29
+  }
+ ],
+ "checks_s": 73.7,
+ "component_focus": {
+  "n": 27,
+  "names": [
+   "shell",
+   "lid",
+   "drawer",
+   "face",
+   "mask_plate",
+   "diffuser",
+   "brain_board",
+   "light_board",
+   "standoffs_screws",
+   "lid_screws",
+   "battery",
+   "nfc_coil",
+   "gnss_antenna",
+   "wifi_antenna",
+   "coax_cables",
+   "board_connectors",
+   "mode_switch",
+   "slide_switch",
+   "usb_c",
+   "microphone",
+   "esp32",
+   "charger",
+   "gnss_receiver",
+   "imu",
+   "compass",
+   "bulk_caps",
+   "nfc_chip"
+  ],
+  "bodies": 45
+ }
+}

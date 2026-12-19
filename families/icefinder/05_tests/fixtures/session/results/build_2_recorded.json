@@ -1,0 +1,817 @@
+{
+ "build_s": 8.2,
+ "contract03": true,
+ "contract_sha256": "6e0cf2bea4029d398b45f3334d3c9eeb2083a96ebdce0758215a9ca80350c2ff",
+ "imports": {
+  "lid.step": {
+   "bbox_mm": [
+    -38.5,
+    -38.5,
+    -5.7,
+    38.5,
+    38.5,
+    5.9
+   ],
+   "volume_mm3": 14237.2893,
+   "final_volume_mm3": 11055.9173,
+   "z_ok": true,
+   "volume_ok": true
+  },
+  "bolt_a.step": {
+   "bbox_mm": [
+    -6.8889,
+    32.6882,
+    -6.1,
+    9.8821,
+    36.4534,
+    -1.3
+   ],
+   "volume_mm3": 119.1549,
+   "final_volume_mm3": 119.1549,
+   "z_ok": true,
+   "volume_ok": true
+  },
+  "drawer_body.step": {
+   "bbox_mm": [
+    -24.5202,
+    -25.8603,
+    -3.9,
+    17.9009,
+    37.3433,
+    5.9
+   ],
+   "volume_mm3": 2165.3963,
+   "final_volume_mm3": 2165.3963,
+   "z_ok": true,
+   "volume_ok": true
+  },
+  "shell.step": {
+   "bbox_mm": [
+    -40.5488,
+    -38.5,
+    -4.1,
+    38.5,
+    46.24,
+    17.0845
+   ],
+   "volume_mm3": 22559.1605,
+   "final_volume_mm3": 22263.9838,
+   "z_ok": true,
+   "volume_ok": true
+  },
+  "face.step": {
+   "bbox_mm": [
+    -31.15,
+    -31.15,
+    13.4,
+    31.15,
+    31.95,
+    17.4
+   ],
+   "volume_mm3": 8251.4119,
+   "final_volume_mm3": 8251.4119,
+   "z_ok": true,
+   "volume_ok": true
+  }
+ },
+ "ops": {
+  "lid": [
+   {
+    "name": "Lid lip relief for the GNSS flex",
+    "op": "cut",
+    "dv_mm3": -61.6277,
+    "ok": true
+   },
+   {
+    "name": "remove XIAO pad + side walls",
+    "op": "cut",
+    "dv_mm3": -2433.1023,
+    "ok": true
+   },
+   {
+    "name": "remove MODE cradle above the lip top",
+    "op": "cut",
+    "dv_mm3": -172.1369,
+    "ok": true
+   },
+   {
+    "name": "remove MODE cradle inside the lip ring",
+    "op": "cut",
+    "dv_mm3": -49.3423,
+    "ok": true
+   },
+   {
+    "name": "remove the wired slide cradle 265.6",
+    "op": "cut",
+    "dv_mm3": -686.7537,
+    "ok": true
+   },
+   {
+    "name": "remove the USB tongue 150",
+    "op": "cut",
+    "dv_mm3": -418.3027,
+    "ok": true
+   },
+   {
+    "name": "remove base boss 28",
+    "op": "cut",
+    "dv_mm3": -249.4511,
+    "ok": true
+   },
+   {
+    "name": "remove base boss 109",
+    "op": "cut",
+    "dv_mm3": -246.9763,
+    "ok": true
+   },
+   {
+    "name": "remove base boss 179",
+    "op": "cut",
+    "dv_mm3": -249.4509,
+    "ok": true
+   },
+   {
+    "name": "remove base boss 332",
+    "op": "cut",
+    "dv_mm3": -246.9058,
+    "ok": true
+   },
+   {
+    "name": "mode Lid block + back-stop post",
+    "op": "join",
+    "dv_mm3": 359.8071,
+    "ok": true
+   },
+   {
+    "name": "slide Lid block + back-stop post",
+    "op": "join",
+    "dv_mm3": 477.7939,
+    "ok": true
+   },
+   {
+    "name": "USB shelf under the brain tab",
+    "op": "join",
+    "dv_mm3": 325.933,
+    "ok": true
+   },
+   {
+    "name": "station H1 Lid boss",
+    "op": "join",
+    "dv_mm3": 181.804,
+    "ok": true
+   },
+   {
+    "name": "station H2 Lid boss",
+    "op": "join",
+    "dv_mm3": 181.804,
+    "ok": true
+   },
+   {
+    "name": "station H3 Lid boss",
+    "op": "join",
+    "dv_mm3": 181.804,
+    "ok": true
+   },
+   {
+    "name": "pack fence rim -t",
+    "op": "join",
+    "dv_mm3": 100.7964,
+    "ok": true
+   },
+   {
+    "name": "pack fence end -d",
+    "op": "join",
+    "dv_mm3": 53.0583,
+    "ok": true
+   },
+   {
+    "name": "pack fence end +d",
+    "op": "join",
+    "dv_mm3": 48.2583,
+    "ok": true
+   },
+   {
+    "name": "station H1 insert hole",
+    "op": "cut",
+    "dv_mm3": -33.9645,
+    "ok": true
+   },
+   {
+    "name": "station H2 insert hole",
+    "op": "cut",
+    "dv_mm3": -33.9645,
+    "ok": true
+   },
+   {
+    "name": "station H3 insert hole",
+    "op": "cut",
+    "dv_mm3": -33.9645,
+    "ok": true
+   },
+   {
+    "name": "slide post mic groove",
+    "op": "cut",
+    "dv_mm3": -2.04,
+    "ok": true
+   },
+   {
+    "name": "fill Lid screw hole 314.6",
+    "op": "join",
+    "dv_mm3": 10.5275,
+    "ok": true
+   },
+   {
+    "name": "Lid screw hole 286.0",
+    "op": "cut",
+    "dv_mm3": -10.5275,
+    "ok": true
+   },
+   {
+    "name": "Wi-Fi coax relief: USB shelf edge",
+    "op": "cut",
+    "dv_mm3": -0.4446,
+    "ok": true
+   },
+   {
+    "name": "Wi-Fi coax relief: tail block notch",
+    "op": "cut",
+    "dv_mm3": -0.3528,
+    "ok": true
+   },
+   {
+    "name": "Wi-Fi coax relief: slide post channel",
+    "op": "cut",
+    "dv_mm3": -8.013,
+    "ok": true
+   },
+   {
+    "name": "Wi-Fi coax relief: fence corner",
+    "op": "cut",
+    "dv_mm3": -0.8,
+    "ok": true
+   },
+   {
+    "name": "NFC coil pocket",
+    "op": "cut",
+    "dv_mm3": -136.906,
+    "ok": true
+   },
+   {
+    "name": "NFC coil cable groove",
+    "op": "cut",
+    "dv_mm3": -27.9311,
+    "ok": true
+   }
+  ],
+  "shell": [
+   {
+    "name": "remove the base button boss (outside the OD)",
+    "op": "cut",
+    "dv_mm3": -99.8706,
+    "ok": true
+   },
+   {
+    "name": "fill the base slide opening 265.6",
+    "op": "join",
+    "dv_mm3": 410.4589,
+    "ok": true
+   },
+   {
+    "name": "fill the base USB recess 150",
+    "op": "join",
+    "dv_mm3": 818.5902,
+    "ok": true
+   },
+   {
+    "name": "mode window (rear-open)",
+    "op": "cut",
+    "dv_mm3": -316.692,
+    "ok": true
+   },
+   {
+    "name": "slide window (rear-open)",
+    "op": "cut",
+    "dv_mm3": -492.5429,
+    "ok": true
+   },
+   {
+    "name": "fill shell pilot 314.6",
+    "op": "join",
+    "dv_mm3": 18.7522,
+    "ok": true
+   },
+   {
+    "name": "shell pilot 286.0",
+    "op": "cut",
+    "dv_mm3": -18.9407,
+    "ok": true
+   },
+   {
+    "name": "diffuser locator 85 (twist slot)",
+    "op": "cut",
+    "dv_mm3": -17.7398,
+    "ok": true
+   },
+   {
+    "name": "diffuser locator 175 (twist slot)",
+    "op": "cut",
+    "dv_mm3": -17.7691,
+    "ok": true
+   },
+   {
+    "name": "diffuser locator 278 (twist slot)",
+    "op": "cut",
+    "dv_mm3": -17.7691,
+    "ok": true
+   },
+   {
+    "name": "Wi-Fi coax groove in the bore wall",
+    "op": "cut",
+    "dv_mm3": -7.4216,
+    "ok": true
+   },
+   {
+    "name": "mic pocket at the slide window",
+    "op": "cut",
+    "dv_mm3": -0.9013,
+    "ok": true
+   },
+   {
+    "name": "USB pocket (rear-open)",
+    "op": "cut",
+    "dv_mm3": -518.1744,
+    "ok": true
+   },
+   {
+    "name": "USB plug aperture in the skin",
+    "op": "cut",
+    "dv_mm3": -35.1566,
+    "ok": true
+   }
+  ]
+ },
+ "paint_errors": [],
+ "mocks": [
+  "MOCK_ANT_GNSS_FLEX",
+  "MOCK_ANT_WIFI_FLEX",
+  "MOCK_COAX_GNSS",
+  "MOCK_COAX_WIFI",
+  "MOCK_FOAM_TAPE_0p5",
+  "MOCK_INSERT_M25_H1",
+  "MOCK_INSERT_M25_H2",
+  "MOCK_INSERT_M25_H3",
+  "MOCK_LID_SCREW_M2x10_134p6",
+  "MOCK_LID_SCREW_M2x10_224p6",
+  "MOCK_LID_SCREW_M2x10_286p0",
+  "MOCK_LID_SCREW_M2x10_44p6",
+  "MOCK_LID_SCREW_M2x10_57p0",
+  "MOCK_NFC_COIL_146236",
+  "MOCK_PACK_LIPO_1000",
+  "MOCK_SCREW_M25x10_H1",
+  "MOCK_SCREW_M25x10_H2",
+  "MOCK_SCREW_M25x10_H3",
+  "MOCK_SPRING_STEEL",
+  "MOCK_DRAWER_FILL_PLACEHOLDER"
+ ],
+ "gates": {
+  "import lid.step z + volume": true,
+  "import bolt_a.step z + volume": true,
+  "import drawer_body.step z + volume": true,
+  "import shell.step z + volume": true,
+  "import face.step z + volume": true,
+  "lid one solid lump": true,
+  "shell one solid lump": true,
+  "diffuser ONE solid lump, flat bottom Z 11.60": true,
+  "mask plate one solid lump": true,
+  "optics pure gates (Z stack, plan coverage of ring + iceberg = 100 pct, coax, pegs, lugs) all pass": true,
+  "probes all pass": true,
+  "static interference printed + mocks (gated pairs) = 0": true,
+  "simulated PCBs vs printed parts + mocks + each other (gated pairs) = 0": true,
+  "component focus declared (view-only, echoes/component_focus)": true
+ },
+ "lid_bbox_mm": [
+  -38.5,
+  -38.5,
+  -5.7,
+  38.5,
+  38.5,
+  7.53
+ ],
+ "lid_volume_mm3": 11055.917,
+ "shell_bbox_mm": [
+  -38.5,
+  -38.5,
+  -4.1,
+  38.5,
+  46.24,
+  17.0845
+ ],
+ "shell_volume_mm3": 22263.984,
+ "diffuser": {
+  "t": 1.0,
+  "volume_mm3": 2299.474,
+  "lumps": 1,
+  "solid": true,
+  "bbox_mm": [
+   -33.4198,
+   -33.2735,
+   11.6,
+   32.26,
+   33.4198,
+   12.8
+  ],
+  "iceberg_boss_mm2": 496.091,
+  "iceberg_aperture_mm2": 511.651,
+  "appearance": "copy of 'Plastic - Translucent Matte (Blue)'",
+  "export_name": "PRINT_FDM_PETG_CLEAR_DIFFUSER",
+  "deviation_from_contract": null
+ },
+ "mask": {
+  "volume_mm3": 2339.611,
+  "lumps": 1,
+  "solid": true,
+  "bbox_mm": [
+   -32.26,
+   -32.26,
+   12.2,
+   32.26,
+   32.26,
+   13.2
+  ],
+  "bridge_z": [
+   12.6,
+   13.2
+  ],
+  "export_name": "PRINT_FDM_PETG_BLACK_MASK"
+ },
+ "optics_gates": [
+  {
+   "name": "all 18 centre LEDs inside the iceberg aperture (min edge distance 1.41 at D175)",
+   "value": 1.4078,
+   "limit": 0.0,
+   "ok": true
+  },
+  {
+   "name": "all 60 ring LED centres inside the ring aperture R [28.25, 30.55] (R [29.3999, 29.4001])",
+   "value": 1.1499,
+   "limit": 0.0,
+   "ok": true
+  },
+  {
+   "name": "plan optics numbers = icefinder_v0_optics.OPT (regenerate the contract after an OPT change)",
+   "value": 0.0,
+   "limit": 0.0,
+   "ok": true
+  },
+  {
+   "name": "diffuser optical thickness 1.00 in [0.6, 1.2]",
+   "value": 1.0,
+   "limit": [
+    0.6,
+    1.2
+   ],
+   "ok": true
+  },
+  {
+   "name": "diffuser underside to the LED tops 9.57 >= 2.0",
+   "value": 2.03,
+   "limit": 2.0,
+   "ok": true
+  },
+  {
+   "name": "diffuser underside to the station screw heads 10.33 >= 0.3",
+   "value": 1.27,
+   "limit": 0.3,
+   "ok": true
+  },
+  {
+   "name": "diffuser top under the Face 13.40 >= 0.20",
+   "value": 0.6,
+   "limit": 0.2,
+   "ok": true
+  },
+  {
+   "name": "mask top under the Face 13.40 >= 0.20",
+   "value": 0.2,
+   "limit": 0.2,
+   "ok": true
+  },
+  {
+   "name": "mask plate >= 0.8 thick",
+   "value": 1.0,
+   "limit": 0.8,
+   "ok": true
+  },
+  {
+   "name": "mask bridges >= 0.40 thick over the ring boss",
+   "value": 0.6,
+   "limit": 0.4,
+   "ok": true
+  },
+  {
+   "name": "diffuser lugs >= 1.2 thick",
+   "value": 1.2,
+   "limit": 1.2,
+   "ok": true
+  },
+  {
+   "name": "diffuser web >= 0.6 (prototype DIFFUSER_3)",
+   "value": 0.6,
+   "limit": 0.6,
+   "ok": true
+  },
+  {
+   "name": "optical boss >= the web (t >= web)",
+   "value": 0.4,
+   "limit": 0.0,
+   "ok": true
+  },
+  {
+   "name": "peg engagement with the mask lifted by its float (0.20) >= 0.3",
+   "value": 0.4,
+   "limit": 0.3,
+   "ok": true
+  },
+  {
+   "name": "peg hole roof >= 0.3",
+   "value": 0.3,
+   "limit": 0.3,
+   "ok": true
+  },
+  {
+   "name": "diffuser covers 100 % of the ring aperture in plan (R 30.55 <= 31.80)",
+   "value": 1.25,
+   "limit": 0.0,
+   "ok": true
+  },
+  {
+   "name": "diffuser covers 100 % of the iceberg aperture in plan (R 19.25 <= 31.80)",
+   "value": 12.5477,
+   "limit": 0.0,
+   "ok": true
+  },
+  {
+   "name": "ring aperture at full optical thickness (fraction, rest = 0.15 plug-fit band at the web)",
+   "value": 0.8696,
+   "limit": 0.8,
+   "ok": true
+  },
+  {
+   "name": "iceberg aperture at full optical thickness (fraction, lower bound)",
+   "value": 0.9692,
+   "limit": 0.8,
+   "ok": true
+  },
+  {
+   "name": "diffuser section to the Wi-Fi coax high run >= 0.3",
+   "value": 0.4957,
+   "limit": 0.3,
+   "ok": true
+  },
+  {
+   "name": "diffuser OD to the shell bore R 32.41 >= 0.15",
+   "value": 0.15,
+   "limit": 0.15,
+   "ok": true
+  },
+  {
+   "name": "mask peg hole 30 deg: wall to the iceberg aperture >= 1.0",
+   "value": 6.3892,
+   "limit": 1.0,
+   "ok": true
+  },
+  {
+   "name": "mask peg hole 30 deg: wall to the ring aperture >= 1.0",
+   "value": 3.25,
+   "limit": 1.0,
+   "ok": true
+  },
+  {
+   "name": "mask peg hole 150 deg: wall to the iceberg aperture >= 1.0",
+   "value": 6.3892,
+   "limit": 1.0,
+   "ok": true
+  },
+  {
+   "name": "mask peg hole 150 deg: wall to the ring aperture >= 1.0",
+   "value": 3.25,
+   "limit": 1.0,
+   "ok": true
+  },
+  {
+   "name": "mask peg hole 255 deg: wall to the iceberg aperture >= 1.0",
+   "value": 5.8598,
+   "limit": 1.0,
+   "ok": true
+  },
+  {
+   "name": "mask peg hole 255 deg: wall to the ring aperture >= 1.0",
+   "value": 3.25,
+   "limit": 1.0,
+   "ok": true
+  }
+ ],
+ "probes": {
+  "n": 100,
+  "failed": [],
+  "unprobed_ops": []
+ },
+ "interference": {
+  "bodies": 27,
+  "rows": [
+   {
+    "a": "IF0 01 Holder Shell",
+    "b": "MOCK_LID_SCREW_M2x10_134p6",
+    "vol_mm3": 9.73056,
+    "policy": "designed",
+    "why": "brass M2 forms its thread in the d1.60 shell pilot (shank modelled d2.0)"
+   },
+   {
+    "a": "IF0 01 Holder Shell",
+    "b": "MOCK_LID_SCREW_M2x10_224p6",
+    "vol_mm3": 9.73056,
+    "policy": "designed",
+    "why": "brass M2 forms its thread in the d1.60 shell pilot (shank modelled d2.0)"
+   },
+   {
+    "a": "IF0 01 Holder Shell",
+    "b": "MOCK_LID_SCREW_M2x10_286p0",
+    "vol_mm3": 9.64364,
+    "policy": "designed",
+    "why": "brass M2 forms its thread in the d1.60 shell pilot (shank modelled d2.0)"
+   },
+   {
+    "a": "IF0 01 Holder Shell",
+    "b": "MOCK_LID_SCREW_M2x10_44p6",
+    "vol_mm3": 9.73056,
+    "policy": "designed",
+    "why": "brass M2 forms its thread in the d1.60 shell pilot (shank modelled d2.0)"
+   },
+   {
+    "a": "IF0 01 Holder Shell",
+    "b": "MOCK_LID_SCREW_M2x10_57p0",
+    "vol_mm3": 9.73056,
+    "policy": "designed",
+    "why": "brass M2 forms its thread in the d1.60 shell pilot (shank modelled d2.0)"
+   },
+   {
+    "a": "IF0 03 Back Lid",
+    "b": "MOCK_INSERT_M25_H1",
+    "vol_mm3": 9.40122,
+    "policy": "designed",
+    "why": "insert in pilot: heat-set knurl OD 3.55 melted into the d3.10 Lid hole (by design)"
+   },
+   {
+    "a": "IF0 03 Back Lid",
+    "b": "MOCK_INSERT_M25_H2",
+    "vol_mm3": 9.40122,
+    "policy": "designed",
+    "why": "insert in pilot: heat-set knurl OD 3.55 melted into the d3.10 Lid hole (by design)"
+   },
+   {
+    "a": "IF0 03 Back Lid",
+    "b": "MOCK_INSERT_M25_H3",
+    "vol_mm3": 9.40122,
+    "policy": "designed",
+    "why": "insert in pilot: heat-set knurl OD 3.55 melted into the d3.10 Lid hole (by design)"
+   },
+   {
+    "a": "MOCK_COAX_GNSS",
+    "b": "MOCK_COAX_WIFI",
+    "vol_mm3": 0.92588,
+    "policy": "report",
+    "why": null
+   },
+   {
+    "a": "MOCK_INSERT_M25_H1",
+    "b": "MOCK_SCREW_M25x10_H1",
+    "vol_mm3": 6.36173,
+    "policy": "designed",
+    "why": "screw in insert: M2.5 thread engaged 3.6 (insert modelled with the d2.0 thread minor)"
+   },
+   {
+    "a": "MOCK_INSERT_M25_H2",
+    "b": "MOCK_SCREW_M25x10_H2",
+    "vol_mm3": 6.36173,
+    "policy": "designed",
+    "why": "screw in insert: M2.5 thread engaged 3.6 (insert modelled with the d2.0 thread minor)"
+   },
+   {
+    "a": "MOCK_INSERT_M25_H3",
+    "b": "MOCK_SCREW_M25x10_H3",
+    "vol_mm3": 6.36173,
+    "policy": "designed",
+    "why": "screw in insert: M2.5 thread engaged 3.6 (insert modelled with the d2.0 thread minor)"
+   }
+  ]
+ },
+ "pcb": {
+  "MOCK_PCB_BRAIN": {
+   "bodies": 69,
+   "paint_errors": [],
+   "not_solid": [],
+   "kinds": {
+    "board": 1,
+    "cyl_board": 0,
+    "box": 48,
+    "cyl": 3,
+    "poly": 17
+   }
+  },
+  "MOCK_PCB_LIGHT": {
+   "bodies": 189,
+   "paint_errors": [],
+   "not_solid": [],
+   "kinds": {
+    "board": 1,
+    "cyl_board": 0,
+    "box": 179,
+    "cyl": 0,
+    "poly": 9
+   }
+  }
+ },
+ "pcb_build_s": 20.9,
+ "pcb_interference": {
+  "n": 5,
+  "gated": [],
+  "designed": [
+   {
+    "pcb": "MOCK_PCB_BRAIN",
+    "part": "H1",
+    "target": "MOCK_SCREW_M25x10_H1",
+    "vol_mm3": 19.635,
+    "policy": "designed",
+    "why": "screw passes freely through the unthreaded SMT spacer (spacer modelled as a solid body cylinder)"
+   },
+   {
+    "pcb": "MOCK_PCB_BRAIN",
+    "part": "H2",
+    "target": "MOCK_SCREW_M25x10_H2",
+    "vol_mm3": 19.635,
+    "policy": "designed",
+    "why": "screw passes freely through the unthreaded SMT spacer (spacer modelled as a solid body cylinder)"
+   },
+   {
+    "pcb": "MOCK_PCB_BRAIN",
+    "part": "H3",
+    "target": "MOCK_SCREW_M25x10_H3",
+    "vol_mm3": 19.635,
+    "policy": "designed",
+    "why": "screw passes freely through the unthreaded SMT spacer (spacer modelled as a solid body cylinder)"
+   },
+   {
+    "pcb": "MOCK_PCB_LIGHT",
+    "part": "J101",
+    "target": "MOCK_COAX_GNSS",
+    "vol_mm3": 1.7232,
+    "policy": "designed",
+    "why": "coax plug mated on J101 U.FL (placed light board revision)"
+   },
+   {
+    "pcb": "MOCK_PCB_BRAIN",
+    "part": "J4",
+    "target": "MOCK_PCB_LIGHT:J102",
+    "vol_mm3": 66.3054,
+    "policy": "designed",
+    "why": "mated SlimStack pair: the housings nest 1.64 by design (2.27 + 3.37 vs the 4.0 stack)"
+   }
+  ],
+  "reported": [],
+  "s": 36.5
+ },
+ "component_focus": {
+  "n": 27,
+  "names": [
+   "shell",
+   "lid",
+   "drawer",
+   "face",
+   "mask_plate",
+   "diffuser",
+   "brain_board",
+   "light_board",
+   "standoffs_screws",
+   "lid_screws",
+   "battery",
+   "nfc_coil",
+   "gnss_antenna",
+   "wifi_antenna",
+   "coax_cables",
+   "board_connectors",
+   "mode_switch",
+   "slide_switch",
+   "usb_c",
+   "microphone",
+   "esp32",
+   "charger",
+   "gnss_receiver",
+   "imu",
+   "compass",
+   "bulk_caps",
+   "nfc_chip"
+  ],
+  "bodies": 45
+ },
+ "total_s": 68.3
+}

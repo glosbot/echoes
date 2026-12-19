@@ -1,0 +1,47 @@
+{
+ "schema_id": "echoes.pcb.parts_source",
+ "schema_version": "1.0.0",
+ "status": "EXAMPLE - not usable as shipped. This file tells pcbsys where your parts supplier's public part data lives and how to read it. Fill it in for your own supplier (pcb/docs/your-own-fab-and-supplier.md). Nothing here names or endorses a supplier.",
+ "supplier_pn_pattern": "^\\S+$",
+ "supplier_pn_pattern_note": "Regular expression a supplier part number must match (the SUPPLIER_PN field of every assembled part). The default accepts any non-empty token; tighten it to your supplier's catalogue-number format.",
+ "part_data": {
+  "endpoint": null,
+  "endpoint_note": "URL of your supplier's public, read-only part-detail GET endpoint with one %s for the part number, for example https://parts.example.invalid/detail?code=%s. null = not configured: `pcbsys parts-snapshot` then stops with an explanation. The environment variable ECHOES_FAB_PARTS_ENDPOINT overrides this value. Read the supplier's terms of use before you query it.",
+  "response": {
+   "success": {
+    "field": "code",
+    "equals": 200
+   },
+   "record": "data",
+   "fields": {
+    "supplier_pn": "componentCode",
+    "mpn": "componentModelEn",
+    "manufacturer": "componentBrandEn",
+    "package": "componentSpecificationEn",
+    "library_type": "componentLibraryType",
+    "stock": "stockCount",
+    "status": "componentStatus",
+    "assembly_process": "assemblyProcess",
+    "datasheet": "dataManualUrl"
+   }
+  },
+  "response_note": "How to read one JSON response: `success` names a top-level field and the value that means OK; `record` names the top-level object holding the part; `fields` maps the nine names pcbsys uses to the keys of that object. The key names shipped here are an example of one JSON shape; replace them with your supplier's.",
+  "assemblable": {
+   "status": [
+    "yes"
+   ],
+   "assembly_process": [
+    "SMT",
+    "THT"
+   ]
+  },
+  "basic_library_types": [
+   "base"
+  ],
+  "vocabulary_note": "`assemblable`: the values of the status / assembly_process fields that mean the fab can place the part. `basic_library_types`: library_type values that carry no extra per-line fee; every other value counts against max_extended_lines of the design's parts policy."
+ },
+ "library_importer": {
+  "id_argument": null,
+  "id_argument_note": "Optional. `pcbsys lib-import` and TestBoard1LedPCB/lib/fetch_lib.py call the third-party converter easyeda2kicad, which downloads symbol / footprint / 3D data for ONE supplier ecosystem. Write here that tool's command-line option that takes the part number, with one %s (see `easyeda2kicad --help`). null = not configured: both commands stop with an explanation. With another supplier, add footprints to your library by hand or with that supplier's own tool."
+ }
+}

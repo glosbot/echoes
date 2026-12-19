@@ -1,0 +1,3 @@
+# Build-time pins for sdists built during `uv pip sync` (skidl 2.3.0 is sdist-only)
+setuptools==84.0.0
+wheel==0.48.0

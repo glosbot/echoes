@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Echoes ecosystem overview</title>
+<meta name="description" content="Echoes: design physical parts and circuit boards in code, and let an agent build and prove them.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: a drafting sheet. One narrow reading column, numbered sheets like a drawing set,
+   mono callouts for anything a machine prints. Orange is reserved for "mock / not proven",
+   the same meaning it has on mock bodies in the CAD model. */
+:root {
+  --paper: #f3f4f1;
+  --panel: #ffffff;
+  --ink: #171b26;
+  --muted: #5b6272;
+  --rule: #d5d8d2;
+  --resin: #1c2f8f;       /* the deep-blue resin of the IceFinder face */
+  --resin-soft: #e4e8f7;
+  --mock: #c2540a;        /* mock bodies are orange: not the real thing yet */
+  --mock-soft: #fbe9d8;
+  --ok: #1d6b45;
+  --ok-soft: #dff1e6;
+  --slate: #2b3242;       /* the viewport background of the renders */
+  --display: "Archivo", "Arial Narrow", system-ui, sans-serif;
+  --body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #12151d; --panel: #1a1f2b; --ink: #e9ebf0; --muted: #9aa2b3; --rule: #2e3545;
+    --resin: #8fa4ff; --resin-soft: #1f2748; --mock: #f0934a; --mock-soft: #3a2413;
+    --ok: #6fd3a0; --ok-soft: #16301f; --slate: #232938;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #12151d; --panel: #1a1f2b; --ink: #e9ebf0; --muted: #9aa2b3; --rule: #2e3545;
+  --resin: #8fa4ff; --resin-soft: #1f2748; --mock: #f0934a; --mock-soft: #3a2413;
+  --ok: #6fd3a0; --ok-soft: #16301f; --slate: #232938;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+nav { display: flex; flex-wrap: wrap; gap: 10px 16px; font: 500 13px/1 var(--mono); }
+nav a { text-decoration: none; color: var(--muted); padding-bottom: 3px; }
+nav a[aria-current] { color: var(--ink); border-bottom: 2px solid var(--resin); }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 400 17px/1.6 var(--body); }
+img { max-width: 100%; height: auto; display: block; }
+a { color: var(--resin); text-underline-offset: 3px; }
+a:focus-visible { outline: 2px solid var(--resin); outline-offset: 3px; border-radius: 2px; }
+code, .mono { font-family: var(--mono); font-size: .88em; }
+.wrap { max-width: 760px; margin: 0 auto; padding: 0 20px; }
+
+header.top { border-bottom: 1px solid var(--rule); }
+header.top .wrap { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding-top: 14px; padding-bottom: 12px; flex-wrap: wrap; }
+.brand { font: 800 15px/1 var(--display); font-stretch: 125%; letter-spacing: .14em; text-transform: uppercase; }
+.rev { font: 400 12px/1 var(--mono); color: var(--muted); }
+
+.hero { padding: 44px 0 30px; }
+.hero h1 { font: 800 clamp(38px, 10.5vw, 76px)/.95 var(--display); font-stretch: 68%; letter-spacing: -.01em; margin: 0 0 18px; text-wrap: balance; }
+.hero h1 em { font-style: normal; color: var(--resin); }
+.hero p.lede { font-size: 19px; max-width: 34em; margin: 0 0 22px; }
+.verify { font: 500 13px/1.5 var(--mono); background: var(--slate); color: #dfe6f5; border-radius: 6px; padding: 12px 14px; overflow-wrap: anywhere; }
+.verify b { color: #7fe0a8; font-weight: 500; }
+.verify span { color: #8e99b3; }
+figure { margin: 22px 0; }
+figure img { border-radius: 8px; border: 1px solid var(--rule); background: var(--slate); width: 100%; }
+figcaption { font-size: 13px; color: var(--muted); margin-top: 8px; }
+
+section { padding: 34px 0; border-top: 1px solid var(--rule); }
+.sheet { font: 400 12px/1 var(--mono); color: var(--muted); letter-spacing: .06em; margin-bottom: 10px; }
+h2 { font: 750 clamp(27px, 6.6vw, 38px)/1.05 var(--display); font-stretch: 78%; margin: 0 0 14px; text-wrap: balance; }
+h3 { font: 650 19px/1.25 var(--display); font-stretch: 90%; margin: 0 0 6px; }
+p { margin: 0 0 14px; max-width: 65ch; }
+ul { padding-left: 20px; margin: 0 0 14px; max-width: 65ch; }
+li { margin-bottom: 6px; }
+
+.loop { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; margin: 18px 0 6px; padding: 0; list-style: none; counter-reset: step; max-width: none; }
+.loop li { counter-increment: step; background: var(--panel); border: 1px solid var(--rule); border-radius: 8px; padding: 14px; margin: 0; }
+.loop li::before { content: counter(step, decimal-leading-zero); font: 500 12px/1 var(--mono); color: var(--resin); display: block; margin-bottom: 8px; }
+.loop b { display: block; font: 650 16px/1.2 var(--display); margin-bottom: 4px; }
+.loop span { font-size: 14px; color: var(--muted); }
+
+.halves { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 12px; margin: 18px 0; }
+.card { background: var(--panel); border: 1px solid var(--rule); border-radius: 8px; padding: 16px; }
+.card p, .card ul { font-size: 15px; }
+.card > :last-child { margin-bottom: 0; }
+.contract { background: var(--resin-soft); border: 1px solid var(--resin); border-radius: 8px; padding: 14px 16px; margin: 0 0 14px; font-size: 15px; }
+.contract b { font-family: var(--display); }
+
+.pill { display: inline-block; font: 500 11.5px/1 var(--mono); padding: 5px 8px; border-radius: 999px; white-space: nowrap; border: 1px solid transparent; }
+.pill.ok { background: var(--ok-soft); color: var(--ok); border-color: var(--ok); }
+.pill.mock { background: var(--mock-soft); color: var(--mock); border-color: var(--mock); }
+.pill.part { background: var(--resin-soft); color: var(--resin); border-color: var(--resin); }
+
+.family { display: grid; grid-template-columns: 1fr; gap: 14px; margin: 22px 0; padding-top: 22px; border-top: 1px dashed var(--rule); }
+.family:first-of-type { border-top: 0; padding-top: 0; }
+.family img { border-radius: 8px; border: 1px solid var(--rule); background: var(--slate); }
+.family .meta { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 8px; }
+@media (min-width: 700px) { .family { grid-template-columns: 300px 1fr; align-items: start; } }
+
+.shots { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin: 18px 0; align-items: start; }
+.shots figure { margin: 0; }
+
+.tablewrap { overflow-x: auto; margin: 16px 0; border: 1px solid var(--rule); border-radius: 8px; background: var(--panel); }
+table { border-collapse: collapse; width: 100%; font-size: 14.5px; min-width: 460px; }
+th, td { text-align: left; padding: 9px 12px; border-bottom: 1px solid var(--rule); vertical-align: top; }
+th { font: 500 11.5px/1.2 var(--mono); color: var(--muted); letter-spacing: .05em; text-transform: uppercase; }
+tr:last-child td { border-bottom: 0; }
+td.n { font-family: var(--mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+.warn { border-left: 4px solid var(--mock); background: var(--mock-soft); padding: 12px 14px; border-radius: 0 8px 8px 0; margin: 0 0 16px; font-size: 15px; }
+.warn b { color: var(--mock); }
+pre { background: var(--slate); color: #dfe6f5; font: 400 13px/1.55 var(--mono); padding: 14px; border-radius: 8px; overflow-x: auto; margin: 14px 0; }
+pre .c { color: #8e99b3; }
+.counts { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; margin: 16px 0; }
+.counts div { background: var(--panel); border: 1px solid var(--rule); border-radius: 8px; padding: 12px 14px; }
+.counts b { font: 800 30px/1 var(--display); font-stretch: 75%; display: block; font-variant-numeric: tabular-nums; }
+.counts span { font-size: 13px; color: var(--muted); }
+footer { border-top: 1px solid var(--rule); padding: 26px 0 50px; font-size: 13.5px; color: var(--muted); }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <span class="brand">Echoes</span>
+    <nav><a href="index.html" aria-current="page">Overview</a><a href="intro.html">Intro</a><a href="start.html">Get started</a><a href="why.html">Why</a><a href="roadmap.html">Roadmap</a><a href="inventory/index.html">Inventory</a></nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+<div class="hero">
+  <h1>Design real things in code. Let an agent <em>build and prove</em> them.</h1>
+  <p class="lede">Parts and circuit boards as text files. Edit Python, the CAD program builds it, and one line says whether it passed.</p>
+  <div class="verify" role="img" aria-label="Example verify output line">VERIFY:{<span>"pass":</span> <b>true</b>, <span>"errors":</span> []}</div>
+  <figure>
+    <img src="assets/icefinder.jpg" width="1000" height="750" alt="Render of the IceFinder pendant: a round black shell with a deep blue face carrying a faceted iceberg emblem">
+    <figcaption>IceFinder, one of the three example designs, built and checked from code inside Fusion 360.</figcaption>
+  </figure>
+</div>
+
+<section id="loop">
+  <div class="sheet">SHEET 01 · THE LOOP</div>
+  <h2>One loop for every design</h2>
+  <p>Nobody clicks in the CAD window.</p>
+  <ol class="loop">
+    <li><b>Write the intent</b><span>What the design must do, with every dimension.</span></li>
+    <li><b>Edit the code</b><span>Geometry is Python. Numbers live in a schema.</span></li>
+    <li><b>Build in the CAD program</b><span>The driver runs it inside Fusion 360.</span></li>
+    <li><b>Read the verdict</b><span>Probes and clearance checks print pass or fail.</span></li>
+  </ol>
+  <p>Done means the check ran and the result is reported.</p>
+</section>
+
+<section id="ecosystem">
+  <div class="sheet">SHEET 02 · THE ECOSYSTEM</div>
+  <h2>Two halves that share one contract</h2>
+  <div class="halves">
+    <div class="card">
+      <h3>CAD: Echoes Driver</h3>
+      <p>Add-in, local server, command line and a parameter panel for Fusion 360.</p>
+      <p><span class="pill ok">builds and verifies in Fusion</span></p>
+    </div>
+    <div class="card">
+      <h3>PCB: the board pipeline</h3>
+      <p>Circuits as Python, KiCad for schematic and layout, gates before any fab order.</p>
+      <p><span class="pill mock">not validated yet</span></p>
+    </div>
+  </div>
+  <div class="contract"><b>The contract.</b> The enclosure publishes its limits: outline, holes, keep-outs, heights. The board is laid out inside them and hands its placement back. Each side names the other by file hash, so neither can drift unnoticed.</div>
+</section>
+
+<section id="driver">
+  <div class="sheet">SHEET 03 · CAD</div>
+  <h2>Echoes Driver</h2>
+  <ul>
+    <li><b>Add-in and local server.</b> Inside Fusion 360, this computer only, token-protected.</li>
+    <li><b>Command line.</b> <code>echoes generate</code>, <code>verify</code>, <code>render</code>. What an agent drives.</li>
+    <li><b>Parameter panel.</b> Sliders and switches built from each design's schema. It lists the designs it can build; a fixed design such as IceFinder gets one Build button.</li>
+    <li><b>Your designs stay yours.</b> Add private folders from the panel; the list never enters the repository.</li>
+  </ul>
+  <div class="shots">
+    <figure><img src="assets/palette_my_designs.jpg" width="540" height="620" alt="The My designs sheet: choose which designs in a folder to add to your list"><figcaption>Adding a folder of your own designs. Sample names shown.</figcaption></figure>
+  </div>
+  <p style="font-size:14px;color:var(--muted)">The panel picture was taken in a browser with sample data, not inside Fusion.</p>
+</section>
+
+<section id="families">
+  <div class="sheet">SHEET 04 · EXAMPLES</div>
+  <h2>Three example design families</h2>
+  <p>Each is a folder: intent, components, schema, tests.</p>
+
+  <div class="family">
+    <img src="assets/hello_box.jpg" width="1000" height="750" alt="Render of a small box with a lid">
+    <div>
+      <div class="meta"><h3 style="margin:0">hello_box</h3><span class="pill ok">verified in Fusion</span></div>
+      <p>A box with a lid. Six parameters. The five-minute read.</p>
+    </div>
+  </div>
+
+  <div class="family">
+    <img src="assets/te_sign.jpg" width="1000" height="750" alt="Render of the TE sign: a layered plywood sign in the shape of a faceted iceberg, with dimension annotations">
+    <div>
+      <div class="meta"><h3 style="margin:0">te_sign</h3><span class="pill part">partly verified</span></div>
+      <p>A 2 m by 2.5 m layered plywood sign, split so every piece fits a sheet. Ships CNC export and a build book.</p>
+      <p style="font-size:14px;color:var(--muted)">358 offline tests pass. Back panel checked in Fusion; full build not re-run.</p>
+    </div>
+  </div>
+
+  <div class="family">
+    <img src="assets/icefinder.jpg" width="1000" height="750" alt="Render of the IceFinder pendant">
+    <div>
+      <div class="meta"><h3 style="margin:0">icefinder</h3><span class="pill part">verified in Fusion; 3 requirements diverge, 2 open</span></div>
+      <p>A 77 mm pendant with a sliding drawer, a diffuser and two circuit boards. The Fusion check covers drawer travel, chassis insertion and a list of clearances.</p>
+      <p style="font-size:14px;color:var(--muted)"><code>echoes verify icefinder</code> passed in Fusion on Windows on 15 Dec 2026 against contract <code>4616af7f7e6f</code>: 54 passing gates; one report-only antenna-cable overlap (2.31 mm³) is open. R4, R7 and R8 diverge from the requirements and R9 and R11 remain open: see the <a href="https://github.com/glosbot/echoes/blob/main/families/icefinder/intent.md">intent</a>.</p>
+      <p style="font-size:14px;color:var(--muted)">Orange bodies are stand-ins for bought parts.</p>
+    </div>
+  </div>
+</section>
+
+<section id="pcb">
+  <div class="sheet">SHEET 05 · PCB</div>
+  <h2>The board pipeline</h2>
+  <div class="warn"><b>Not validated.</b> Only offline tests have run. A preview: do not rely on it for a real board yet. <a href="roadmap.html">See the plan</a>.</div>
+  <p>A board is text. Nothing counts as passed without a record tied to its exact inputs.</p>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>Stage</th><th>What happens</th><th>Must pass</th></tr></thead>
+      <tbody>
+        <tr><td class="n">S0</td><td>Environment and capability demo</td><td class="n">G0</td></tr>
+        <tr><td class="n">S1</td><td>Design intent, limits from the CAD side</td><td class="n">G1 · owner review</td></tr>
+        <tr><td class="n">S2</td><td>Parts research</td><td>candidate report</td></tr>
+        <tr><td class="n">S3</td><td>Circuit, schematic, parts, electrical budget</td><td class="n">G2 G3 G8 · owner review</td></tr>
+        <tr><td class="n">S4</td><td>Placement</td><td class="n">G4 · owner review</td></tr>
+        <tr><td class="n">S5</td><td>Routing</td><td class="n">G5 G9</td></tr>
+        <tr><td class="n">S6</td><td>3D model back into the CAD design</td><td class="n">G10 · owner review</td></tr>
+        <tr><td class="n">S7</td><td>Assembly checks: parts list and placement file</td><td class="n">G6 G7</td></tr>
+        <tr><td class="n">S8</td><td>Fabrication package</td><td class="n">G11 · owner review</td></tr>
+        <tr><td class="n">S9</td><td>Stop and tell the owner</td><td>ordering is always a person</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <ul>
+    <li><b>The owner decides.</b> Five reviews, recorded in the owner's own words.</li>
+    <li><b>Any fab.</b> Fab rules and parts source are configuration.</li>
+    <li><b>Ordering is never automated.</b></li>
+  </ul>
+</section>
+
+<section id="agents">
+  <div class="sheet">SHEET 06 · FOR AGENTS</div>
+  <h2>A working manual for AI agents</h2>
+  <p>The repository carries its own operating guide.</p>
+  <div class="counts">
+    <div><b>6</b><span>operations: new design, change, debug, release</span></div>
+    <div><b>13</b><span>actions: build, probe, check clearance</span></div>
+    <div><b>12</b><span>skills: fit, printing, CNC, laser</span></div>
+    <div><b>4</b><span>templates: brief, review, report</span></div>
+  </div>
+  <p>Fail loudly. Never destroy work you did not create. Report only what ran.</p>
+</section>
+
+<section id="safety">
+  <div class="sheet">SHEET 07 · SAFETY</div>
+  <h2>Safe to hand to an agent</h2>
+  <ul>
+    <li>This computer only, with a token.</li>
+    <li>Builds only in documents it created. Never clears yours.</li>
+    <li>No dialog boxes: a failed job returns an error, never a frozen window.</li>
+    <li>Contracts and base parts are bound by hash.</li>
+    <li>Running Python inside the CAD program is a stated switch you can turn off.</li>
+  </ul>
+</section>
+
+<section id="status">
+  <div class="sheet">SHEET 08 · STATUS</div>
+  <h2>What is proven today</h2>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>Area</th><th>State</th><th>Evidence</th></tr></thead>
+      <tbody>
+        <tr><td>Driver, CLI, panel logic</td><td><span class="pill ok">tested</span></td><td>296 tests on Windows</td></tr>
+        <tr><td>hello_box</td><td><span class="pill ok">verified</span></td><td>built and checked in Fusion</td></tr>
+        <tr><td>icefinder</td><td><span class="pill part">partly</span></td><td>54 passing gates in Fusion on 15 Dec 2026 (contract 4616af7f7e6f); R4, R7, R8 diverge from the requirements; R9, R11 open; one report-only antenna-cable overlap (2.31 mm³) open</td></tr>
+        <tr><td>te_sign</td><td><span class="pill part">partly</span></td><td>358 offline tests; back panel in Fusion; full build not re-run for this release</td></tr>
+        <tr><td>Panel inside Fusion</td><td><span class="pill mock">not yet seen live</span></td><td>checked in a browser with sample data</td></tr>
+        <tr><td>PCB pipeline</td><td><span class="pill mock">not validated</span></td><td>offline tests only</td></tr>
+        <tr><td>CAD and PCB together</td><td><span class="pill part">first link</span></td><td>56 checks between enclosure and boards; 15 rows open (7 owner decisions, 8 need data)</td></tr>
+        <tr><td>macOS</td><td><span class="pill mock">untested</span></td><td></td></tr>
+        <tr><td>CI (GitHub Actions)</td><td><span class="pill part">on every push</span></td><td>workflow runs on every push to main and every pull request (ubuntu)</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="start">
+  <div class="sheet">SHEET 09 · START</div>
+  <h2>Try it</h2>
+  <p>Fusion 360 and Python 3.10 or newer. Nothing else.</p>
+  <p>Windows (PowerShell), from the cloned folder:</p>
+<pre>python cli/echoes.py doctor            <span class="c"># checks the machine, names a fix for each problem</span>
+python cli/echoes.py install           <span class="c"># copies the add-in into Fusion</span>
+<span class="c"># start or restart Fusion 360</span>
+python cli/echoes.py health --wait 120
+python cli/echoes.py verify hello_box  <span class="c"># expect VERIFY:{"pass": true, ...}</span></pre>
+  <p style="font-size:14px;color:var(--muted)">If <code>python</code> is not found, use <code>py -3.13</code> in its place (any 3.10 or newer).</p>
+  <p>macOS (Terminal), from the cloned folder:</p>
+<pre>python3 cli/echoes.py doctor
+python3 cli/echoes.py install
+<span class="c"># start or restart Fusion 360</span>
+python3 cli/echoes.py health --wait 120
+python3 cli/echoes.py verify hello_box</pre>
+  <p>Then in Fusion: Solid, Create, Echoes Driver. Pick hello_box, press Generate.</p>
+  <p style="font-size:14px;color:var(--muted)">IceFinder is a fixed design: press <b>Build</b> in the panel, or run <code>python cli/echoes.py verify icefinder</code>. It runs the family's own build and checks and takes several minutes. Its plan files ship with the repository; <code>make_verify_snapshots.py</code> (needs numpy) is re-run only after changing its layout, contract or board inputs.</p>
+  <p><a href="https://github.com/glosbot/echoes">github.com/glosbot/echoes</a></p>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">Echoes code is AGPL-3.0-or-later, designs CERN-OHL-S-2.0, docs and pictures CC-BY-SA-4.0 (paths in LICENSING.md). Autodesk Fusion 360 and KiCad are products of their owners and are not part of this project.</div>
+</footer>
+
+</body>
+</html>

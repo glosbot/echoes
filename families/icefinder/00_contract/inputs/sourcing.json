@@ -1,0 +1,420 @@
+{
+ "schema": "icefinder_sourcing_candidates/1",
+ "notes": [
+  "Engineering facts only: dimensions, ratings and maker part numbers. Prices, stock figures and seller names are not recorded here.",
+  "Dimensions marked 'ref' are reference values on the maker drawing, with no tolerance given.",
+  "Dimensions marked 'scaled' were measured off a drawing and are estimates."
+ ],
+ "item1_board_to_board": {
+  "geometry_target": {
+   "brain_top_z": 3.93,
+   "light_underside_z_start": 8.33,
+   "gap_start_mm": 4.4,
+   "gap_tunable_mm": 0.5
+  },
+  "recommended": {
+   "pair": "Molex SlimStack 0.5 mm, 20 circuits",
+   "brain_half": {
+    "mfr": "Molex",
+    "mpn": "52991-0208",
+    "role": "receptacle, SMT",
+    "body_mm": "8.8 x 5.3(+-0.3) x 2.27",
+    "pcb_pattern": "2 x 10 pads 0.25 min x 1.8 at 0.5 pitch, rows 2.2 apart"
+   },
+   "light_half": {
+    "mfr": "Molex",
+    "mpn": "53916-0208",
+    "role": "plug, SMT",
+    "body_mm": "7.3 x 4.1 (5.4 over tails) x 3.37+-0.2",
+    "pcb_pattern": "2 x 10 pads 0.3 x 1.1 at 0.5 pitch, rows 2.4 apart"
+   },
+   "mated_height_mm": 4.0,
+   "mated_height_tolerance": "none given; drawing shows (4) as reference; catalogue: 'Stacking heights 3.0 and 4.0 mm', 52991 mates 53916 for H=4.0",
+   "effective_mating_length_mm": "0.85 ref (SD-53916-001 sheet 2)",
+   "current_per_contact_A": 0.5,
+   "current_conditions": "Molex catalogue value; conditions (temperature rise, all contacts loaded) not read from the product specification",
+   "voltage_V": 50,
+   "mating_cycles": "not found",
+   "polarised": "not shown on drawings; treat as unpolarised and orient with an asymmetric screw pattern",
+   "pad_style": "SMT both halves - no tails through either board",
+   "gap_fixed_mm": 4.0,
+   "light_underside_z": 7.93
+  },
+  "evaluated": [
+   {
+    "pair": "DEALON DW127R-22-10-34 socket + DW127R-22-10-23 male (1.27 mm, 2x5, THT)",
+    "socket": {
+     "body_h": 3.4,
+     "body_w": 3.0,
+     "tail_below_pcb": 2.4,
+     "hole": 0.7,
+     "contact": "phosphor bronze, gold flash",
+     "current": "1.0 A/contact max, no conditions"
+    },
+    "male": {
+     "plastic_h": 1.0,
+     "mating_pin": 3.0,
+     "tail": 2.3,
+     "pin": "0.40 SQ",
+     "body_w": 3.4,
+     "hole": 0.6,
+     "current": "1.0 A/contact max, no conditions"
+    },
+    "mated_height": "NOT SPECIFIED by DEALON. 4.40 = 3.4 + 1.0 housing sum (plastics touching). Tolerance block: <=5 mm +-0.10, but the note says unspecified +-0.20.",
+    "contact_zone_scaled": "contact point about 0.55-0.75 mm below the socket mating face; cavity about 3.08 deep (scaled off rev A section - estimate only)",
+    "engagement_scaled": "about 2.25 mm wipe when fully seated; contact likely lost when the stack grows past about 6.5 mm (estimate only)",
+    "tails": {
+     "male_through_0p8_board_mm": 1.5,
+     "socket_through_1p6_board_mm": 0.8
+    },
+    "verdict": "Usable and cheap. However, the mated height is not specified and the male tails come out on the LED face of the light board."
+   },
+   {
+    "pair": "Hirose DF40HC(4.0)-40DS-0.4V(51) + DF40C-40DP-0.4V(51)",
+    "stack_mm": 4.0,
+    "receptacle_D": "3.9+-0.15",
+    "min_positions_at_4mm": 40,
+    "current_A": 0.3,
+    "mating_cycles": 30,
+    "self_alignment_mm": 0.33,
+    "polarised": "no (catalogue note 4)",
+    "catalogue": "DF40 catalogue 2/2024 (copyright Jun.1.2024)",
+    "verdict": "Second choice. Fine pitch at 0.4 mm, at least 40 positions at 4.0 mm, 0.3 A per pin."
+   },
+   {
+    "pair": "BXCONN B0810FAA30-10P + B0810MAA10-10P (0.8 mm, 10P)",
+    "stack_mm": "4.0 = 3.0 + 1.0 per maker table (4.5 with FAA35-10P)",
+    "insertion_H3_mm": 1.9,
+    "tolerance": "general: x.x +-0.50, x.xx +-0.20",
+    "current": "not stated",
+    "verdict": "Specified stack but small maker, no current rating - coupon only"
+   },
+   {
+    "pair": "Samtec CLP-105-02-x-D + FTS-105-03-x-DV",
+    "stack_mm": 3.56,
+    "note": "outside 3.9-4.9 window"
+   },
+   {
+    "pair": "Hirose DF12(4.0)",
+    "note": "4.0 mm variants not obtainable when checked; not pursued"
+   },
+   {
+    "pair": "Hirose DF17(4.0)-20DS/20DP",
+    "note": "the 20DP half was not obtainable when checked; not pursued"
+   },
+   {
+    "pair": "Panasonic P5KF AXK5F/AXK6F",
+    "note": "mated height 1.5-2.5 mm only"
+   },
+   {
+    "pair": "LXWCONN LB3xx (ERM8/ERF8 clone)",
+    "note": "min mated 7 mm"
+   },
+   {
+    "pair": "Hirose ER8",
+    "note": "stack 7-12 mm"
+   }
+  ]
+ },
+ "item2_hardware": {
+  "standoffs": [
+   {
+    "mpn": "Sinhoo SMTSO2540CTJ",
+    "thread": "M2.5x0.45",
+    "L": "4.00+-0.13",
+    "OD": "5.56+-0.13",
+    "spigot": "4.09(+0/-0.15) x 1.53(+0/-0.15)",
+    "material": "brass C3604, tin finish",
+    "magnetic": false,
+    "recommended_with": "Molex 4.0 stack"
+   },
+   {
+    "mpn": "Sinhoo SMTSO2545CTJ",
+    "thread": "M2.5",
+    "L": "4.5",
+    "material": "brass",
+    "magnetic": false
+   },
+   {
+    "mpn": "Sinhoo SMTSO2035CTJ",
+    "thread": "M2",
+    "L": "3.50+-0.13",
+    "material": "brass",
+    "magnetic": false
+   },
+   {
+    "mpn": "Sinhoo SMTSO2046CTJ",
+    "thread": "M2",
+    "L": "4.60+-0.13",
+    "material": "brass",
+    "magnetic": false
+   },
+   {
+    "mpn": "Sinhoo SMTWE2040MTJ",
+    "thread": "M2",
+    "L": "4.00+-0.10",
+    "material": "steel 1215",
+    "magnetic": true
+   },
+   {
+    "mpn": "Sinhoo SMTWE2045MTJ",
+    "thread": "M2",
+    "L": "4.5",
+    "material": "steel",
+    "magnetic": true
+   },
+   {
+    "mpn": "Sinhoo TH162045CTJ",
+    "thread": "M2",
+    "L": "4.5",
+    "material": "brass",
+    "magnetic": false
+   }
+  ],
+  "screws": [
+   {
+    "desc": "M2.5 or M2 pan Phillips ISO 7045, brass"
+   },
+   {
+    "desc": "M2x4 pan, steel Ni (magnetic)"
+   }
+  ],
+  "inserts": [
+   {
+    "mpn": "M2x3 standard brass heat-set insert",
+    "OD": 3.6,
+    "hole": 3.2,
+    "L": 3.0,
+    "min_wall": 1.3,
+    "pullout": "no M2 figure found"
+   },
+   {
+    "mpn": "Ruthex RX-M2x4",
+    "OD": 3.6,
+    "hole": 3.2,
+    "L": 4.0,
+    "min_wall": 1.3
+   },
+   {
+    "mpn": "XHHD SZTB1091 M2*3*4",
+    "note": "no drawing"
+   }
+  ]
+ },
+ "item3_wifi_antenna": [
+  {
+   "mpn": "Molex 146153-0050",
+   "size_mm": "34.9 x 9.0 x 0.10",
+   "bands": "2400-2483.5 / 4900-5930 MHz",
+   "peak_gain_dBi": "3.0 @2.4 GHz (published listing)",
+   "efficiency": ">75 % (published listing)",
+   "cable": "1.13 mm, 50 mm, MHF (U.FL-compatible)",
+   "type": "balanced flex",
+   "recommended": true
+  },
+  {
+   "mpn": "Kinghelm KH-FPC2.4G-1.13IPEX1-50mm-F022",
+   "gain_dBi": "2+-1",
+   "vswr": 2.0,
+   "cable": "1.13 mm 50 mm IPEX1",
+   "size": "not extracted"
+  },
+  {
+   "mpn": "Johanson 2450AT18A100E",
+   "size_mm": "3.2 x 1.6 x 1.3",
+   "peak_gain_dBi": 0.5,
+   "avg_gain_dBi": -0.5,
+   "note": "chip, needs no-ground end zone and a matching network; datasheet 7/18/2014"
+  },
+  {
+   "mpn": "Pulse W3006",
+   "note": "2.4/5 GHz chip, 10 x 3.2 x 1.5 per published attributes; not studied"
+  },
+  {
+   "mpn": "Hirose U.FL-R-SMT-1(80)",
+   "role": "board receptacle for a coax-fed light-board-edge antenna"
+  },
+  {
+   "mpn": "Hirose U.FL-LP-068 plug",
+   "size_mm": "3 W x 4 L x 1.93 H",
+   "mated_height_mm": "2.4 nom / 2.5 max",
+   "mating_cycles": 30,
+   "freq": "DC-6 GHz",
+   "vswr_max": 1.4,
+   "cable_loss": "1.13 mm: 3.73 dB/m @3 GHz",
+   "catalogue": "U.FL catalogue Nov.1.2016"
+  }
+ ],
+ "item4_gnss_antenna": [
+  {
+   "option": "a",
+   "mpn": "Pulse W3011",
+   "size_mm": "3.2 x 1.6 x 1.1",
+   "bands_MHz": "1559-1563 (BDS B1I), 1574.4-1576.4 (GPS L1, Galileo E1, BDS B1C), 1598.6-1606.6 (GLONASS L1)",
+   "gain_dBi": "1 / 1.8 / 1.4",
+   "efficiency": "50 / 68 / 60 %",
+   "keep_out_mm": "4.00 x 4.25 ground-free",
+   "test_board_mm": "80 x 37",
+   "issue": "2019"
+  },
+  {
+   "option": "b",
+   "mpn": "BAT Wireless BWGNSCNX15-15W2",
+   "size_mm": "15 x 15 x 2",
+   "bands": "1575+-5 and 1561+-5 MHz (no GLONASS)",
+   "polarisation": "RHCP",
+   "gain_dBi_1575": 0.65,
+   "efficiency_1575": "41 %",
+   "ground": "not stated in text",
+   "doc": "August-21-2025-A01"
+  },
+  {
+   "option": "b",
+   "mpn": "BAT Wireless BWGNSCNX10-10W2",
+   "size_mm": "10 x 10 x 2",
+   "note": "datasheet gain table nearly identical to 15x15 - treat with suspicion"
+  },
+  {
+   "option": "c",
+   "mpn": "Molex 206560-0050",
+   "size_mm": "40.4 x 15.4 x 0.10+-0.05 flex",
+   "band_MHz": "1558-1610",
+   "cable": "1.13 mm, 50 mm, U.FL 2.5H",
+   "gain_eff": "0.9-1.37 dBi, >72 % (published listings)"
+  }
+ ],
+ "item5_nfc_coil": [
+  {
+   "mpn": "Molex 146236-0151",
+   "size_mm": "15 x 15 x 0.27",
+   "ferrite": true,
+   "L_uH": 2.1,
+   "parallel_C_pF_est": 12
+  },
+  {
+   "mpn": "Molex 146236-0051",
+   "size_mm": "15 x 15 x 0.17",
+   "ferrite": false,
+   "L_uH": 1.4,
+   "verdict": "no ferrite - unsuitable next to battery/copper"
+  },
+  {
+   "mpn": "Abracon ANFCA-101-2515-A02",
+   "size_mm": "25 x 15 x 0.22",
+   "ferrite": true,
+   "L_uH": 1.8,
+   "parallel_C_pF_est": 22
+  },
+  {
+   "mpn": "Molex 146236-0111",
+   "size_mm": "23 x 27.3",
+   "L_uH": 3.0,
+   "verdict": "f0 with 50 pF about 12.6 MHz - too high L"
+  }
+ ],
+ "item6_diffuser": [
+  {
+   "material": "Covestro Makrofol LM 309 / LM 905 / LM 228 (PC film)",
+   "thickness_mm": [
+    0.3,
+    0.5
+   ],
+   "transmission_pct_0p5mm": {
+    "LM309": 81,
+    "LM905": 73,
+    "LM228": 65
+   },
+   "fwhm_deg_0p5mm": {
+    "LM309": 28,
+    "LM905": 41,
+    "LM228": 51
+   },
+   "source": "published comparison sheet for these films"
+  },
+  {
+   "material": "Makrofol DE 1-4 020209 white translucent",
+   "thickness_mm": [
+    0.25,
+    0.5
+   ],
+   "transmission_pct": [
+    25,
+    21
+   ],
+   "fwhm_deg": [
+    59,
+    58
+   ]
+  },
+  {
+   "material": "PLEXIGLAS Satinice 0D010 DF (PMMA)",
+   "thickness_mm": "2-5 (2 mm minimum)",
+   "transmission_pct": "83 at 3 mm",
+   "note": "reference only - thicker than the 0.6-1.0 coupon"
+  },
+  {
+   "material": "opal PC sheet",
+   "thickness_mm": "2-5 typical retail",
+   "transmission_pct": "35 at 3 mm, 27 at 4 mm (published retail figure)"
+  },
+  {
+   "material": "PETG/PCTG print",
+   "thickness_mm": [
+    0.6,
+    0.8,
+    1.0
+   ],
+   "note": "no published optical data; print-dependent"
+  }
+ ],
+ "item8_parts_considered": [
+  {
+   "part": "ESP32-S3-WROOM-1U-N16R8"
+  },
+  {
+   "part": "u-blox MAX-M10S-00B"
+  },
+  {
+   "part": "u-blox MAX-M10S-00B-01"
+  },
+  {
+   "part": "u-blox MAX-M10S (generic listing)"
+  },
+  {
+   "part": "GCT USB4110-GF-A"
+  },
+  {
+   "part": "TP4056-42-ESOP8"
+  },
+  {
+   "part": "ALPS SKRTLAE010"
+  },
+  {
+   "part": "ALPS SSSS810701"
+  },
+  {
+   "part": "Omron B3U-1000P"
+  },
+  {
+   "part": "XINGLIGHT XL-1515RGBC-2812B"
+  },
+  {
+   "part": "Worldsemi WS2812B-2020-fill"
+  },
+  {
+   "part": "Pulse W3011"
+  },
+  {
+   "part": "DEALON DW127R-22-10-34"
+  },
+  {
+   "part": "DEALON DW127R-22-10-23"
+  },
+  {
+   "part": "Molex 52991-0208"
+  },
+  {
+   "part": "Molex 53916-0208"
+  }
+ ]
+}

@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      name="description"
+      content="A local-first filament library. Keep colour, quantities and label details together."
+    />
+    <title>Inventory · Echoes</title>
+    <link rel="stylesheet" href="inventory.css" />
+  </head>
+  <body>
+    <header class="top">
+      <div class="wrap">
+        <a class="brand" href="../index.html">Echoes</a>
+        <nav aria-label="Site">
+          <a href="../index.html">Overview</a><a href="../intro.html">Intro</a
+          ><a href="../start.html">Get started</a><a href="../why.html">Why</a
+          ><a href="../roadmap.html">Roadmap</a><a href="index.html" aria-current="page">Inventory</a>
+        </nav>
+      </div>
+    </header>
+    <main>
+      <section class="library-heading">
+        <div>
+          <p class="eyebrow">MATERIALS, IN ORDER</p>
+          <h1>Filament library</h1>
+          <div class="app-meta">
+            <a href="guide.html">Guide</a><span id="modeLabel" class="mode-label">This tab</span
+            ><button id="storageButton">Storage</button>
+          </div>
+        </div>
+        <div class="primary-actions">
+          <button id="exportButton">Backup JSON</button><button id="importButton">Import JSON</button
+          ><input id="importFile" type="file" accept=".json,application/json" hidden /><button
+            id="addButton"
+            class="primary"
+          >
+            ＋ Add filament
+          </button>
+        </div>
+      </section>
+      <div id="notice" class="notice" role="status" hidden>
+        <span id="noticeText"></span><button id="reloadButton" hidden>Reload library</button>
+      </div>
+      <section class="library-overview" aria-label="Library totals">
+        <div class="stat"><strong id="typeCount">0</strong><span>entries</span></div>
+        <div class="stat"><strong id="spoolCount">0</strong><span>confirmed units</span></div>
+        <div class="stat"><strong id="possibleCount">0</strong><span>possible extras</span></div>
+        <button id="reviewFilter" class="review-stat" aria-pressed="false">
+          <strong id="reviewCount">0</strong><span>to verify</span>
+        </button>
+      </section>
+      <div id="paletteBar" class="palette-bar" hidden>
+        <div>
+          <span class="section-label">FOUR-COLOUR PALETTE</span>
+          <div id="paletteSwatches" class="palette-swatches"></div>
+        </div>
+        <button id="paletteButton">Edit palette</button>
+      </div>
+      <section class="library-toolbar" aria-label="Find filament">
+        <label class="search-box"
+          ><svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="10.5" cy="10.5" r="6.5"></circle>
+            <path d="m16 16 4.5 4.5"></path></svg
+          ><input
+            id="searchInput"
+            type="search"
+            placeholder="Find a colour, brand, or code"
+            aria-label="Search library" /></label
+        ><select id="materialFilter" aria-label="Filter by material">
+          <option value="">All materials</option></select
+        ><select id="useFilter" aria-label="Filter by use">
+          <option value="">All uses</option>
+          <option value="standard">Standard</option>
+          <option value="preview">Preview</option>
+          <option value="support">Support</option>
+          <option value="unknown">Unknown use</option></select
+        ><button id="clearFilters" hidden>Clear filters</button>
+      </section>
+      <div class="results-heading">
+        <p id="resultCount">0 entries</p>
+        <button id="createPalette" hidden>Create palette</button>
+      </div>
+      <section id="libraryGrid" class="library-grid" aria-label="Filament library"></section>
+      <section id="emptyState" class="empty-state">
+        <div class="empty-spool" aria-hidden="true"><span></span></div>
+        <h2>No filament yet</h2>
+        <p>Add a spool or import a JSON backup.</p>
+      </section>
+      <p class="library-footnote">
+        Swatches are approximate. Unrecorded remaining weights stay unknown.
+      </p>
+    </main>
+    <footer>
+      <div class="wrap">
+        <span>Echoes</span><span id="saveStatus">Edits stay in this tab until you save a browser copy or a JSON backup.</span>
+      </div>
+    </footer>
+    <dialog id="editorDialog" aria-labelledby="editorTitle">
+      <form id="editorForm" novalidate>
+        <div class="dialog-heading">
+          <div>
+            <p class="eyebrow">FILAMENT</p>
+            <h2 id="editorTitle">Add filament</h2>
+          </div>
+          <button type="button" id="closeEditor" class="icon-button" aria-label="Close editor">×</button>
+        </div>
+        <div id="formError" class="form-error" role="alert" hidden></div>
+        <div class="editor-colour">
+          <input id="colourPicker" type="color" value="#b8c0b3" aria-label="Choose swatch colour" />
+          <div>
+            <label for="colourName">Colour name</label
+            ><input
+              id="colourName"
+              name="colour"
+              type="text"
+              maxlength="2000"
+              autocomplete="off"
+              placeholder="As written on the label"
+            />
+          </div>
+          <div class="hex-field">
+            <label for="hexInput">Swatch</label
+            ><input
+              id="hexInput"
+              name="hex"
+              type="text"
+              maxlength="7"
+              value="#b8c0b3"
+              spellcheck="false"
+              aria-label="Hex colour"
+            />
+          </div>
+        </div>
+        <div class="form-grid">
+          <label>Brand<input name="brand" type="text" maxlength="2000" autocomplete="off" /></label
+          ><label>Variant<input name="variant" type="text" maxlength="2000" autocomplete="off" /></label
+          ><label>Material<select name="material" id="materialInput"></select></label
+          ><label
+            >Use<select name="use" id="useInput">
+              <option value="standard">Standard</option>
+              <option value="preview">Preview only</option>
+              <option value="support">Support</option>
+              <option value="unknown">Unknown</option>
+            </select></label
+          ><label
+            >Confirmed units<input
+              name="quantity"
+              type="number"
+              min="1"
+              step="1"
+              value="1"
+              inputmode="numeric" /></label
+          ><label
+            >Possible extras<input
+              name="possibleExtra"
+              type="number"
+              min="0"
+              step="1"
+              value="0"
+              inputmode="numeric" /></label
+          ><label
+            >Nominal pack · g<input
+              name="nominalG"
+              type="number"
+              min="0"
+              step="any"
+              inputmode="decimal"
+              placeholder="Unknown" /></label
+          ><label
+            >Remaining · g<input
+              name="remainingG"
+              type="number"
+              min="0"
+              step="any"
+              inputmode="decimal"
+              placeholder="Unknown"
+          /></label>
+        </div>
+        <details class="label-details">
+          <summary>Label details</summary>
+          <div class="form-grid">
+            <label
+              >Product code<input name="code" type="text" maxlength="2000" autocomplete="off" /></label
+            ><label>Source<input name="source" type="text" maxlength="2000" autocomplete="off" /></label
+            ><label class="full-width"
+              >Note · single line<input name="note" type="text" maxlength="2000" autocomplete="off"
+            /></label>
+          </div>
+        </details>
+        <div class="editor-footer">
+          <button type="button" id="deleteButton" class="danger" hidden>Delete filament</button>
+          <div>
+            <button type="button" id="cancelEditor">Cancel</button
+            ><button type="submit" id="saveItem" class="primary">Save filament</button>
+          </div>
+        </div>
+      </form>
+    </dialog>
+    <dialog id="confirmDialog" aria-labelledby="confirmTitle">
+      <h2 id="confirmTitle">Confirm</h2>
+      <p id="confirmText"></p>
+      <div class="confirm-actions">
+        <button id="confirmCancel">Cancel</button
+        ><button id="confirmAccept" class="primary">Continue</button>
+      </div>
+    </dialog>
+    <dialog id="storageDialog" aria-labelledby="storageTitle">
+      <div class="dialog-heading">
+        <h2 id="storageTitle">Keep your library</h2>
+        <button id="closeStorage" class="icon-button" aria-label="Close storage options">×</button>
+      </div>
+      <p id="storageDescription"></p>
+      <div id="browserStorageActions" class="storage-actions">
+        <button id="saveBrowser" class="primary">Save browser copy</button
+        ><button id="clearBrowser">Clear browser copy</button>
+      </div>
+      <p class="secondary-text">JSON backup travels with you. Nothing is uploaded in standalone mode.</p>
+    </dialog>
+    <dialog id="paletteDialog" aria-labelledby="paletteTitle">
+      <form id="paletteForm">
+        <div class="dialog-heading">
+          <h2 id="paletteTitle">Four-colour palette</h2>
+          <button type="button" id="closePalette" class="icon-button" aria-label="Close palette editor">
+            ×
+          </button>
+        </div>
+        <div id="paletteFields" class="palette-fields"></div>
+        <div class="confirm-actions">
+          <button type="button" id="clearPalette">Clear palette</button
+          ><button type="submit" class="primary">Save palette</button>
+        </div>
+      </form>
+    </dialog>
+    <div id="toast" role="status"></div>
+    <script src="library.js"></script>
+    <script src="inventory.js"></script>
+  </body>
+</html>

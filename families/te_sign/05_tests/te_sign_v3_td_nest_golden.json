@@ -1,0 +1,31 @@
+{
+  "sheet_mm": [
+    1219.2,
+    2438.4
+  ],
+  "gap": 12.7,
+  "grid_mm": 5.0,
+  "edge_margin_mm": 25.4,
+  "part_count": 2,
+  "sheet_count": 2,
+  "placements": [
+    {
+      "part_id": "top_design_A",
+      "sheet_index": 1,
+      "x": 30.0,
+      "y": 30.0,
+      "w": 1154.1392,
+      "h": 1642.8068,
+      "rotation_deg": 217.18
+    },
+    {
+      "part_id": "top_design_B",
+      "sheet_index": 2,
+      "x": 30.0,
+      "y": 30.0,
+      "w": 746.5573,
+      "h": 2070.2171,
+      "rotation_deg": 33.69
+    }
+  ]
+}

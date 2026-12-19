@@ -1,0 +1,31 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+out/
+renders/
+logs/
+*.log
+.DS_Store
+Thumbs.db
+
+# local secrets, credentials and tool state
+.env
+.env.*
+server.json
+*.token
+# coverage and editors
+.coverage
+htmlcov/
+.idea/
+.vscode/
+*.swp
+
+# Personal libraries and exported inventory backups
+filaments.json
+filament-library*.json
+docs/inventory/*.json

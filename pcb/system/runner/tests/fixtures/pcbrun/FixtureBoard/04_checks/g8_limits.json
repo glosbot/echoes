@@ -1,0 +1,18 @@
+{
+ "schema_id": "echoes.pcb.g8_limits",
+ "schema_version": "1.1.0",
+ "design_id": "FixtureBoard",
+ "note": "pcbrun fixture: a few real-shaped entries (keys the real pcbsys budget.py rows use) plus one no row uses",
+ "limits": [
+  {"key": "R09_off_state_max_uA", "value": 15.0, "unit": "uA", "owner": "fixture owner",
+   "source": {"citation": "fixture intent R09", "quote": "cell drain <= **15 uA** | fixture", "path": "pcb/FixtureBoard/00_intent/design_intent.md"}},
+  {"key": "J2_contact_rating_A", "value": 1.0, "unit": "A", "owner": "vendor datasheet (fixture)",
+   "source": {"citation": "fixture J2 datasheet", "quote": "rated 1 A per contact", "path": "pcb/FixtureBoard/00_intent/circuit_spec_r6.md"}},
+  {"key": "U2_tj_max_C", "value": 125.0, "unit": "C", "owner": "vendor datasheet (fixture)",
+   "source": {"citation": "fixture U2 datasheet", "quote": "TJ -40 ... 125 C", "path": "pcb/FixtureBoard/00_intent/circuit_spec_r6.md"}},
+  {"key": "ambient_max_C", "value": 34.0, "unit": "C", "owner": "fixture owner",
+   "source": {"citation": "fixture intent T3", "quote": "worn-case ambient 34 C", "path": "pcb/FixtureBoard/00_intent/design_intent.md"}},
+  {"key": "fixture_unused_limit_V", "value": 3.3, "unit": "V", "owner": "fixture owner",
+   "source": {"citation": "fixture", "quote": "3.3 V unused", "path": "pcb/FixtureBoard/00_intent/design_intent.md"}}
+ ]
+}

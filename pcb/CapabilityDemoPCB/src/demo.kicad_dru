@@ -1,0 +1,9 @@
+(version 1)
+# S0 demo-local copy of fab 2-layer standard minimums (capabilities page read 2026-09-22),
+# set at/above vendor minimums. NOT the shared profile file (fab_rules/ is owned by pcbsys).
+(rule "fab2l track width"   (constraint track_width (min 0.15mm)))
+(rule "fab2l clearance"     (constraint clearance (min 0.15mm)))
+(rule "fab2l hole"          (constraint hole_size (min 0.3mm)))
+(rule "fab2l annular ring"  (constraint annular_width (min 0.15mm)))
+(rule "fab2l hole to hole"  (constraint hole_to_hole (min 0.5mm)))
+(rule "fab2l edge"          (constraint edge_clearance (min 0.3mm)))

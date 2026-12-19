@@ -1,0 +1,5 @@
+{
+ "design": "FixturePCB",
+ "spec": "00_intent/circuit_spec_r1.md (intent r1.2)",
+ "fab_record": "reports/fab_strings.json"
+}

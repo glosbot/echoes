@@ -1,0 +1,3 @@
+# pcbsys driver + checker venv (.tools/venvs/pcbsys, CPython 3.12.13). Hashed lock: requirements-pcbsys.lock.txt
+jsonschema==4.26.0
+pytest==9.1.1

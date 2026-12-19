@@ -1,0 +1,289 @@
+{
+ "evidence_class": "paper study (analytic geometry, KiCad 9 courtyards, frozen base STEP sections); not a KiCad layout, not a Fusion check, not printed",
+ "date": "",
+ "light_underside_Z": 7.93,
+ "light_board": "0.80, Z 7.93..8.73",
+ "method": "study (the study) pose method recomputed at the 4.0 mm Molex stack ; body sizes unchanged",
+ "MODE": {
+  "part": "EVQPUB02K",
+  "theta_deg": 194.5,
+  "origin_R": 36.45,
+  "body_R": [
+   34.7,
+   38.2
+  ],
+  "knob_tip_R": 39.2,
+  "knob_proud_of_OD": 0.7,
+  "body_face_inside_OD": 0.3,
+  "body_corner_R": 38.272,
+  "body_corner_allowance": 0.228,
+  "pads_ray": [
+   35.1,
+   37.8
+  ],
+  "tab_edge_ray_R": 38.1,
+  "tab_half": 3.6,
+  "tab_corner_round_r": 0.3,
+  "copper_to_edge": 0.3,
+  "tab_max_R": 38.244,
+  "tab_corner_allowance": 0.256,
+  "body_Z_nominal": [
+   6.28,
+   7.93
+  ],
+  "body_bottom_Z_range": [
+   5.93,
+   6.28,
+   6.71
+  ],
+  "actuator_axis_Z_nominal": 7.18
+ },
+ "MODE_corner_study": {
+  "S13_square_corner_R": 38.369,
+  "S13_allowance": 0.131,
+  "chamfer45_tangent_0.30_from_pad_corner_allowance": 0.147,
+  "round_R0.30_about_pad_corner_allowance": 0.157,
+  "conclusion": "corner shape alone cannot exceed ~0.157: the pad corner (R 38.043) plus the 0.30 copper-to-edge rule fixes it",
+  "inward_shift_for_allowance_0.20": 0.044,
+  "inward_shift_for_allowance_0.25": 0.094,
+  "inward_shift_for_allowance_0.30": 0.144
+ },
+ "MODE_prior_pose_at_7.93": {
+  "part": "EVQPUB02K",
+  "theta_deg": 194.5,
+  "origin_R": 36.55,
+  "body_R": [
+   34.8,
+   38.3
+  ],
+  "knob_tip_R": 39.3,
+  "knob_proud_of_OD": 0.8,
+  "body_face_inside_OD": 0.2,
+  "body_corner_R": 38.372,
+  "body_corner_allowance": 0.128,
+  "pads_ray": [
+   35.2,
+   37.9
+  ],
+  "tab_edge_ray_R": 38.2,
+  "tab_half": 3.6,
+  "tab_corner_round_r": 0.0,
+  "copper_to_edge": 0.3,
+  "tab_max_R": 38.369,
+  "tab_corner_allowance": 0.131,
+  "body_Z_nominal": [
+   6.28,
+   7.93
+  ],
+  "body_bottom_Z_range": [
+   5.93,
+   6.28,
+   6.71
+  ],
+  "actuator_axis_Z_nominal": 7.18
+ },
+ "POWER": {
+  "part": "SSSS810701",
+  "theta_deg": 265.6,
+  "origin_R": 36.8,
+  "body_R": [
+   35.5,
+   38.1
+  ],
+  "knob_tip_R": 39.6,
+  "knob_proud_of_OD": 1.1,
+  "body_face_inside_OD": 0.4,
+  "body_corner_R": 38.247,
+  "body_corner_allowance": 0.253,
+  "pads_ray": [
+   34.3,
+   35.8
+  ],
+  "tab_edge_ray_R": 38.0,
+  "tab_half": 3.65,
+  "tab_corner_round_r": 1.0,
+  "copper_to_edge": 2.2,
+  "tab_max_R": 38.095,
+  "tab_corner_allowance": 0.405,
+  "body_Z_nominal": [
+   6.53,
+   7.93
+  ],
+  "body_bottom_Z_range": [
+   6.18,
+   6.53,
+   6.96
+  ],
+  "actuator_axis_Z_nominal": 7.28
+ },
+ "POWER_prior_pose_at_7.93": {
+  "part": "SSSS810701",
+  "theta_deg": 265.6,
+  "origin_R": 36.9,
+  "body_R": [
+   35.6,
+   38.2
+  ],
+  "knob_tip_R": 39.7,
+  "knob_proud_of_OD": 1.2,
+  "body_face_inside_OD": 0.3,
+  "body_corner_R": 38.347,
+  "body_corner_allowance": 0.153,
+  "pads_ray": [
+   34.4,
+   35.9
+  ],
+  "tab_edge_ray_R": 38.1,
+  "tab_half": 3.65,
+  "tab_corner_round_r": 0.0,
+  "copper_to_edge": 2.2,
+  "tab_max_R": 38.274,
+  "tab_corner_allowance": 0.226,
+  "body_Z_nominal": [
+   6.53,
+   7.93
+  ],
+  "body_bottom_Z_range": [
+   6.18,
+   6.53,
+   6.96
+  ],
+  "actuator_axis_Z_nominal": 7.28
+ },
+ "windows_and_stops_tuned_lid": {
+  "MODE": {
+   "window_crown_Z": 9.31,
+   "window_crown_gap_nominal_to_light_top": 0.58,
+   "window_crown_gap_worst_min": 0.05,
+   "lid_block_top_Z": 5.78,
+   "block_gap_nominal_to_body_bottom": 0.5,
+   "block_gap_worst_min": 0.05,
+   "post_top_Z_under_tab_root": 7.53,
+   "post_gap_nominal_to_light_underside": 0.4,
+   "post_gap_worst_min": 0.05,
+   "tab_Z_stiffness_N_per_mm_EST": 62.5,
+   "force_to_close_post_gap_nominal_N_EST": 25.0,
+   "force_to_close_crown_gap_nominal_N_EST": 36.25
+  },
+  "POWER": {
+   "window_crown_Z": 9.31,
+   "window_crown_gap_nominal_to_light_top": 0.58,
+   "window_crown_gap_worst_min": 0.05,
+   "lid_block_top_Z": 6.03,
+   "block_gap_nominal_to_body_bottom": 0.5,
+   "block_gap_worst_min": 0.05,
+   "post_top_Z_under_tab_root": 7.53,
+   "post_gap_nominal_to_light_underside": 0.4,
+   "post_gap_worst_min": 0.05,
+   "tab_Z_stiffness_N_per_mm_EST": 1.9,
+   "force_to_close_post_gap_nominal_N_EST": 0.76,
+   "force_to_close_crown_gap_nominal_N_EST": 1.1
+  }
+ },
+ "windows_and_stops_untuned_lid": {
+  "MODE": {
+   "window_crown_Z": 9.45,
+   "window_crown_gap_nominal_to_light_top": 0.72,
+   "window_crown_gap_worst_min": 0.05,
+   "lid_block_top_Z": 5.64,
+   "block_gap_nominal_to_body_bottom": 0.64,
+   "block_gap_worst_min": 0.05,
+   "post_top_Z_under_tab_root": 7.39,
+   "post_gap_nominal_to_light_underside": 0.54,
+   "post_gap_worst_min": 0.05
+  },
+  "POWER": {
+   "window_crown_Z": 9.45,
+   "window_crown_gap_nominal_to_light_top": 0.72,
+   "window_crown_gap_worst_min": 0.05,
+   "lid_block_top_Z": 5.89,
+   "block_gap_nominal_to_body_bottom": 0.64,
+   "block_gap_worst_min": 0.05,
+   "post_top_Z_under_tab_root": 7.39,
+   "post_gap_nominal_to_light_underside": 0.54,
+   "post_gap_worst_min": 0.05
+  }
+ },
+ "xy_checks": {
+  "MODE_post_to_pack_platform_gap": 20.52,
+  "POWER_post_to_pack_platform_gap": 6.4,
+  "light_underside_conflicts": [
+   {
+    "what": "light underside over the pack (+0.5)",
+    "area_mm2": 1095.1,
+    "allowed_height_worst": 0.73,
+    "nominal_gap_to_pack_top": 1.43
+   },
+   {
+    "what": "light underside over the drawer sweep",
+    "area_mm2": 532.6,
+    "allowed_height_worst": 1.43,
+    "nominal_gap": 1.83
+   },
+   {
+    "what": "light underside over the USB receptacle",
+    "area_mm2": 34.7,
+    "allowed_height_worst": 0.41,
+    "nominal_gap": 0.74
+   },
+   {
+    "zone": "IMU",
+    "over": "drawer swept envelope (pocket top 6.10)",
+    "overlap_mm2": 13.85,
+    "allowed_height_worst": 1.43
+   },
+   {
+    "zone": "compass",
+    "over": "hook column M-",
+    "overlap_mm2": 6.72,
+    "allowed_height_worst": 1.53
+   },
+   {
+    "zone": "bulk zone",
+    "over": "pack (top 6.50 + 0.30 swelling allowance [EST])",
+    "overlap_mm2": 3.01,
+    "allowed_height_worst": 0.73
+   },
+   {
+    "zone": "bulk zone",
+    "over": "drawer swept envelope (pocket top 6.10)",
+    "overlap_mm2": 1.34,
+    "allowed_height_worst": 1.43
+   },
+   {
+    "zone": "bulk zone",
+    "over": "hook column T-",
+    "overlap_mm2": 12.99,
+    "allowed_height_worst": 3.93
+   },
+   {
+    "zone": "bulk zone",
+    "over": "hook column T+",
+    "overlap_mm2": 12.39,
+    "allowed_height_worst": 3.93
+   },
+   {
+    "zone": "bulk zone",
+    "over": "hook column X_f",
+    "overlap_mm2": 1.12,
+    "allowed_height_worst": 1.53
+   },
+   {
+    "zone": "bulk zone",
+    "over": "drawer tail block",
+    "overlap_mm2": 55.27,
+    "allowed_height_worst": 2.93
+   },
+   {
+    "what": "ring LEDs whose 2x2 body lies inside the requested GNSS ground reservation",
+    "led_ids": [
+     50,
+     51,
+     52,
+     53,
+     54
+    ]
+   }
+  ]
+ }
+}

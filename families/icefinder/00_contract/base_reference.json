@@ -1,0 +1,794 @@
+{
+ "_about": "Base-part reference numbers used by IceFinder_v0 (and only those), read by 01_components/icefinder_v0_layout.py at import. Values come from the base holder plan; tags: GT = measurement or statement, D = designed, EST = estimated. Units mm / deg, CAD frame of the design (see frame).",
+ "_source": {
+  "plan_gates": "154/154",
+  "status_of_set": "CAD verified; not slicer inspected, not printed",
+  "locked_step_sha256": {
+   "face.step": "d0b8f3aaa664cac892dc51212eecd27943e45fe428c5402d945b05a52207a9e8",
+   "led_sleeve.step": "70b0ec3ca7e348d457ec1079c80566e7ff71fd9633b413c2a01da1da8e1ceefe",
+   "centre_led_bridge.step": "ff981c0392cf500242231a700838362c0dd967de29af07b91687612dc3368628",
+   "seat_3.step": "c671a74bcb3c34c3e0461e8df5f5e59cb83ad686617e000e7a48b58df3c26a08",
+   "seat_diffuser_3.step": "0f04da8462072c9d9b24112ce07196797f4bc6ee086c8033d1fabba987efb543"
+  }
+ },
+ "frame": {
+  "units": {
+   "value": "mm",
+   "src": "project notes",
+   "tag": "D"
+  },
+  "plus_z": {
+   "value": "toward the Face; Lid at -Z",
+   "src": "plan.rear / plan.shell.print_up",
+   "tag": "D"
+  },
+  "angles": {
+   "value": "deg CCW seen from the FRONT, 0 = +X (3 o'clock), 90 = +Y = top loop",
+   "src": "the design; plan.drawer.base.sketch",
+   "tag": "D"
+  },
+  "rear_view": {
+   "value": "mirrored: code angle a appears at viewer angle 180 - a; +X on the viewer's left",
+   "src": "plan.shell.bayonet.direction",
+   "tag": "D"
+  },
+  "drawer_frame": {
+   "value": {
+    "angle_deg": 60.0,
+    "xy": "x = 0.5 d - 0.86603 t, y = 0.86603 d + 0.5 t"
+   },
+   "src": "plan.drawer.frame",
+   "tag": "D"
+  }
+ },
+ "shell": {
+  "r_outer": {
+   "value": 38.5,
+   "src": "plan.shell.r_outer",
+   "tag": "D"
+  },
+  "r_bore": {
+   "value": 33.86,
+   "src": "plan.shell.r_flange_bore (Z -4.10..10.45)",
+   "tag": "D"
+  },
+  "z_bore_top": {
+   "value": 10.45,
+   "src": "plan.shell.section",
+   "tag": "D"
+  },
+  "z_rear_face": {
+   "value": -4.1,
+   "src": "plan.rear.z_lid_face",
+   "tag": "D"
+  },
+  "z_cut_bottom": {
+   "value": -5.1,
+   "src": "plan.shell.button24.u_slot.z_bottom (rear-open overcut)",
+   "tag": "D"
+  },
+  "z_bezel_front": {
+   "value": 17.08453,
+   "src": "plan.shell.z_front",
+   "tag": "D"
+  },
+  "lid_screws": {
+   "value": {
+    "angles_deg": [
+     44.6,
+     134.6,
+     224.6,
+     314.6,
+     57.0
+    ],
+    "R": 36.18,
+    "size": "M2 x 10 thread-forming, steel",
+    "z": [
+     -5.7,
+     4.7
+    ]
+   },
+   "src": "plan.lid.screws_r22",
+   "tag": "D"
+  },
+  "bayonet_entries_deg": {
+   "value": [
+    356,
+    116,
+    236
+   ],
+   "src": "plan.shell.bayonet",
+   "tag": "D"
+  }
+ },
+ "z_stack": {
+  "z_lid_rear": {
+   "value": -5.7,
+   "src": "plan.rear.z_lid_rear",
+   "tag": "D"
+  },
+  "z_lid_face": {
+   "value": -4.1,
+   "src": "plan.rear.z_lid_face",
+   "tag": "D"
+  },
+  "lid_t": {
+   "value": 1.6,
+   "src": "plan.lid.disc",
+   "tag": "D"
+  },
+  "z_face_top": {
+   "value": 17.4,
+   "src": "plan.face.z_total",
+   "tag": "D"
+  },
+  "depth_total": {
+   "value": 23.1,
+   "src": "-5.70..17.40",
+   "tag": "D"
+  },
+  "z_board_top_datum": {
+   "value": 3.93,
+   "src": "plan.xiao.board.z (XIAO top = USB-C seat)",
+   "tag": "GT"
+  },
+  "z_bridge_bed": {
+   "value": 7.0,
+   "src": "plan.center_led.z.bed",
+   "tag": "D"
+  },
+  "z_seat_pin_tips": {
+   "value": 6.5,
+   "src": "plan.center_led.post_stations",
+   "tag": "D"
+  },
+  "z_pocket_top": {
+   "value": 6.1,
+   "src": "plan.drawer.box.cavity",
+   "tag": "D"
+  },
+  "z_drawer_flange_top": {
+   "value": 5.9,
+   "src": "plan.drawer (flange Z 4.50..5.90)",
+   "tag": "D"
+  },
+  "z_drawer_body_top": {
+   "value": 4.5,
+   "src": "plan.drawer.drawer",
+   "tag": "D"
+  },
+  "z_lobe_feet": {
+   "value": 4.0,
+   "src": "plan.sleeve.lobes",
+   "tag": "D"
+  },
+  "z_sleeve_ring_rear": {
+   "value": 8.05,
+   "src": "plan.sleeve.section",
+   "tag": "D"
+  },
+  "z_ring_strip": {
+   "value": [
+    8.85,
+    13.15
+   ],
+   "src": "plan.strip (R 28.91..30.11)",
+   "tag": "D"
+  },
+  "z_diffuser": {
+   "value": [
+    11.15,
+    12.4
+   ],
+   "src": "the design l.3761",
+   "tag": "D"
+  },
+  "z_old_top_inner_envelope": {
+   "value": 8.8,
+   "src": "plan.pcb.envelopes.top_inner (inside R 29.38)",
+   "tag": "D"
+  }
+ },
+ "lid": {
+  "lip": {
+   "value": {
+    "R": [
+     32.51,
+     33.71
+    ],
+    "z_top": -2.9
+   },
+   "src": "plan.lid.disc",
+   "tag": "D"
+  },
+  "bosses_base": {
+   "value": {
+    "deg": [
+     28,
+     109,
+     179,
+     332
+    ],
+    "R": 30.95,
+    "d": 6.5,
+    "z": [
+     -4.1,
+     4.0
+    ]
+   },
+   "src": "plan.lid.r13_bosses",
+   "tag": "D"
+  },
+  "rib": {
+   "value": {
+    "R": [
+     32.11,
+     33.71
+    ],
+    "deg": [
+     81.039,
+     106.757
+    ],
+    "z": [
+     -4.1,
+     -2.1
+    ]
+   },
+   "src": "plan.drawer.bolt13 lid_rib",
+   "tag": "D"
+  },
+  "usb_tongue": {
+   "value": {
+    "angle_deg": 150.0,
+    "r_in": 32.71,
+    "wing_s": 6.25,
+    "wing_z_top": 1.48,
+    "upper_s": 4.65,
+    "upper_r_out": 33.91,
+    "upper_z_top": 3.73
+   },
+   "src": "plan.lid.usb_tongue",
+   "tag": "D"
+  },
+  "removed_xiao_pad": {
+   "value": {
+    "deg": 150,
+    "d": [
+     13.0,
+     28.0
+    ],
+    "t_half": 6.0,
+    "z": [
+     -4.1,
+     2.83
+    ]
+   },
+   "src": "plan.xiao.lid.pad",
+   "tag": "D"
+  },
+  "removed_xiao_walls": {
+   "value": {
+    "d": [
+     10.93,
+     30.53
+    ],
+    "abs_t": [
+     9.05,
+     10.25
+    ],
+    "z": [
+     -4.1,
+     4.83
+    ]
+   },
+   "src": "plan.xiao.lid.walls",
+   "tag": "D"
+  },
+  "removed_button_cradle": {
+   "value": {
+    "deg": 194.5,
+    "R": [
+     27.23484,
+     33.71
+    ],
+    "s_half": 4.31,
+    "z_top": 3.41,
+    "buttress_R_foot": 23.13484
+   },
+   "src": "plan.shell.button24",
+   "tag": "D"
+  }
+ },
+ "latch": {
+  "shell_guide": {
+   "value": {
+    "R": [
+     33.36,
+     36.46
+    ],
+    "deg": [
+     76.672,
+     105.907
+    ],
+    "z": [
+     -4.1,
+     -1.0
+    ]
+   },
+   "src": "plan.drawer.bolt13",
+   "tag": "D"
+  },
+  "bolt_A": {
+   "value": {
+    "R": [
+     33.96,
+     36.26
+    ],
+    "deg": [
+     73.89,
+     100.974
+    ],
+    "z": [
+     -4.1,
+     -1.3
+    ]
+   },
+   "src": "plan.drawer.bolt13",
+   "tag": "D"
+  }
+ },
+ "sleeve": {
+  "lobes": {
+   "value": {
+    "deg": [
+     28,
+     109,
+     179,
+     212,
+     332
+    ],
+    "R": 30.95,
+    "r": 2.3,
+    "R_max": 33.61,
+    "z": [
+     4.0,
+     8.35
+    ]
+   },
+   "src": "plan.sleeve.lobes",
+   "tag": "D"
+  },
+  "ring": {
+   "value": {
+    "R": [
+     29.68,
+     33.61
+    ],
+    "z": [
+     8.05,
+     13.35
+    ]
+   },
+   "src": "plan.sleeve.section",
+   "tag": "D"
+  },
+  "sockets": {
+   "value": {
+    "deg": [
+     70,
+     250,
+     121.417
+    ],
+    "R": [
+     27.91,
+     30.41
+    ],
+    "z": [
+     6.0,
+     8.3
+    ],
+    "w_EST": 2.5
+   },
+   "src": "plan.sleeve.center_sockets (w EST)",
+   "tag": "D"
+  }
+ },
+ "bridge": {
+  "plate": {
+   "value": {
+    "x": [
+     -7.79925,
+     10.38075
+    ],
+    "y": [
+     -18.57819,
+     18.50181
+    ],
+    "z": [
+     7.0,
+     9.6
+    ]
+   },
+   "src": "plan.center_led.plate (+ wire envelope 9.6)",
+   "tag": "D"
+  },
+  "leg4": {
+   "value": [
+    [
+     -1.7832,
+     13.7461
+    ],
+    [
+     -13.9418,
+     26.9425
+    ],
+    [
+     -17.4222,
+     24.8167
+    ],
+    [
+     -4.7249,
+     11.0357
+    ]
+   ],
+   "src": "plan.center_led.leg4",
+   "tag": "D"
+  },
+  "wire_arm": {
+   "value": [
+    [
+     -0.4955,
+     -18.4848
+    ],
+    [
+     17.8991,
+     -21.1473
+    ],
+    [
+     21.1473,
+     -17.8991
+    ],
+    [
+     0.0317,
+     -14.8428
+    ]
+   ],
+   "src": "plan.center_led.wiring",
+   "tag": "D"
+  },
+  "arms": {
+   "value": {
+    "deg": [
+     70,
+     250
+    ],
+    "w": 4.0,
+    "R_end": 30.26
+   },
+   "src": "plan.center_led.arms",
+   "tag": "D"
+  },
+  "seat3_pins": {
+   "value": {
+    "xy": [
+     [
+      7.91408,
+      21.74375
+     ],
+     [
+      -7.94188,
+      -21.82013
+     ],
+     [
+      -10.50437,
+      20.26006
+     ]
+    ],
+    "pad_d": 5.4,
+    "z_tip": 6.5
+   },
+   "src": "plan.center_led.post_stations",
+   "tag": "D"
+  },
+  "led_seam_deg": {
+   "value": 315,
+   "src": "plan.strip / plan.center_led.wiring",
+   "tag": "D"
+  }
+ },
+ "drawer": {
+  "cavity": {
+   "value": {
+    "d": [
+     -25.75,
+     39.5
+    ],
+    "t": [
+     1.34,
+     10.76
+    ],
+    "z": [
+     -4.1,
+     6.1
+    ]
+   },
+   "src": "plan.drawer.box.cavity",
+   "tag": "D"
+  },
+  "body": {
+   "value": {
+    "d": [
+     -19.25,
+     38.5
+    ],
+    "t": [
+     1.54,
+     10.56
+    ],
+    "z": [
+     -3.9,
+     4.5
+    ]
+   },
+   "src": "plan.drawer.drawer",
+   "tag": "D"
+  },
+  "flange": {
+   "value": {
+    "d": [
+     -19.25,
+     -16.75
+    ],
+    "z": [
+     4.5,
+     5.9
+    ],
+    "sweep_to_d": 29.67
+   },
+   "src": "plan.drawer.base / geom.json",
+   "tag": "D"
+  },
+  "overtravel_in": {
+   "value": 1.0,
+   "src": "plan.drawer.retention",
+   "tag": "D"
+  },
+  "travel_out": {
+   "value": 48.92,
+   "src": "plan.drawer.retention",
+   "tag": "D"
+  },
+  "tail_tabs": {
+   "value": {
+    "d": [
+     -30.75,
+     -19.25
+    ],
+    "z_top": 2.1
+   },
+   "src": "plan.drawer.base.tail_tabs",
+   "tag": "D"
+  },
+  "tail_block": {
+   "value": {
+    "d": [
+     -31.75,
+     -25.75
+    ],
+    "t": [
+     0.08,
+     12.02
+    ],
+    "z_top": 4.5,
+    "clip_R": 33.71
+   },
+   "src": "plan.drawer.base.tail_tabs.block",
+   "tag": "D"
+  },
+  "spring": {
+   "value": {
+    "od": 5.0,
+    "t": 6.05,
+    "z": 0.2,
+    "d": [
+     -25.75,
+     -19.25
+    ],
+    "material": "steel"
+   },
+   "src": "plan.drawer.base.context.spring",
+   "tag": "GT"
+  },
+  "hook_T-": {
+   "value": {
+    "d": [
+     -25.75,
+     -21.6498
+    ],
+    "t": [
+     -1.76,
+     2.44
+    ],
+    "z_top": 3.5
+   },
+   "src": "plan.drawer.base.stations",
+   "tag": "D"
+  },
+  "hook_T+": {
+   "value": {
+    "d": [
+     -25.75,
+     -21.6498
+    ],
+    "t": [
+     9.66,
+     13.86
+    ],
+    "z_top": 3.5
+   },
+   "src": "plan.drawer.base.stations",
+   "tag": "D"
+  },
+  "hook_X_f": {
+   "value": {
+    "d": [
+     10.25,
+     14.25
+    ],
+    "t": [
+     9.66,
+     15.36
+    ],
+    "z_top": 5.9
+   },
+   "src": "plan.drawer.base.stations",
+   "tag": "D"
+  },
+  "hook_M-": {
+   "value": {
+    "d": [
+     21.6502,
+     32.5
+    ],
+    "t": [
+     -3.76,
+     2.44
+    ],
+    "z_top": 5.9
+   },
+   "src": "plan.drawer.base.stations",
+   "tag": "D"
+  },
+  "hook_M+": {
+   "value": {
+    "d": [
+     21.6502,
+     29.15
+    ],
+    "t": [
+     9.66,
+     15.36
+    ],
+    "z_top": 5.9,
+    "clip_R": 31.61
+   },
+   "src": "plan.drawer.base.stations",
+   "tag": "D"
+  }
+ },
+ "battery": {
+  "pack": {
+   "value": {
+    "size": [
+     41.5,
+     24.8,
+     10.1
+    ],
+    "center": [
+     9.925,
+     -5.73
+    ],
+    "rot_deg": 60.0,
+    "z": [
+     -3.6,
+     6.5
+    ],
+    "foam_z": [
+     -4.1,
+     -3.6
+    ],
+    "lead_exit": "GT needed"
+   },
+   "src": "plan.battery; size the design",
+   "tag": "GT"
+  }
+ },
+ "usb": {
+  "opening": {
+   "value": {
+    "angle_deg": 150.0,
+    "window_w": 9.6,
+    "window_z": [
+     -5.1,
+     7.53
+    ],
+    "axis_z": 5.63,
+    "recess_w": 12.8
+   },
+   "src": "plan.shell.usb / usb_recess",
+   "tag": "D"
+  },
+  "nose_R": {
+   "value": 33.13,
+   "src": "plan.xiao.usbc.nose_d",
+   "tag": "D"
+  }
+ },
+ "power_switch": {
+  "base_part": {
+   "value": {
+    "angle_deg": 265.6,
+    "body": {
+     "d": [
+      31.1,
+      38.5
+     ],
+     "t_half": 4.25,
+     "z": [
+      1.3,
+      5.3
+     ]
+    },
+    "legs": {
+     "d": [
+      27.1,
+      31.1
+     ],
+     "t_half": 3.65,
+     "z": [
+      1.3,
+      1.8
+     ]
+    },
+    "cradle": {
+     "d": [
+      26.1,
+      33.71
+     ],
+     "t_half": 5.55,
+     "z": [
+      -4.1,
+      5.3
+     ]
+    },
+    "gt": "body 8.5 x 4.0 x 7.4, knob 3.0 proud"
+   },
+   "src": "plan.switch",
+   "tag": "GT"
+  }
+ },
+ "button_base_look": {
+  "look": {
+   "value": {
+    "angle_deg": 194.5,
+    "z_axis": -0.9,
+    "cap_d": 5.9,
+    "cap_R": [
+     36.43484,
+     42.33484
+    ],
+    "boss_R": [
+     38.5,
+     40.835
+    ],
+    "boss_h": 2.335,
+    "boss_w": 9.5,
+    "proud": 1.4998,
+    "u_slot_w": 6.5,
+    "stop_w": 5.0
+   },
+   "src": "plan.shell.button24 / the design",
+   "tag": "D"
+  }
+ }
+}

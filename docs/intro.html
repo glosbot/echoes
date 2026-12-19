@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Echoes, in full: what it is and how it fits together</title>
+<meta name="description" content="A full introduction to Echoes: code-driven CAD in Fusion 360, design families, geometry probes and one verify line, the reference families, the filament inventory and the experimental PCB engine.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Same drafting-sheet language as the overview: one reading column, numbered sheets,
+   mono for anything a machine prints, orange reserved for "mock / not proven". */
+:root {
+  --paper: #f3f4f1;
+  --panel: #ffffff;
+  --ink: #171b26;
+  --muted: #5b6272;
+  --rule: #d5d8d2;
+  --resin: #1c2f8f;
+  --resin-soft: #e4e8f7;
+  --mock: #c2540a;
+  --mock-soft: #fbe9d8;
+  --ok: #1d6b45;
+  --ok-soft: #dff1e6;
+  --slate: #2b3242;
+  --display: "Archivo", "Arial Narrow", system-ui, sans-serif;
+  --body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #12151d; --panel: #1a1f2b; --ink: #e9ebf0; --muted: #9aa2b3; --rule: #2e3545;
+    --resin: #8fa4ff; --resin-soft: #1f2748; --mock: #f0934a; --mock-soft: #3a2413;
+    --ok: #6fd3a0; --ok-soft: #16301f; --slate: #232938;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #12151d; --panel: #1a1f2b; --ink: #e9ebf0; --muted: #9aa2b3; --rule: #2e3545;
+  --resin: #8fa4ff; --resin-soft: #1f2748; --mock: #f0934a; --mock-soft: #3a2413;
+  --ok: #6fd3a0; --ok-soft: #16301f; --slate: #232938;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 400 17px/1.6 var(--body); }
+img { max-width: 100%; height: auto; display: block; }
+a { color: var(--resin); text-underline-offset: 3px; }
+a:focus-visible { outline: 2px solid var(--resin); outline-offset: 3px; border-radius: 2px; }
+code, .mono { font-family: var(--mono); font-size: .88em; }
+p code, li code, td code, .expect code, .contract code { overflow-wrap: anywhere; }
+.wrap { max-width: 760px; margin: 0 auto; padding: 0 20px; }
+
+header.top { border-bottom: 1px solid var(--rule); }
+header.top .wrap { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding-top: 14px; padding-bottom: 12px; flex-wrap: wrap; }
+.brand { font: 800 15px/1 var(--display); font-stretch: 125%; letter-spacing: .14em; text-transform: uppercase; color: var(--ink); text-decoration: none; }
+nav { display: flex; flex-wrap: wrap; gap: 10px 16px; font: 500 13px/1 var(--mono); }
+nav a { text-decoration: none; color: var(--muted); padding-bottom: 3px; }
+nav a[aria-current] { color: var(--ink); border-bottom: 2px solid var(--resin); }
+
+.hero { padding: 44px 0 26px; }
+.hero h1 { font: 800 clamp(38px, 10.5vw, 72px)/.95 var(--display); font-stretch: 68%; letter-spacing: -.01em; margin: 0 0 18px; text-wrap: balance; }
+.hero h1 em { font-style: normal; color: var(--resin); }
+.hero p.lede { font-size: 19px; max-width: 34em; margin: 0 0 18px; }
+.verify { font: 500 13px/1.5 var(--mono); background: var(--slate); color: #dfe6f5; border-radius: 6px; padding: 12px 14px; overflow-wrap: anywhere; }
+.verify b { color: #7fe0a8; font-weight: 500; }
+.verify span { color: #8e99b3; }
+.toc { display: flex; flex-wrap: wrap; gap: 6px 14px; font: 400 13px/1.4 var(--mono); margin: 18px 0 0; padding: 0; list-style: none; max-width: none; }
+.toc li { margin: 0; }
+
+figure { margin: 22px 0; }
+figure img { border-radius: 8px; border: 1px solid var(--rule); background: var(--slate); width: 100%; }
+figcaption { font-size: 13px; color: var(--muted); margin-top: 8px; }
+
+section { padding: 34px 0; border-top: 1px solid var(--rule); }
+.sheet { font: 400 12px/1 var(--mono); color: var(--muted); letter-spacing: .06em; margin-bottom: 10px; }
+h2 { font: 750 clamp(27px, 6.6vw, 38px)/1.05 var(--display); font-stretch: 78%; margin: 0 0 14px; text-wrap: balance; }
+h3 { font: 650 19px/1.25 var(--display); font-stretch: 90%; margin: 22px 0 6px; }
+p { margin: 0 0 14px; max-width: 65ch; }
+ul, ol { padding-left: 20px; margin: 0 0 14px; max-width: 65ch; }
+li { margin-bottom: 6px; }
+.small { font-size: 14px; color: var(--muted); }
+
+.loop { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin: 18px 0 6px; padding: 0; list-style: none; counter-reset: step; max-width: none; }
+.loop li { counter-increment: step; background: var(--panel); border: 1px solid var(--rule); border-radius: 8px; padding: 14px; margin: 0; min-width: 0; }
+.loop li::before { content: counter(step, decimal-leading-zero); font: 500 12px/1 var(--mono); color: var(--resin); display: block; margin-bottom: 8px; }
+.loop b { display: block; font: 650 16px/1.2 var(--display); margin-bottom: 4px; }
+.loop span { font-size: 14px; color: var(--muted); }
+
+.halves { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 12px; margin: 18px 0; }
+.card { background: var(--panel); border: 1px solid var(--rule); border-radius: 8px; padding: 16px; min-width: 0; }
+.card h3 { margin-top: 0; }
+.card p, .card ul { font-size: 15px; }
+.card > :last-child { margin-bottom: 0; }
+.contract { background: var(--resin-soft); border: 1px solid var(--resin); border-radius: 8px; padding: 14px 16px; margin: 0 0 14px; font-size: 15px; }
+.contract b { font-family: var(--display); }
+
+.pill { display: inline-block; font: 500 11.5px/1 var(--mono); padding: 5px 8px; border-radius: 999px; white-space: nowrap; border: 1px solid transparent; }
+.pill.ok { background: var(--ok-soft); color: var(--ok); border-color: var(--ok); }
+.pill.mock { background: var(--mock-soft); color: var(--mock); border-color: var(--mock); }
+.pill.part { background: var(--resin-soft); color: var(--resin); border-color: var(--resin); }
+
+.family { display: grid; grid-template-columns: 1fr; gap: 14px; margin: 22px 0; padding-top: 22px; border-top: 1px dashed var(--rule); }
+.family:first-of-type { border-top: 0; padding-top: 0; }
+.family > * { min-width: 0; }
+.family img { border-radius: 8px; border: 1px solid var(--rule); background: var(--slate); }
+.family .meta { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 8px; }
+.family .meta h3 { margin: 0; }
+@media (min-width: 700px) { .family { grid-template-columns: 260px 1fr; align-items: start; } }
+
+.tablewrap { overflow-x: auto; margin: 16px 0; border: 1px solid var(--rule); border-radius: 8px; background: var(--panel); }
+table { border-collapse: collapse; width: 100%; font-size: 14.5px; min-width: 460px; }
+th, td { text-align: left; padding: 9px 12px; border-bottom: 1px solid var(--rule); vertical-align: top; }
+th { font: 500 11.5px/1.2 var(--mono); color: var(--muted); letter-spacing: .05em; text-transform: uppercase; }
+tr:last-child td { border-bottom: 0; }
+td.n { font-family: var(--mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+.warn { border-left: 4px solid var(--mock); background: var(--mock-soft); padding: 12px 14px; border-radius: 0 8px 8px 0; margin: 0 0 16px; font-size: 15px; }
+.warn b { color: var(--mock); }
+pre { background: var(--slate); color: #dfe6f5; font: 400 13px/1.55 var(--mono); padding: 14px; border-radius: 8px; overflow-x: auto; margin: 14px 0; max-width: 100%; }
+pre code { font-size: inherit; }
+pre .c { color: #8e99b3; }
+
+.diagram { margin: 22px auto; max-width: 560px; }
+.diagram svg { width: 100%; height: auto; display: block; }
+.diagram .bx { fill: var(--panel); stroke: var(--rule); stroke-width: 1.2; }
+.diagram .frame { fill: var(--resin-soft); stroke: var(--resin); stroke-width: 1.5; }
+.diagram .term { fill: var(--slate); }
+.diagram .mockbx { fill: var(--mock-soft); stroke: var(--mock); stroke-width: 1.4; stroke-dasharray: 5 4; }
+.diagram .toolbx { fill: var(--panel); stroke: var(--muted); stroke-width: 1.2; stroke-dasharray: 5 4; }
+.diagram .t { fill: var(--ink); font: 600 13px var(--body); }
+.diagram .s { fill: var(--muted); font: 400 11px var(--mono); }
+.diagram .lbl { fill: var(--resin); font: 500 11px var(--mono); letter-spacing: .06em; }
+.diagram .mk { fill: var(--mock); font: 500 11px var(--mono); }
+.diagram .v { fill: #7fe0a8; font: 500 12px var(--mono); }
+.diagram .ar { stroke: var(--muted); stroke-width: 1.4; fill: none; }
+.diagram .arh { fill: var(--muted); }
+.diagram .dash { stroke: var(--mock); stroke-width: 1.3; fill: none; stroke-dasharray: 4 4; }
+
+footer { border-top: 1px solid var(--rule); padding: 26px 0 50px; font-size: 13.5px; color: var(--muted); }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="index.html">Echoes</a>
+    <nav aria-label="Site"><a href="index.html">Overview</a><a href="intro.html" aria-current="page">Intro</a><a href="start.html">Get started</a><a href="why.html">Why</a><a href="roadmap.html">Roadmap</a><a href="inventory/index.html">Inventory</a></nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+<div class="hero">
+  <h1>Echoes, <em>in full</em>.</h1>
+  <p class="lede">A system for designing physical things as text. You write a design in Python and in a plain-language intent. A driver inside Fusion 360 builds it. Checks inside Fusion prove it, and the run ends in one line a machine can read.</p>
+  <div class="verify" role="img" aria-label="Example verify output line">VERIFY:{<span>"pass":</span> <b>true</b>, <span>"errors":</span> []}</div>
+  <ul class="toc" aria-label="On this page">
+    <li><a href="#what">01 What it is</a></li>
+    <li><a href="#pieces">02 The pieces</a></li>
+    <li><a href="#fit">03 How they fit</a></li>
+    <li><a href="#family">04 A design family</a></li>
+    <li><a href="#prove">05 Build and prove</a></li>
+    <li><a href="#safety">06 Safety</a></li>
+    <li><a href="#examples">07 The examples</a></li>
+    <li><a href="#inventory">08 Inventory</a></li>
+    <li><a href="#pcb">09 PCB</a></li>
+    <li><a href="#status">10 Today and next</a></li>
+  </ul>
+</div>
+
+<section id="what">
+  <div class="sheet">SHEET 01 · WHAT IT IS</div>
+  <h2>Code-driven CAD, with proof at the end</h2>
+  <p>Most CAD work happens by clicking in a window. The result is a file that only that program can open, and the reasons behind each dimension live in someone's head. Echoes does it differently:</p>
+  <ul>
+    <li><b>The design is text.</b> Geometry is Python. Every parameter a person can change is declared in a schema, with a default, a range and a step. What the object must do, and why, is written in an intent file next to the code.</li>
+    <li><b>Nobody clicks in the CAD window.</b> A person or an AI agent edits the files. The <b>Echoes Driver</b>, an add-in running inside Fusion 360, builds the geometry from them.</li>
+    <li><b>Every change is proven.</b> A verify payload runs inside Fusion, probes the built geometry and prints exactly one line: <code>VERIFY:{"pass": true|false, "errors": [...]}</code>. Done means that check ran and its result is reported.</li>
+  </ul>
+  <p>The repository also ships two things beside the CAD driver: a <a href="inventory/index.html">filament inventory</a> page that runs in your browser and starts empty, and an <b>experimental PCB engine</b> for circuit boards as code, which is <b>not validated</b>.</p>
+</section>
+
+<section id="pieces">
+  <div class="sheet">SHEET 02 · THE PIECES</div>
+  <h2>What is in the repository</h2>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>Piece</th><th>Where</th><th>What it does</th></tr></thead>
+      <tbody>
+        <tr><td>Echoes Driver add-in</td><td class="n">driver/addin/</td><td>Loads inside Fusion 360 when Fusion starts. Hosts the server and the parameter panel. Copied into Fusion by <code>echoes install</code>.</td></tr>
+        <tr><td>Local server</td><td class="n">driver/server/</td><td>An HTTP server and job queue inside Fusion's process. Listens on <code>127.0.0.1</code> only. Finds the design families, reloads their modules, caches their schemas.</td></tr>
+        <tr><td>Geometry helpers</td><td class="n">driver/ops/</td><td>Shared building blocks families import by name: sketches, features, transforms, components, constraints, scratch documents, focus views.</td></tr>
+        <tr><td>Command line</td><td class="n">cli/echoes.py</td><td><code>doctor</code>, <code>install</code>, <code>uninstall</code>, <code>health</code>, <code>models</code>, <code>schema</code>, <code>generate</code>, <code>exec</code>, <code>result</code>, <code>verify</code>, <code>render</code>. What an agent drives. Standard library only.</td></tr>
+        <tr><td>Parameter panel</td><td>inside Fusion</td><td>Sliders and switches built from each design's schema, a Generate button, and <b>My designs</b> for adding your own folders. It lists the designs it can build: parametric ones get sliders and Generate; IceFinder, a fixed design, gets one <b>Build</b> button that runs its own build and checks (several minutes), the same as <code>echoes verify icefinder</code>.</td></tr>
+        <tr><td>Design families</td><td class="n">families/</td><td>One folder per design: intent, components, model and schema, tests. Three ship as examples.</td></tr>
+        <tr><td>Agent manual</td><td class="n">AGENTS.md</td><td>The entry guide for any agent, plus the agent guides behind it: operations, copy-paste actions, design and manufacturing skills, templates.</td></tr>
+        <tr><td>Checks</td><td class="n">tools/, tests/</td><td><code>tools/check.py</code> runs the offline checks in about 20 seconds without Fusion.</td></tr>
+        <tr><td>Filament inventory</td><td class="n">docs/inventory/</td><td>A browser page for tracking your filament. No server. Starts empty.</td></tr>
+        <tr><td>PCB engine</td><td class="n">pcb/</td><td>Boards as code, with gates and owner reviews. <span class="pill mock">not validated</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="fit">
+  <div class="sheet">SHEET 03 · HOW THEY FIT</div>
+  <h2>From a command to a verdict</h2>
+  <figure class="diagram">
+    <svg viewBox="0 0 360 648" role="img" aria-labelledby="archTitle archDesc" xmlns="http://www.w3.org/2000/svg">
+      <title id="archTitle">Echoes architecture</title>
+      <desc id="archDesc">A person or agent uses the command line or the parameter panel. Both talk to the local HTTP server inside Fusion 360, which queues jobs and runs them one at a time on Fusion's main thread. A job loads family code and the shared geometry helpers and builds in a driver-owned scratch document. The run ends in a VERIFY line or a rendered picture. Beside this, the PCB engine is experimental and not validated, and the filament inventory runs in a browser on its own.</desc>
+      <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="arh" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+
+      <rect class="bx" x="90" y="8" width="180" height="40" rx="7"/>
+      <text class="t" x="180" y="33" text-anchor="middle">Person or AI agent</text>
+
+      <path class="ar" d="M140,48 L95,76" marker-end="url(#ah)"/>
+      <path class="ar" d="M220,48 L265,76" marker-end="url(#ah)"/>
+
+      <rect class="bx" x="10" y="80" width="165" height="52" rx="7"/>
+      <text class="t" x="92" y="102" text-anchor="middle">Command line</text>
+      <text class="s" x="92" y="120" text-anchor="middle">cli/echoes.py</text>
+      <rect class="bx" x="185" y="80" width="165" height="52" rx="7"/>
+      <text class="t" x="267" y="102" text-anchor="middle">Parameter panel</text>
+      <text class="s" x="267" y="120" text-anchor="middle">built from each schema</text>
+
+      <path class="ar" d="M92,132 L92,148" marker-end="url(#ah)"/>
+      <path class="ar" d="M267,132 L267,148" marker-end="url(#ah)"/>
+
+      <rect class="frame" x="4" y="150" width="352" height="320" rx="10"/>
+      <text class="lbl" x="16" y="168">INSIDE FUSION 360</text>
+
+      <rect class="bx" x="22" y="188" width="316" height="48" rx="7"/>
+      <text class="t" x="180" y="208" text-anchor="middle">Local HTTP server</text>
+      <text class="s" x="180" y="225" text-anchor="middle">127.0.0.1 only · token on every change</text>
+      <path class="ar" d="M180,236 L180,252" marker-end="url(#ah)"/>
+
+      <rect class="bx" x="22" y="254" width="316" height="48" rx="7"/>
+      <text class="t" x="180" y="274" text-anchor="middle">Job queue</text>
+      <text class="s" x="180" y="291" text-anchor="middle">one job at a time, Fusion's main thread</text>
+      <path class="ar" d="M100,302 L100,318" marker-end="url(#ah)"/>
+      <path class="ar" d="M260,302 L260,318" marker-end="url(#ah)"/>
+
+      <rect class="bx" x="22" y="320" width="153" height="58" rx="7"/>
+      <text class="t" x="98" y="342" text-anchor="middle">Family code</text>
+      <text class="s" x="98" y="360" text-anchor="middle">components · schema</text>
+      <rect class="bx" x="185" y="320" width="153" height="58" rx="7"/>
+      <text class="t" x="261" y="342" text-anchor="middle">Geometry helpers</text>
+      <text class="s" x="261" y="360" text-anchor="middle">driver/ops</text>
+      <path class="ar" d="M100,378 L100,398" marker-end="url(#ah)"/>
+      <path class="ar" d="M260,378 L260,398" marker-end="url(#ah)"/>
+
+      <rect class="bx" x="22" y="400" width="316" height="52" rx="7"/>
+      <text class="t" x="180" y="421" text-anchor="middle">Driver-owned scratch document</text>
+      <text class="s" x="180" y="439" text-anchor="middle">built, then probed: material, void, fit</text>
+
+      <path class="ar" d="M180,452 L180,500" marker-end="url(#ah)"/>
+      <rect class="term" x="22" y="502" width="316" height="40" rx="7"/>
+      <text class="v" x="180" y="527" text-anchor="middle">VERIFY:{"pass": true, "errors": []}</text>
+      <text class="s" x="180" y="560" text-anchor="middle">or a PNG from render · back to the agent</text>
+
+      <rect class="mockbx" x="4" y="578" width="170" height="62" rx="8"/>
+      <text class="t" x="89" y="599" text-anchor="middle">PCB engine</text>
+      <text class="mk" x="89" y="616" text-anchor="middle">experimental,</text>
+      <text class="mk" x="89" y="630" text-anchor="middle">not validated</text>
+      <rect class="toolbx" x="186" y="578" width="170" height="62" rx="8"/>
+      <text class="t" x="271" y="599" text-anchor="middle">Filament inventory</text>
+      <text class="s" x="271" y="616" text-anchor="middle">browser only,</text>
+      <text class="s" x="271" y="630" text-anchor="middle">starts empty</text>
+    </svg>
+    <figcaption>The CAD path, top to bottom. The two dashed boxes ship in the same repository but stand on their own.</figcaption>
+  </figure>
+
+  <h3>What happens when you run a command</h3>
+  <ol>
+    <li>The command line reads the driver's port and token from the file the server writes when it starts, then sends an HTTP request to <code>127.0.0.1</code>. Every request that changes something carries the token. A new token is made at each start.</li>
+    <li>The server turns the request into a <b>job</b> and queues it. Fusion runs jobs on its main thread, one at a time.</li>
+    <li>The job loads the family's code fresh (Fusion caches Python, so the driver reloads it) and builds into a scratch document that the driver itself created and that is still unsaved. Once you save it, it is yours and the driver never builds into it or clears it.</li>
+    <li>The command line polls for the result and prints it. For <code>verify</code>, that is the one <code>VERIFY:</code> line, and the exit code follows it.</li>
+  </ol>
+  <div class="contract"><b>One rule shapes everything.</b> A request's timeout only limits how long the caller waits. It does not stop the job, and a job cannot be cancelled. So slow work is submitted without waiting and polled, and if the driver stops answering, you check once and stop. Retrying in a loop makes it worse. Recovery is restarting Fusion.</div>
+</section>
+
+<section id="family">
+  <div class="sheet">SHEET 04 · A DESIGN FAMILY</div>
+  <h2>One folder per design</h2>
+  <p>A <b>family</b> is one design and everything needed to build and prove it. The layout is the same for every family:</p>
+<pre><code>families/&lt;family&gt;/
+  intent.md                 <span class="c"># what it must do and why, with every number tagged</span>
+  01_components/            <span class="c"># the geometry: Python that builds bodies with the shared helpers</span>
+  02_models/&lt;id&gt;_model.py   <span class="c"># the assembler and get_model_schema(): the parameter contract</span>
+  05_tests/verify_*.py      <span class="c"># the payload that builds and probes inside Fusion</span></code></pre>
+  <p>The model id comes from the model file name: <code>hello_box_model.py</code> is <code>hello_box</code>. Larger families add folders of their own, such as base parts, contracts, CNC export or a build book.</p>
+
+  <div class="halves">
+    <div class="card">
+      <h3>The intent is the source of truth</h3>
+      <p>Purpose, parts and assembly order, numbered requirements, the parameter table, interfaces, fabrication, verification, and status and known gaps. When code and intent disagree, one of them has a bug, and it is fixed before anything else.</p>
+    </div>
+    <div class="card">
+      <h3>The schema is the contract</h3>
+      <p>The panel, the HTTP API and the tests all read <code>get_model_schema()</code>. A parameter lives in three places that change together: the intent's table, the schema, and the default the component code reads.</p>
+    </div>
+  </div>
+
+  <h3>Where each number came from</h3>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>Tag</th><th>Meaning</th><th>Who may change it</th></tr></thead>
+      <tbody>
+        <tr><td class="n">[GT]</td><td>Ground truth: measured on a real object, or given by the design's owner</td><td>Only that person, with a new measurement</td></tr>
+        <tr><td class="n">[D]</td><td>Designer default: a reasonable choice, free to tune</td><td>Anyone, with a reason</td></tr>
+        <tr><td class="n">[EST]</td><td>An estimate standing in for a measurement not yet taken</td><td>Replaced with [GT] when measured</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>A passing build never promotes a number to <code>[GT]</code>. It proves the code matches the number, not that the number matches reality. A part that has been made, or that mates with something already made, is <b>locked</b> in its intent, and changing it needs the owner's recorded decision. More: <a href="https://github.com/glosbot/echoes/blob/main/docs/design-intent.md">design intent</a>.</p>
+
+  <h3>Your own families</h3>
+  <p>You do not have to put your designs in this repository. In the panel, <b>My designs</b> adds a folder of your own families. The list is stored in the driver's config file on your machine, never in the repository. Your designs use the same layout and the same helpers, so nothing is copied.</p>
+</section>
+
+<section id="prove">
+  <div class="sheet">SHEET 05 · BUILD AND PROVE</div>
+  <h2>What "an agent builds and proves it" means</h2>
+  <p>An agent can produce geometry quickly. That alone proves nothing. Echoes asks for proof the agent cannot talk its way around:</p>
+  <ol class="loop">
+    <li><b>Read the intent</b><span>And the component code, before touching anything.</span></li>
+    <li><b>Edit in step</b><span>Intent, component default and schema in one change.</span></li>
+    <li><b>Build in Fusion</b><span>In a scratch document the driver owns.</span></li>
+    <li><b>Probe</b><span>Body count, solids, bounding boxes, material and void.</span></li>
+    <li><b>Report</b><span>The exact VERIFY line, and what was not tested.</span></li>
+  </ol>
+  <h3>Inside a verify payload</h3>
+  <p>A payload is Python that runs inside Fusion. It gets a driver-owned scratch document, reloads the family's modules, takes parameters from the schema defaults, builds, and then checks the result against the numbers:</p>
+  <ul>
+    <li><b>Body count and solidity:</b> the right number of bodies, each a closed solid.</li>
+    <li><b>Bounding boxes</b> against the expected math, including add-on features such as rails and bosses.</li>
+    <li><b>Point probes:</b> material where it must exist, empty space where an opening must stay open, and the <b>neighbours</b> of the feature under test. A cut that lands in empty space does not fail in Fusion; the feature reports healthy with zero faces. Only probes around it catch that.</li>
+    <li><b>Interference and clearance</b> between bodies, for designs that must fit something else.</li>
+  </ul>
+  <p>For example, the <code>hello_box</code> payload expects two solid bodies, bounding boxes equal to the parameters, material in a wall, the floor and the lid, and void in the cavity, above the open top and just outside the lid's lip. Then it rebuilds without the lid and expects one body.</p>
+  <h3>The rules that keep it honest</h3>
+  <ul>
+    <li><b>Fail loudly.</b> No silent fallbacks: a missing input or a check that cannot run is an error.</li>
+    <li><b>Report only what ran.</b> Never say a check passed if it did not run. Saying what you could not test is fine; hiding it is not.</li>
+    <li><b>Status is not approval.</b> It builds; the checks pass; a person reviewed it; it was made; it was tested in use. One never implies the next.</li>
+    <li><b>Never destroy work you did not create.</b></li>
+  </ul>
+</section>
+
+<section id="safety">
+  <div class="sheet">SHEET 06 · SAFETY</div>
+  <h2>Safe to hand to an agent</h2>
+  <ul>
+    <li><b>This computer only.</b> The server listens on <code>127.0.0.1</code>. Every call that changes something needs the token, which is new at each start.</li>
+    <li><b>Your documents are never touched.</b> Build, clear, focus and close act only on documents the driver created and tagged. Any other document gets a refusal and nothing changes. There is no override.</li>
+    <li><b>No dialog boxes.</b> A dialog opened through the API freezes Fusion, so a failed job returns an error instead.</li>
+    <li><b>Running Python inside Fusion is a stated switch.</b> <code>echoes install</code> turns it on, because verify needs it, and says so. Python sent this way runs with your permissions and is not limited by the document checks. <code>echoes install --no-exec</code> turns it off; schema-driven builds still work.</li>
+    <li><b>Hash-bound files.</b> Contracts and base parts are bound by hash, so a changed byte is caught.</li>
+    <li><b>Load only families you trust.</b> A family is Python that runs inside Fusion.</li>
+  </ul>
+</section>
+
+<section id="examples">
+  <div class="sheet">SHEET 07 · THE EXAMPLES</div>
+  <h2>Three reference families</h2>
+  <p>Each shows a different scale of the same loop. Orange bodies in the renders are stand-ins for bought parts.</p>
+
+  <div class="family">
+    <img src="assets/hello_box.jpg" width="1000" height="750" alt="Render of a small box with a lid placed beside it">
+    <div>
+      <div class="meta"><h3>hello_box</h3><span class="pill ok">verified in Fusion</span></div>
+      <p>A box with an optional lid. Six parameters, one component, a schema and a verify payload, in about 100 lines. Builds in seconds. Start here.</p>
+      <p class="small">Model id <code>hello_box</code>.</p>
+    </div>
+  </div>
+
+  <div class="family">
+    <img src="assets/te_sign.jpg" width="1000" height="750" alt="Render of the TE sign: a layered plywood sign in the shape of a faceted iceberg, with dimension annotations">
+    <div>
+      <div class="meta"><h3>te_sign</h3><span class="pill part">partly verified</span></div>
+      <p>A large back-lit LED sign from CNC-cut plywood and polycarbonate, split so every piece fits a sheet. At the defaults it builds 45 bodies in about eight minutes. It ships an offline CNC export, a cost estimate and a build book, and shows how to verify one layer at a time.</p>
+      <p class="small">Model id <code>te_sign_v3</code>. 358 offline tests pass. The back panel was verified in Fusion; the full build was not re-run for this release.</p>
+    </div>
+  </div>
+
+  <div class="family">
+    <img src="assets/icefinder.jpg" width="1000" height="750" alt="Render of the IceFinder pendant: a round black shell with a deep blue face carrying a faceted iceberg emblem">
+    <div>
+      <div class="meta"><h3>icefinder</h3><span class="pill part">verified in Fusion; requirements open</span></div>
+      <p>A wearable pendant enclosure that carries a two-board stack. It reuses ten base parts unchanged where it can and adds the changes it needs, bound to a hashed interface contract. Bought hardware is modelled as mock bodies. Its checks cover drawer travel, chassis insertion and a list of clearances. Its small sliding drawer exists to test mechanism design and the agents' understanding of multi-stage assembly.</p>
+      <p class="small">Model id <code>icefinder_v0</code>. Built by <code>echoes verify icefinder</code>, not by Generate. It passed in Fusion on Windows against contract <code>4616af7f7e6f</code> with 54 passing gates. One report-only overlap (2.31 mm³ against a cable stand-in) is open. R4, R7 and R8 diverge from the requirements as written, R9 and R11 are open, and nothing has been printed or fit-approved. Details in the <a href="https://github.com/glosbot/echoes/blob/main/families/icefinder/intent.md">intent</a>.</p>
+    </div>
+  </div>
+</section>
+
+<section id="inventory">
+  <div class="sheet">SHEET 08 · INVENTORY</div>
+  <h2>A filament inventory in your browser</h2>
+  <p>A page for keeping track of your 3D-printing filament: colour, finish, material, remaining weight, and four-colour palettes. It is a plain web page: it needs no server, account or sign-in. A connected-server mode exists only when a host is explicitly configured.</p>
+  <ul>
+    <li><b>It starts empty.</b> Add a colour, or import a library you exported earlier.</li>
+    <li><b>Nothing auto-saves.</b> Edits stay in the open tab until you save a browser copy or download a JSON backup. Keep backups outside the repository.</li>
+    <li>The standalone page works offline.</li>
+  </ul>
+  <p><a href="inventory/index.html">Open the inventory</a> · <a href="inventory/guide.html">Read the guide</a></p>
+</section>
+
+<section id="pcb">
+  <div class="sheet">SHEET 09 · PCB</div>
+  <h2>The PCB engine</h2>
+  <div class="warn"><b>Experimental, not validated.</b> It has not been run end to end from this repository. Only its offline tests have run, without the toolchain; every test that needs the toolchain was skipped. The installer is Windows-only and has never been executed here. Do not rely on its output for a real board.</div>
+  <p>The idea: a circuit board is text too. A circuit written in Python, a generated KiCad schematic, a placement script and a routed layout. A driver runs the tools headless, writes evidence that cannot be overwritten, and works out the status of every gate from that evidence each time you ask. Nothing counts as passed without a record tied to its exact inputs. The design's owner reviews the stages that matter, and ordering a board is always a person's step, never automated.</p>
+  <div class="contract"><b>Where CAD and PCB meet.</b> The enclosure publishes its limits: outline, holes, keep-outs, heights. The board is laid out inside them and hands its placement back. Each side names the other by file hash, so neither can drift unnoticed. For IceFinder, 56 checks run between the enclosure and its boards; 15 rows are open.</div>
+</section>
+
+<section id="status">
+  <div class="sheet">SHEET 10 · TODAY AND NEXT</div>
+  <h2>What works today, and what does not yet</h2>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>Area</th><th>State</th><th>Evidence</th></tr></thead>
+      <tbody>
+        <tr><td>Driver, command line, panel logic</td><td><span class="pill ok">tested</span></td><td>296 tests on Windows</td></tr>
+        <tr><td>Builds in Fusion</td><td><span class="pill ok">works</span></td><td>on Windows</td></tr>
+        <tr><td>hello_box</td><td><span class="pill ok">verified</span></td><td>built and checked in Fusion</td></tr>
+        <tr><td>icefinder</td><td><span class="pill part">partly</span></td><td>54 passing gates in Fusion; requirements diverge or open, as above</td></tr>
+        <tr><td>te_sign</td><td><span class="pill part">partly</span></td><td>358 offline tests; back panel in Fusion</td></tr>
+        <tr><td>Panel inside Fusion</td><td><span class="pill mock">not yet seen live</span></td><td>checked in a browser with sample data</td></tr>
+        <tr><td>macOS</td><td><span class="pill mock">untested</span></td><td>commands are documented, not proven</td></tr>
+        <tr><td>PCB engine</td><td><span class="pill mock">not validated</span></td><td>offline tests only</td></tr>
+        <tr><td>CI</td><td><span class="pill part">on every push</span></td><td>workflow runs on every push to main and every pull request (ubuntu)</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Next on the <a href="roadmap.html">roadmap</a>: the panel seen live in Fusion and builds proven on macOS, private design folders that share code, settling IceFinder's open rows, and a step-by-step path that takes the PCB engine from preview to proven, one capability at a time.</p>
+  <p><a href="start.html">Get started →</a> · <a href="why.html">Why we built it this way →</a></p>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">Echoes code is AGPL-3.0-or-later, designs CERN-OHL-S-2.0, docs and pictures CC-BY-SA-4.0 (paths in <a href="https://github.com/glosbot/echoes/blob/main/LICENSING.md">LICENSING.md</a>). Fusion 360 and KiCad are products of their owners and are not part of this project.</div>
+</footer>
+
+</body>
+</html>
