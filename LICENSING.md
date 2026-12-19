@@ -6,7 +6,7 @@ Copyright (c) 2026 The Echoes authors. Three share-alike licences, by path:
 |---|---|---|
 | Code | `driver/`, `cli/`, `tools/`, `tests/`, `setup/`, `pcb/system/` (the PCB engine), `docs/inventory/*.js` and `*.css`, `.github/workflows/`, `pyproject.toml`, and any file not listed in the two rows below | [AGPL-3.0-or-later](LICENSES/AGPL-3.0-or-later.txt) |
 | Designs | `families/` (all of it: builders, models, intents, contracts, STEP and geometry data, family tests and tools) and the board folders `pcb/CapabilityDemoPCB/`, `pcb/TestBoard1LedPCB/`, `pcb/IceFinderPCB/`, `pcb/IceFinderLightPCB/` | [CERN-OHL-S-2.0](LICENSES/CERN-OHL-S-2.0.txt) |
-| Docs and pictures | `docs/` pages and images (not the inventory JS and CSS), `templates/`, the agent guides, `.github/` issue and pull request templates, and every Markdown file outside the Designs paths | [CC-BY-SA-4.0](LICENSES/CC-BY-SA-4.0.txt) |
+| Docs and pictures | `docs/` pages and images (not the inventory JS and CSS, and not the third-party fonts in `docs/assets/fonts/`, which keep the SIL Open Font License 1.1), `templates/`, the agent guides, `.github/` issue and pull request templates, and every Markdown file outside the Designs paths | [CC-BY-SA-4.0](LICENSES/CC-BY-SA-4.0.txt) |
 
 - **AGPL-3.0-or-later:** use, change and share the code; if you share it, or run a changed version as a network service, offer its full source under the same licence.
 - **CERN-OHL-S-2.0:** build, change, make and sell hardware from the designs; if you share a design, or products made from it, changed or not, provide its source under the same licence.

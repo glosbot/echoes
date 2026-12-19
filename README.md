@@ -22,7 +22,7 @@ Open [Inventory](docs/inventory/index.html) in a browser. Start with an empty sh
 | Part | Where | State |
 |---|---|---|
 | **Echoes Driver**: Fusion add-in, local server, parameter panel | `driver/` | builds and verifies in Fusion (Windows) |
-| **CLI**: `echoes doctor · install · reload · generate · verify · render …` | `cli/echoes.py` | 296 driver tests pass (Windows) |
+| **CLI**: `echoes doctor · install · reload · generate · verify · render …` | `cli/echoes.py` | 299 driver tests pass (Windows) |
 | **Example designs**: `hello_box`, `te_sign`, `icefinder` | `families/` | see each README |
 | **Agent manual**: operations, actions, skills, templates | `AGENTS.md`, `.agent/` | commands checked against code |
 | **PCB pipeline**: boards as code, gates, owner approvals | `pcb/` | **not validated**, preview only |

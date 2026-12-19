@@ -172,5 +172,46 @@ class LicensingTests(unittest.TestCase):
         self.assertEqual(hits, [])
 
 
+class SitePagesMakeNoThirdPartyRequestTests(unittest.TestCase):
+    """The pages under docs/ load their fonts, styles and scripts from docs/ itself, never from another host."""
+
+    EXTERNAL = [
+        re.compile(r"<link\b[^>]*\bhref\s*=\s*[\"']?\s*(?:https?:)?//", re.I),
+        re.compile(r"<script\b[^>]*\bsrc\s*=\s*[\"']?\s*(?:https?:)?//", re.I),
+        re.compile(r"@import\s+(?:url\()?\s*[\"']?\s*(?:https?:)?//", re.I),
+        re.compile(r"url\(\s*[\"']?\s*(?:https?:)?//", re.I),
+        re.compile(r"fonts\.(?:googleapis|gstatic)\.com|use\.typekit|fonts\.bunny\.net|cdn\.jsdelivr|unpkg\.com|cdnjs", re.I),
+    ]
+
+    def site_files(self):
+        for top, dirs, files in os.walk(os.path.join(REPO, "docs")):
+            for name in files:
+                if name.lower().endswith((".html", ".css")):
+                    yield os.path.join(top, name)
+
+    def test_no_external_font_stylesheet_or_script(self):
+        hits = []
+        for path in self.site_files():
+            text = read(os.path.relpath(path, REPO))
+            hits += ["%s: %s" % (os.path.relpath(path, REPO), rx.pattern) for rx in self.EXTERNAL if rx.search(text)]
+        self.assertEqual(hits, [])
+
+    def test_every_font_url_resolves(self):
+        base = os.path.join(REPO, "docs", "assets", "fonts")
+        urls = re.findall(r"url\(\s*[\"']?([^\"')]+)[\"']?\s*\)", read("docs", "assets", "fonts", "fonts.css"))
+        self.assertTrue(urls)
+        for url in urls:
+            path = os.path.join(base, url)
+            self.assertTrue(os.path.isfile(path), url)
+            with open(path, "rb") as fh:
+                self.assertEqual(fh.read(4), b"wOF2", url)
+
+    def test_pages_link_the_shared_font_stylesheet(self):
+        for rel, href in [(("docs", p + ".html"), "assets/fonts/fonts.css")
+                          for p in ("index", "intro", "start", "why", "roadmap")] + \
+                         [(("docs", "inventory", p + ".html"), "../assets/fonts/fonts.css") for p in ("index", "guide")]:
+            self.assertRegex(read(*rel), r'<link rel="stylesheet" href="%s"' % re.escape(href), "/".join(rel))
+
+
 if __name__ == "__main__":
     unittest.main()

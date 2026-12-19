@@ -1,6 +1,6 @@
 /* Same drafting-sheet language as the rest of the site: the same tokens and type, mono for anything
    a machine prints, orange reserved for "not proven yet" (here: entries still to verify).
-   No web fonts are fetched: the families below match when already installed or cached. */
+   The fonts are self-hosted (../assets/fonts/fonts.css, linked by each page); nothing is fetched from another host. */
 :root {
   --paper: #f3f4f1;
   --panel: #ffffff;

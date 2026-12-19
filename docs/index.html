@@ -5,8 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Echoes ecosystem overview</title>
 <meta name="description" content="Echoes: design physical parts and circuit boards in code, and let an agent build and prove them.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/fonts/fonts.css">
 <style>
 /* Layout idea: a drafting sheet. One narrow reading column, numbered sheets like a drawing set,
    mono callouts for anything a machine prints. Orange is reserved for "mock / not proven",
@@ -284,7 +283,7 @@ footer { border-top: 1px solid var(--rule); padding: 26px 0 50px; font-size: 13.
     <table>
       <thead><tr><th>Area</th><th>State</th><th>Evidence</th></tr></thead>
       <tbody>
-        <tr><td>Driver, CLI, panel logic</td><td><span class="pill ok">tested</span></td><td>296 tests on Windows</td></tr>
+        <tr><td>Driver, CLI, panel logic</td><td><span class="pill ok">tested</span></td><td>299 tests on Windows</td></tr>
         <tr><td>hello_box</td><td><span class="pill ok">verified</span></td><td>built and checked in Fusion</td></tr>
         <tr><td>icefinder</td><td><span class="pill part">partly</span></td><td>54 passing gates in Fusion on 15 Dec 2026 (contract 4616af7f7e6f); R4, R7, R8 diverge from the requirements; R9, R11 open; one report-only antenna-cable overlap (2.31 mm³) open</td></tr>
         <tr><td>te_sign</td><td><span class="pill part">partly</span></td><td>358 offline tests; back panel in Fusion; full build not re-run for this release</td></tr>

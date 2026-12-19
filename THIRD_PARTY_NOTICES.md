@@ -49,9 +49,15 @@ Product and company names are trademarks of their owners.
 
 ## Web fonts
 
-The site pages under `docs/` (`index.html`, `intro.html`, `start.html`, `why.html`, `roadmap.html`) load two web font families, Archivo and IBM Plex
-(Sans and Mono), from a font CDN when the page is viewed. The fonts are not shipped in this
-repository. They are licensed under the SIL Open Font License 1.1.
+The site pages under `docs/` use two web font families, Archivo and IBM Plex (Sans and
+Mono). They are bundled in `docs/assets/fonts/` (4 WOFF2 files, Latin subset, declared in
+`fonts.css`), so no page fetches a font from another host. They are third-party and keep
+their own licence, the SIL Open Font License 1.1; they are not covered by the Echoes licences.
+
+| Files | Family | Copyright holder | Licence text | Source |
+|---|---|---|---|---|
+| `archivo-latin-var.woff2` | Archivo (variable, width and weight) | The Archivo Project Authors | [OFL-Archivo.txt](docs/assets/fonts/OFL-Archivo.txt) | upstream [Omnibus-Type/Archivo](https://github.com/Omnibus-Type/Archivo); file from the Google Fonts distribution |
+| `ibm-plex-sans-latin-var.woff2`, `ibm-plex-mono-latin-400.woff2`, `ibm-plex-mono-latin-500.woff2` | IBM Plex Sans (variable), IBM Plex Mono (400, 500) | IBM Corp., Reserved Font Name "Plex" | [OFL-IBM-Plex.txt](docs/assets/fonts/OFL-IBM-Plex.txt) | upstream [IBM/plex](https://github.com/IBM/plex); files from the Google Fonts distribution |
 
 ## Test fixtures
 
