@@ -1,0 +1,8 @@
+{
+ "kind": "gate_record",
+ "gate": "G8",
+ "design": "ApprovalBoard",
+ "status": "FAIL",
+ "exit_code": 1,
+ "gate_input_id": "fixture"
+}

@@ -1,0 +1,1984 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "echoes.icefinder_v0.mechanical_interface/2",
+ "title": "IceFinder_v0 CAD <-> two-board PCB shared mechanical contract",
+ "description": "Contract 0.4+ (typed_zones: oneOf by kind, empty geometry rejected). Lengths mm, angles deg. Every engineering value carries provenance (measured / supplier / chosen / inherited / unresolved). Sections whose input file has not landed are written as {\"pending\": \"pending:<file>\"}; inputs taken from a draft are marked status provisional:<file> in sources.inputs and listed in `pending`.",
+ "type": "object",
+ "required": [
+  "schema",
+  "schema_file",
+  "contract_version",
+  "status",
+  "date",
+  "units",
+  "pending",
+  "sources",
+  "frames",
+  "boards",
+  "interconnect",
+  "edge_parts",
+  "height_limits",
+  "reservations",
+  "pack",
+  "optics",
+  "removed",
+  "tolerances",
+  "unresolved",
+  "ownership",
+  "typed_zones"
+ ],
+ "additionalProperties": false,
+ "$defs": {
+  "provenance": {
+   "enum": [
+    "measured",
+    "supplier",
+    "chosen",
+    "inherited",
+    "unresolved"
+   ]
+  },
+  "value": {
+   "type": "object",
+   "required": [
+    "v",
+    "p"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "v": {},
+    "p": {
+     "$ref": "#/$defs/provenance"
+    },
+    "src": {
+     "type": "string"
+    },
+    "tol": {
+     "type": [
+      "number",
+      "string"
+     ]
+    },
+    "note": {
+     "type": "string"
+    }
+   }
+  },
+  "pending": {
+   "type": "object",
+   "required": [
+    "pending"
+   ],
+   "properties": {
+    "pending": {
+     "type": "string",
+     "pattern": "^pending:"
+    }
+   }
+  },
+  "section": {
+   "anyOf": [
+    {
+     "$ref": "#/$defs/pending"
+    },
+    {
+     "type": "object"
+    }
+   ]
+  },
+  "xy": {
+   "type": "array",
+   "items": {
+    "type": "number"
+   },
+   "minItems": 2,
+   "maxItems": 2
+  },
+  "xyz": {
+   "type": "array",
+   "items": {
+    "type": "number"
+   },
+   "minItems": 3,
+   "maxItems": 3
+  },
+  "polygon": {
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/xy"
+   },
+   "minItems": 3
+  },
+  "zrange": {
+   "type": "array",
+   "items": {
+    "type": "number"
+   },
+   "minItems": 2,
+   "maxItems": 2
+  },
+  "multipolygon": {
+   "type": "object",
+   "required": [
+    "type",
+    "polygons"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "type": {
+     "const": "multipolygon_xy"
+    },
+    "polygons": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/polygon"
+     },
+     "minItems": 1
+    }
+   }
+  },
+  "board": {
+   "enum": [
+    "brain",
+    "light"
+   ]
+  },
+  "side": {
+   "enum": [
+    "top",
+    "bottom"
+   ]
+  },
+  "derives": {
+   "anyOf": [
+    {
+     "type": "string",
+     "minLength": 1
+    },
+    {
+     "type": "object",
+     "minProperties": 1
+    }
+   ]
+  },
+  "check": {
+   "type": "object",
+   "required": [
+    "name",
+    "terms",
+    "value",
+    "min"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "name": {
+     "type": "string"
+    },
+    "value": {
+     "type": "number"
+    },
+    "min": {
+     "type": "number"
+    },
+    "terms": {
+     "type": "array",
+     "minItems": 1,
+     "items": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 3,
+      "prefixItems": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "string",
+        "minLength": 1
+       },
+       {
+        "enum": [
+         "max",
+         "min",
+         "maxabs",
+         "minabs"
+        ]
+       }
+      ]
+     }
+    }
+   }
+  },
+  "body": {
+   "type": "object",
+   "required": [
+    "theta_deg",
+    "R",
+    "half_w",
+    "z"
+   ],
+   "properties": {
+    "theta_deg": {
+     "type": "number"
+    },
+    "R": {
+     "$ref": "#/$defs/zrange"
+    },
+    "half_w": {
+     "type": "number",
+     "exclusiveMinimum": 0
+    },
+    "z": {
+     "$ref": "#/$defs/zrange"
+    }
+   }
+  },
+  "tz_height_limit": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "id",
+    "kind",
+    "board",
+    "side",
+    "precedence",
+    "geometry",
+    "max_height_mm",
+    "basis",
+    "includes_solder_mm",
+    "includes_clearance_mm",
+    "derives_from"
+   ],
+   "properties": {
+    "id": {
+     "type": "string",
+     "pattern": "^[A-Z0-9_]+$"
+    },
+    "kind": {
+     "const": "height_limit"
+    },
+    "board": {
+     "$ref": "#/$defs/board"
+    },
+    "side": {
+     "$ref": "#/$defs/side"
+    },
+    "geometry": {
+     "$ref": "#/$defs/multipolygon"
+    },
+    "max_height_mm": {
+     "type": "number",
+     "minimum": 0
+    },
+    "basis": {
+     "enum": [
+      "worst_case",
+      "nominal"
+     ]
+    },
+    "includes_solder_mm": {
+     "type": "number"
+    },
+    "includes_clearance_mm": {
+     "type": "number"
+    },
+    "precedence": {
+     "enum": [
+      "scoped",
+      "override",
+      "specific",
+      "bare",
+      "unresolved"
+     ]
+    },
+    "obstacle_z": {
+     "type": "number"
+    },
+    "overrides": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "override_why": {
+     "type": "string"
+    },
+    "applies_to_ref": {
+     "type": "string"
+    },
+    "applies_beside": {
+     "type": "string"
+    },
+    "derives_from": {
+     "$ref": "#/$defs/derives"
+    },
+    "established_bound_mm": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "minimum": 0
+    },
+    "bound_src": {
+     "type": "string",
+     "minLength": 1
+    },
+    "missing_datum": {
+     "type": "string",
+     "minLength": 1
+    }
+   },
+   "allOf": [
+    {
+     "if": {
+      "properties": {
+       "precedence": {
+        "const": "unresolved"
+       }
+      },
+      "required": [
+       "precedence"
+      ]
+     },
+     "then": {
+      "required": [
+       "established_bound_mm",
+       "bound_src",
+       "missing_datum"
+      ],
+      "properties": {
+       "max_height_mm": {
+        "type": "number"
+       }
+      }
+     }
+    },
+    {
+     "if": {
+      "not": {
+       "properties": {
+        "precedence": {
+         "const": "unresolved"
+        }
+       }
+      }
+     },
+     "then": {
+      "not": {
+       "anyOf": [
+        {
+         "required": [
+          "established_bound_mm"
+         ]
+        },
+        {
+         "required": [
+          "missing_datum"
+         ]
+        }
+       ]
+      }
+     }
+    }
+   ]
+  },
+  "tz_placement_candidate": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "id",
+    "kind",
+    "board",
+    "side",
+    "geometry",
+    "required_available_height_mm",
+    "rule_reach_mm",
+    "study_reach_mm",
+    "reach_from",
+    "over_board",
+    "reserves",
+    "reserve_rule",
+    "owner_decisions_open",
+    "derives_from"
+   ],
+   "properties": {
+    "id": {
+     "type": "string",
+     "pattern": "^[A-Z0-9_]+$"
+    },
+    "kind": {
+     "const": "placement_candidate"
+    },
+    "board": {
+     "$ref": "#/$defs/board"
+    },
+    "side": {
+     "$ref": "#/$defs/side"
+    },
+    "geometry": {
+     "$ref": "#/$defs/multipolygon"
+    },
+    "required_available_height_mm": {
+     "type": "number",
+     "exclusiveMinimum": 0
+    },
+    "rule_reach_mm": {
+     "type": "number",
+     "exclusiveMinimum": 0
+    },
+    "study_reach_mm": {
+     "type": "number",
+     "exclusiveMinimum": 0
+    },
+    "reach_from": {
+     "type": "string"
+    },
+    "reserve_rule": {
+     "type": "string"
+    },
+    "over_board": {
+     "$ref": "#/$defs/board"
+    },
+    "reserves": {
+     "type": "array",
+     "minItems": 1,
+     "items": {
+      "type": "object",
+      "required": [
+       "ref",
+       "populated",
+       "courtyard_xy",
+       "courtyard_dt",
+       "height_mm",
+       "z",
+       "side"
+      ],
+      "properties": {
+       "courtyard_xy": {
+        "$ref": "#/$defs/polygon"
+       },
+       "courtyard_dt": {
+        "$ref": "#/$defs/polygon"
+       },
+       "z": {
+        "$ref": "#/$defs/zrange"
+       }
+      }
+     }
+    },
+    "owner_decisions_open": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "derives_from": {
+     "$ref": "#/$defs/derives"
+    }
+   }
+  },
+  "tz_cable_sweep": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "id",
+    "kind",
+    "path_xyz",
+    "diameter_mm",
+    "terminates_at",
+    "bend_radius_min_mm",
+    "rules_status",
+    "derives_from",
+    "straight_exit_mm"
+   ],
+   "properties": {
+    "id": {
+     "type": "string",
+     "pattern": "^[A-Z0-9_]+$"
+    },
+    "kind": {
+     "const": "cable_sweep"
+    },
+    "path_xyz": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/xyz"
+     },
+     "minItems": 2
+    },
+    "diameter_mm": {
+     "type": "number",
+     "exclusiveMinimum": 0
+    },
+    "terminates_at": {
+     "type": "object",
+     "required": [
+      "ref",
+      "board",
+      "side",
+      "point_xyz",
+      "part_z",
+      "courtyard_xy",
+      "mated_height_max_mm",
+      "plug_w_mm",
+      "plug_l_mm",
+      "mating_face_z",
+      "mating_face_src",
+      "start_z_window",
+      "mating_datum"
+     ],
+     "properties": {
+      "board": {
+       "$ref": "#/$defs/board"
+      },
+      "side": {
+       "$ref": "#/$defs/side"
+      },
+      "point_xyz": {
+       "$ref": "#/$defs/xyz"
+      },
+      "part_z": {
+       "$ref": "#/$defs/zrange"
+      },
+      "courtyard_xy": {
+       "$ref": "#/$defs/polygon"
+      },
+      "mated_height_max_mm": {
+       "type": "number",
+       "exclusiveMinimum": 0
+      },
+      "plug_w_mm": {
+       "type": "number",
+       "exclusiveMinimum": 0
+      },
+      "plug_l_mm": {
+       "type": "number",
+       "exclusiveMinimum": 0
+      },
+      "mating_face_z": {
+       "type": "number"
+      },
+      "mating_face_src": {
+       "type": "string"
+      },
+      "start_z_window": {
+       "$ref": "#/$defs/zrange"
+      },
+      "mating_datum": {
+       "enum": [
+        "board_face",
+        "module_face"
+       ]
+      }
+     }
+    },
+    "bend_radius_min_mm": {
+     "type": [
+      "string",
+      "number"
+     ]
+    },
+    "rules_status": {
+     "type": "string"
+    },
+    "derives_from": {
+     "$ref": "#/$defs/derives"
+    },
+    "straight_exit_mm": {
+     "type": [
+      "number",
+      "null"
+     ]
+    }
+   }
+  },
+  "tz_solid_exclusion": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "id",
+    "kind",
+    "board",
+    "side",
+    "shape",
+    "centre_xy",
+    "body_od_max_mm",
+    "radial_clearance_mm",
+    "keepout_diameter_mm",
+    "z",
+    "derives_from"
+   ],
+   "properties": {
+    "id": {
+     "type": "string",
+     "pattern": "^[A-Z0-9_]+$"
+    },
+    "kind": {
+     "const": "solid_exclusion"
+    },
+    "board": {
+     "$ref": "#/$defs/board"
+    },
+    "side": {
+     "$ref": "#/$defs/side"
+    },
+    "shape": {
+     "const": "circle"
+    },
+    "centre_xy": {
+     "$ref": "#/$defs/xy"
+    },
+    "body_od_max_mm": {
+     "type": "number",
+     "exclusiveMinimum": 0
+    },
+    "radial_clearance_mm": {
+     "type": "number",
+     "minimum": 0
+    },
+    "keepout_diameter_mm": {
+     "type": "number",
+     "exclusiveMinimum": 0
+    },
+    "z": {
+     "$ref": "#/$defs/zrange"
+    },
+    "derives_from": {
+     "$ref": "#/$defs/derives"
+    }
+   }
+  },
+  "tz_body_exception": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "id",
+    "kind",
+    "ref",
+    "board",
+    "side",
+    "pose_rule",
+    "allows",
+    "body",
+    "receiving_feature",
+    "checks",
+    "derives_from",
+    "body_src",
+    "receiving_geometry",
+    "swept"
+   ],
+   "properties": {
+    "id": {
+     "type": "string",
+     "pattern": "^[A-Z0-9_]+$"
+    },
+    "kind": {
+     "const": "body_exception"
+    },
+    "ref": {
+     "type": "string"
+    },
+    "board": {
+     "$ref": "#/$defs/board"
+    },
+    "side": {
+     "$ref": "#/$defs/side"
+    },
+    "role": {
+     "type": "string"
+    },
+    "pose_rule": {
+     "type": "string"
+    },
+    "allows": {
+     "type": "array",
+     "minItems": 1,
+     "items": {
+      "enum": [
+       "inside_outline",
+       "heights"
+      ]
+     }
+    },
+    "body": {
+     "$ref": "#/$defs/body"
+    },
+    "actuator": {
+     "type": "object"
+    },
+    "receiving_feature": {
+     "type": "string"
+    },
+    "checks": {
+     "type": "array",
+     "minItems": 1,
+     "items": {
+      "$ref": "#/$defs/check"
+     }
+    },
+    "derives_from": {
+     "$ref": "#/$defs/derives"
+    },
+    "body_src": {
+     "type": "object",
+     "required": [
+      "theta_deg",
+      "R",
+      "half_w",
+      "z"
+     ]
+    },
+    "receiving_geometry": {
+     "type": "object"
+    },
+    "swept": {
+     "$ref": "#/$defs/swept"
+    }
+   },
+   "allOf": [
+    {
+     "if": {
+      "properties": {
+       "id": {
+        "const": "BODY_USB"
+       }
+      },
+      "required": [
+       "id"
+      ]
+     },
+     "then": {
+      "properties": {
+       "swept": {
+        "properties": {
+         "clearances": {
+          "allOf": [
+           {
+            "contains": {
+             "properties": {
+              "moving": {
+               "const": "receptacle"
+              },
+              "solid": {
+               "const": "pocket_wide_neg"
+              }
+             },
+             "required": [
+              "moving",
+              "solid"
+             ]
+            }
+           },
+           {
+            "contains": {
+             "properties": {
+              "moving": {
+               "const": "receptacle"
+              },
+              "solid": {
+               "const": "pocket_narrow_neg"
+              }
+             },
+             "required": [
+              "moving",
+              "solid"
+             ]
+            }
+           },
+           {
+            "contains": {
+             "properties": {
+              "moving": {
+               "const": "receptacle"
+              },
+              "solid": {
+               "const": "skin_side_neg"
+              }
+             },
+             "required": [
+              "moving",
+              "solid"
+             ]
+            }
+           },
+           {
+            "contains": {
+             "properties": {
+              "moving": {
+               "const": "receptacle"
+              },
+              "solid": {
+               "const": "pocket_wide_pos"
+              }
+             },
+             "required": [
+              "moving",
+              "solid"
+             ]
+            }
+           },
+           {
+            "contains": {
+             "properties": {
+              "moving": {
+               "const": "receptacle"
+              },
+              "solid": {
+               "const": "pocket_narrow_pos"
+              }
+             },
+             "required": [
+              "moving",
+              "solid"
+             ]
+            }
+           },
+           {
+            "contains": {
+             "properties": {
+              "moving": {
+               "const": "receptacle"
+              },
+              "solid": {
+               "const": "skin_side_pos"
+              }
+             },
+             "required": [
+              "moving",
+              "solid"
+             ]
+            }
+           },
+           {
+            "contains": {
+             "properties": {
+              "moving": {
+               "const": "receptacle"
+              },
+              "solid": {
+               "const": "pocket_roof"
+              }
+             },
+             "required": [
+              "moving",
+              "solid"
+             ]
+            }
+           },
+           {
+            "contains": {
+             "properties": {
+              "moving": {
+               "const": "receptacle"
+              },
+              "solid": {
+               "const": "skin_below"
+              }
+             },
+             "required": [
+              "moving",
+              "solid"
+             ]
+            }
+           },
+           {
+            "contains": {
+             "properties": {
+              "moving": {
+               "const": "receptacle"
+              },
+              "solid": {
+               "const": "skin_above"
+              }
+             },
+             "required": [
+              "moving",
+              "solid"
+             ]
+            }
+           },
+           {
+            "contains": {
+             "properties": {
+              "moving": {
+               "const": "receptacle"
+              },
+              "solid": {
+               "const": "lid_shelf"
+              }
+             },
+             "required": [
+              "moving",
+              "solid"
+             ]
+            }
+           }
+          ]
+         }
+        }
+       },
+       "checks": {
+        "allOf": [
+         {
+          "contains": {
+           "properties": {
+            "name": {
+             "const": "receptacle bottom above the aperture bottom"
+            }
+           },
+           "required": [
+            "name"
+           ]
+          }
+         },
+         {
+          "contains": {
+           "properties": {
+            "name": {
+             "const": "receptacle top below the aperture top"
+            }
+           },
+           "required": [
+            "name"
+           ]
+          }
+         }
+        ]
+       }
+      },
+      "required": [
+       "swept",
+       "checks"
+      ]
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "id": {
+        "const": "BODY_MODE_SW"
+       }
+      },
+      "required": [
+       "id"
+      ]
+     },
+     "then": {
+      "properties": {
+       "swept": {
+        "properties": {
+         "clearances": {
+          "allOf": [
+           {
+            "contains": {
+             "properties": {
+              "moving": {
+               "const": "body"
+              },
+              "solid": {
+               "const": "lid_block"
+              }
+             },
+             "required": [
+              "moving",
+              "solid"
+             ]
+            }
+           },
+           {
+            "contains": {
+             "properties": {
+              "moving": {
+               "const": "body"
+              },
+              "solid": {
+               "const": "post_0"
+              }
+             },
+             "required": [
+              "moving",
+              "solid"
+             ]
+            }
+           },
+           {
+            "contains": {
+             "properties": {
+              "moving": {
+               "const": "body"
+              },
+              "solid": {
+               "const": "post_1"
+              }
+             },
+             "required": [
+              "moving",
+              "solid"
+             ]
+            }
+           },
+           {
+            "contains": {
+             "properties": {
+              "moving": {
+               "const": "body"
+              },
+              "solid": {
+               "const": "wall_neg"
+              }
+             },
+             "required": [
+              "moving",
+              "solid"
+             ]
+            }
+           },
+           {
+            "contains": {
+             "properties": {
+              "moving": {
+               "const": "body"
+              },
+              "solid": {
+               "const": "wall_pos"
+              }
+             },
+             "required": [
+              "moving",
+              "solid"
+             ]
+            }
+           },
+           {
+            "contains": {
+             "properties": {
+              "moving": {
+               "const": "body"
+              },
+              "solid": {
+               "const": "crown"
+              }
+             },
+             "required": [
+              "moving",
+              "solid"
+             ]
+            }
+           },
+           {
+            "contains": {
+             "properties": {
+              "moving": {
+               "const": "actuator"
+              },
+              "solid": {
+               "const": "lid_block"
+              }
+             },
+             "required": [
+              "moving",
+              "solid"
+             ]
+            }
+           },
+           {
+            "contains": {
+             "properties": {
+              "moving": {
+               "const": "actuator"
+              },
+              "solid": {
+               "const": "post_0"
+              }
+             },
+             "required": [
+              "moving",
+              "solid"
+             ]
+            }
+           },
+           {
+            "contains": {
+             "properties": {
+              "moving": {
+               "const": "actuator"
+              },
+              "solid": {
+               "const": "post_1"
+              }
+             },
+             "required": [
+              "moving",
+              "solid"
+             ]
+            }
+           },
+           {
+            "contains": {
+             "properties": {
+              "moving": {
+               "const": "actuator"
+              },
+              "solid": {
+               "const": "wall_neg"
+              }
+             },
+             "required": [
+              "moving",
+              "solid"
+             ]
+            }
+           },
+           {
+            "contains": {
+             "properties": {
+              "moving": {
+               "const": "actuator"
+              },
+              "solid": {
+               "const": "wall_pos"
+              }
+             },
+             "required": [
+              "moving",
+              "solid"
+             ]
+            }
+           },
+           {
+            "contains": {
+             "properties": {
+              "moving": {
+               "const": "actuator"
+              },
+              "solid": {
+               "const": "crown"
+              }
+             },
+             "required": [
+              "moving",
+              "solid"
+             ]
+            }
+           },
+           {
+            "contains": {
+             "properties": {
+              "moving": {
+               "const": "board_tab"
+              },
+              "solid": {
+               "const": "lid_block"
+              }
+             },
+             "required": [
+              "moving",
+              "solid"
+             ]
+            }
+           },
+           {
+            "contains": {
+             "properties": {
+              "moving": {
+               "const": "board_tab"
+              },
+              "solid": {
+               "const": "post_0"
+              }
+             },
+             "required": [
+              "moving",
+              "solid"
+             ]
+            }
+           },
+           {
+            "contains": {
+             "properties": {
+              "moving": {
+               "const": "board_tab"
+              },
+              "solid": {
+               "const": "post_1"
+              }
+             },
+             "required": [
+              "moving",
+              "solid"
+             ]
+            }
+           },
+           {
+            "contains": {
+             "properties": {
+              "moving": {
+               "const": "board_tab"
+              },
+              "solid": {
+               "const": "wall_neg"
+              }
+             },
+             "required": [
+              "moving",
+              "solid"
+             ]
+            }
+           },
+           {
+            "contains": {
+             "properties": {
+              "moving": {
+               "const": "board_tab"
+              },
+              "solid": {
+               "const": "wall_pos"
+              }
+             },
+             "required": [
+              "moving",
+              "solid"
+             ]
+            }
+           },
+           {
+            "contains": {
+             "properties": {
+              "moving": {
+               "const": "board_tab"
+              },
+              "solid": {
+               "const": "crown"
+              }
+             },
+             "required": [
+              "moving",
+              "solid"
+             ]
+            }
+           }
+          ]
+         }
+        }
+       },
+       "checks": {
+        "allOf": [
+         {
+          "contains": {
+           "properties": {
+            "name": {
+             "const": "actuator proud of the shell OD"
+            }
+           },
+           "required": [
+            "name"
+           ]
+          }
+         },
+         {
+          "contains": {
+           "properties": {
+            "name": {
+             "const": "push actuator proud of the shell OD at full travel"
+            }
+           },
+           "required": [
+            "name"
+           ]
+          }
+         }
+        ]
+       }
+      },
+      "required": [
+       "swept",
+       "checks",
+       "actuator"
+      ]
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "id": {
+        "const": "BODY_SLIDE_SW"
+       }
+      },
+      "required": [
+       "id"
+      ]
+     },
+     "then": {
+      "properties": {
+       "swept": {
+        "properties": {
+         "clearances": {
+          "allOf": [
+           {
+            "contains": {
+             "properties": {
+              "moving": {
+               "const": "body"
+              },
+              "solid": {
+               "const": "lid_block"
+              }
+             },
+             "required": [
+              "moving",
+              "solid"
+             ]
+            }
+           },
+           {
+            "contains": {
+             "properties": {
+              "moving": {
+               "const": "body"
+              },
+              "solid": {
+               "const": "post_0"
+              }
+             },
+             "required": [
+              "moving",
+              "solid"
+             ]
+            }
+           },
+           {
+            "contains": {
+             "properties": {
+              "moving": {
+               "const": "body"
+              },
+              "solid": {
+               "const": "cheek_0"
+              }
+             },
+             "required": [
+              "moving",
+              "solid"
+             ]
+            }
+           },
+           {
+            "contains": {
+             "properties": {
+              "moving": {
+               "const": "body"
+              },
+              "solid": {
+               "const": "cheek_1"
+              }
+             },
+             "required": [
+              "moving",
+              "solid"
+             ]
+            }
+           },
+           {
+            "contains": {
+             "properties": {
+              "moving": {
+               "const": "body"
+              },
+              "solid": {
+               "const": "wall_neg"
+              }
+             },
+             "required": [
+              "moving",
+              "solid"
+             ]
+            }
+           },
+           {
+            "contains": {
+             "properties": {
+              "moving": {
+               "const": "body"
+              },
+              "solid": {
+               "const": "wall_pos"
+              }
+             },
+             "required": [
+              "moving",
+              "solid"
+             ]
+            }
+           },
+           {
+            "contains": {
+             "properties": {
+              "moving": {
+               "const": "body"
+              },
+              "solid": {
+               "const": "crown"
+              }
+             },
+             "required": [
+              "moving",
+              "solid"
+             ]
+            }
+           },
+           {
+            "contains": {
+             "properties": {
+              "moving": {
+               "const": "actuator"
+              },
+              "solid": {
+               "const": "lid_block"
+              }
+             },
+             "required": [
+              "moving",
+              "solid"
+             ]
+            }
+           },
+           {
+            "contains": {
+             "properties": {
+              "moving": {
+               "const": "actuator"
+              },
+              "solid": {
+               "const": "post_0"
+              }
+             },
+             "required": [
+              "moving",
+              "solid"
+             ]
+            }
+           },
+           {
+            "contains": {
+             "properties": {
+              "moving": {
+               "const": "actuator"
+              },
+              "solid": {
+               "const": "cheek_0"
+              }
+             },
+             "required": [
+              "moving",
+              "solid"
+             ]
+            }
+           },
+           {
+            "contains": {
+             "properties": {
+              "moving": {
+               "const": "actuator"
+              },
+              "solid": {
+               "const": "cheek_1"
+              }
+             },
+             "required": [
+              "moving",
+              "solid"
+             ]
+            }
+           },
+           {
+            "contains": {
+             "properties": {
+              "moving": {
+               "const": "actuator"
+              },
+              "solid": {
+               "const": "wall_neg"
+              }
+             },
+             "required": [
+              "moving",
+              "solid"
+             ]
+            }
+           },
+           {
+            "contains": {
+             "properties": {
+              "moving": {
+               "const": "actuator"
+              },
+              "solid": {
+               "const": "wall_pos"
+              }
+             },
+             "required": [
+              "moving",
+              "solid"
+             ]
+            }
+           },
+           {
+            "contains": {
+             "properties": {
+              "moving": {
+               "const": "actuator"
+              },
+              "solid": {
+               "const": "crown"
+              }
+             },
+             "required": [
+              "moving",
+              "solid"
+             ]
+            }
+           },
+           {
+            "contains": {
+             "properties": {
+              "moving": {
+               "const": "board_tab"
+              },
+              "solid": {
+               "const": "lid_block"
+              }
+             },
+             "required": [
+              "moving",
+              "solid"
+             ]
+            }
+           },
+           {
+            "contains": {
+             "properties": {
+              "moving": {
+               "const": "board_tab"
+              },
+              "solid": {
+               "const": "post_0"
+              }
+             },
+             "required": [
+              "moving",
+              "solid"
+             ]
+            }
+           },
+           {
+            "contains": {
+             "properties": {
+              "moving": {
+               "const": "board_tab"
+              },
+              "solid": {
+               "const": "cheek_0"
+              }
+             },
+             "required": [
+              "moving",
+              "solid"
+             ]
+            }
+           },
+           {
+            "contains": {
+             "properties": {
+              "moving": {
+               "const": "board_tab"
+              },
+              "solid": {
+               "const": "cheek_1"
+              }
+             },
+             "required": [
+              "moving",
+              "solid"
+             ]
+            }
+           },
+           {
+            "contains": {
+             "properties": {
+              "moving": {
+               "const": "board_tab"
+              },
+              "solid": {
+               "const": "wall_neg"
+              }
+             },
+             "required": [
+              "moving",
+              "solid"
+             ]
+            }
+           },
+           {
+            "contains": {
+             "properties": {
+              "moving": {
+               "const": "board_tab"
+              },
+              "solid": {
+               "const": "wall_pos"
+              }
+             },
+             "required": [
+              "moving",
+              "solid"
+             ]
+            }
+           },
+           {
+            "contains": {
+             "properties": {
+              "moving": {
+               "const": "board_tab"
+              },
+              "solid": {
+               "const": "crown"
+              }
+             },
+             "required": [
+              "moving",
+              "solid"
+             ]
+            }
+           }
+          ]
+         }
+        }
+       },
+       "checks": {
+        "allOf": [
+         {
+          "contains": {
+           "properties": {
+            "name": {
+             "const": "actuator proud of the shell OD"
+            }
+           },
+           "required": [
+            "name"
+           ]
+          }
+         }
+        ]
+       }
+      },
+      "required": [
+       "swept",
+       "checks",
+       "actuator"
+      ]
+     }
+    }
+   ]
+  },
+  "typed_zone": {
+   "oneOf": [
+    {
+     "$ref": "#/$defs/tz_height_limit"
+    },
+    {
+     "$ref": "#/$defs/tz_placement_candidate"
+    },
+    {
+     "$ref": "#/$defs/tz_cable_sweep"
+    },
+    {
+     "$ref": "#/$defs/tz_solid_exclusion"
+    },
+    {
+     "$ref": "#/$defs/tz_body_exception"
+    }
+   ]
+  },
+  "box": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "name",
+    "R",
+    "s",
+    "z",
+    "src"
+   ],
+   "properties": {
+    "name": {
+     "type": "string"
+    },
+    "kind": {
+     "enum": [
+      "wall",
+      "crown",
+      "lid_block",
+      "post",
+      "cheek",
+      "roof",
+      "skin",
+      "shelf"
+     ]
+    },
+    "R": {
+     "type": "array",
+     "minItems": 2,
+     "maxItems": 2,
+     "items": {
+      "type": "number"
+     }
+    },
+    "s": {
+     "type": "array",
+     "minItems": 2,
+     "maxItems": 2,
+     "items": {
+      "type": "number"
+     }
+    },
+    "z": {
+     "type": "array",
+     "minItems": 2,
+     "maxItems": 2,
+     "items": {
+      "type": "number"
+     }
+    },
+    "src": {
+     "type": "string"
+    }
+   }
+  },
+  "swept": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "frame",
+    "moving",
+    "solids",
+    "clearances"
+   ],
+   "properties": {
+    "frame": {
+     "type": "string"
+    },
+    "moving": {
+     "type": "array",
+     "minItems": 1,
+     "items": {
+      "$ref": "#/$defs/box"
+     }
+    },
+    "solids": {
+     "type": "array",
+     "minItems": 1,
+     "items": {
+      "allOf": [
+       {
+        "$ref": "#/$defs/box"
+       },
+       {
+        "required": [
+         "kind"
+        ]
+       }
+      ]
+     }
+    },
+    "clearances": {
+     "type": "array",
+     "minItems": 1,
+     "items": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "moving",
+       "solid",
+       "min_mm",
+       "value_mm",
+       "min_src"
+      ],
+      "properties": {
+       "moving": {
+        "type": "string"
+       },
+       "solid": {
+        "type": "string"
+       },
+       "min_mm": {
+        "type": "number"
+       },
+       "value_mm": {
+        "type": "number"
+       },
+       "min_src": {
+        "type": "string"
+       }
+      }
+     }
+    }
+   }
+  }
+ },
+ "properties": {
+  "schema": {
+   "const": "echoes.icefinder_v0.mechanical_interface/2"
+  },
+  "schema_file": {
+   "const": "mechanical_interface_v2.schema.json"
+  },
+  "contract_version": {
+   "type": "string",
+   "pattern": "^0\\.([4-9]|[1-9][0-9])$"
+  },
+  "status": {
+   "enum": [
+    "draft",
+    "published",
+    "superseded"
+   ]
+  },
+  "date": {
+   "type": "string"
+  },
+  "units": {
+   "const": "mm"
+  },
+  "review_status": {
+   "type": "string"
+  },
+  "pending": {
+   "type": "array",
+   "items": {
+    "type": "string",
+    "pattern": "^pending:"
+   }
+  },
+  "sources": {
+   "type": "object",
+   "required": [
+    "inputs",
+    "cad_reference",
+    "generator"
+   ],
+   "properties": {
+    "inputs": {
+     "type": "object",
+     "additionalProperties": {
+      "type": "object",
+      "required": [
+       "path",
+       "status",
+       "sha256"
+      ],
+      "properties": {
+       "status": {
+        "type": "string",
+        "pattern": "^(final|pending|provisional:.+)$"
+       }
+      }
+     }
+    }
+   }
+  },
+  "frames": {
+   "type": "object",
+   "required": [
+    "cad",
+    "pcb"
+   ]
+  },
+  "boards": {
+   "type": "object",
+   "required": [
+    "brain",
+    "light"
+   ],
+   "properties": {
+    "brain": {
+     "$ref": "#/$defs/section"
+    },
+    "light": {
+     "$ref": "#/$defs/section"
+    }
+   }
+  },
+  "interconnect": {
+   "type": "object",
+   "required": [
+    "pair",
+    "mated_height",
+    "position",
+    "contacts",
+    "fixings"
+   ]
+  },
+  "edge_parts": {
+   "type": "object",
+   "required": [
+    "usb_c",
+    "mode",
+    "slide",
+    "windows",
+    "supports"
+   ]
+  },
+  "height_limits": {
+   "$ref": "#/$defs/section"
+  },
+  "reservations": {
+   "$ref": "#/$defs/section"
+  },
+  "pack": {
+   "type": "object",
+   "required": [
+    "body",
+    "pose",
+    "platform"
+   ]
+  },
+  "optics": {
+   "type": "object",
+   "required": [
+    "leds",
+    "diffuser",
+    "mask",
+    "face"
+   ]
+  },
+  "removed": {
+   "$ref": "#/$defs/value"
+  },
+  "colours": {
+   "$ref": "#/$defs/value"
+  },
+  "tolerances": {
+   "type": "object"
+  },
+  "unresolved": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "id",
+     "what",
+     "blocks"
+    ]
+   }
+  },
+  "ownership": {
+   "type": "object"
+  },
+  "typed_zones": {
+   "type": "array",
+   "minItems": 1,
+   "items": {
+    "$ref": "#/$defs/typed_zone"
+   }
+  }
+ }
+}

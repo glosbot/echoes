@@ -1,0 +1,4 @@
+{
+  "meta": {"filename": "FixturePCB.kicad_pro"},
+  "sheets": [["root", "Root"], ["p", "Power"], ["m", "MCU"]]
+}

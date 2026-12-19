@@ -1,0 +1,16 @@
+{
+ "fixture": true,
+ "schema_version": "2.1.0",
+ "artifact_kind": "generated",
+ "identity": {"limits_id": "fx_20250101_r1_abcdef012345"},
+ "cad_constraints": {
+  "board": {"thickness_mm": 1.2, "layer_count": 4},
+  "z_levels": {"lid_top": 2.0},
+  "outline": {"polygon": [[0, 0], [30, 0], [30, 20], [0, 20]], "derived_from": ["fixture bore minus 0.5 mm"]},
+  "cutouts": [{"id": "battery_B1", "polygon": [[5, 5], [10, 5], [10, 10], [5, 10]], "reason": "fixture battery envelope"}],
+  "keepouts": [{"id": "antenna", "polygon": [[20, 0], [30, 0], [30, 5], [20, 5]], "layers": ["F.Cu"], "forbids": ["copper"], "reason": "fixture antenna keep-out"}],
+  "height_envelopes": [{"id": "cavity_top", "polygon": [[0, 0], [30, 0], [30, 20]], "side": "top", "z_limit_abs": 7.75, "available_height_mm": 3.35}],
+  "anchors": [{"role": "USB_J3", "kind": "connector", "constraint": {"type": "ray", "angle_deg": 270.0}, "tol_xy_mm": 0.15, "datum": "fixture receptacle front centre"}],
+  "clearances": {"board_edge_to_wall_mm": 0.5}
+ }
+}

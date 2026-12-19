@@ -1,0 +1,76 @@
+(kicad_sch
+	(version 20250114)
+	(generator "fixture")
+	(uuid "00000000-0000-0000-0000-000000000301")
+	(paper "A4")
+	(title_block
+		(title "Charge temperature window")
+		(rev "r1.0")
+	)
+	(lib_symbols)
+	(hierarchical_label "EN"
+		(shape input)
+		(at 25.4 50.8 180)
+		(uuid "00000000-0000-0000-0000-000000000311")
+	)
+	(hierarchical_label "USB_DP"
+		(shape bidirectional)
+		(at 25.4 55.88 180)
+		(uuid "00000000-0000-0000-0000-000000000312")
+	)
+	(hierarchical_label "VBUS"
+		(shape input)
+		(at 25.4 60.96 180)
+		(uuid "00000000-0000-0000-0000-000000000313")
+	)
+	(global_label "NTC"
+		(shape passive)
+		(at 76.2 63.5 0)
+		(uuid "00000000-0000-0000-0000-000000000314")
+	)
+	(symbol
+		(lib_id "Comparator:TLV3691")
+		(at 50.8 55.88 0)
+		(uuid "00000000-0000-0000-0000-000000000321")
+		(property "Reference" "U3"
+			(at 50.8 40 0)
+		)
+		(property "Value" "TLV3691"
+			(at 50.8 42 0)
+		)
+		(property "Footprint" "Package_SON:X2SON-5"
+			(at 50.8 44 0)
+		)
+		(dnp no)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 76.2 68.58 0)
+		(uuid "00000000-0000-0000-0000-000000000322")
+		(property "Reference" "R4"
+			(at 78 68 0)
+		)
+		(property "Value" "10k"
+			(at 78 70 0)
+		)
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
+			(at 78 72 0)
+		)
+		(dnp no)
+	)
+	(symbol
+		(lib_id "Device:Thermistor_NTC")
+		(at 88.9 55.88 0)
+		(uuid "00000000-0000-0000-0000-000000000323")
+		(property "Reference" "TH1"
+			(at 90 55 0)
+		)
+		(property "Value" "NTC 10k"
+			(at 90 57 0)
+		)
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
+			(at 90 59 0)
+		)
+		(dnp no)
+	)
+)

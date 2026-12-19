@@ -1,0 +1,52 @@
+name: tests
+
+# Deliberately small: one quick job, cancelled when a newer push arrives.
+# The slower example-family tests run only when you start the workflow by hand.
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  quick:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Integrity and driver tests (no Fusion, no dependencies)
+        run: python -B tools/check.py --all
+      # check.py also runs the Node inventory tests (Node is preinstalled on this runner).
+
+  full:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: IceFinder offline checks
+        working-directory: families/icefinder/05_tests
+        run: |
+          python -m pip install numpy jsonschema
+          python -B -X utf8 test_icefinder_v0_layout.py
+          python -B -X utf8 test_icefinder_v0_build_offline.py
+          python -B -X utf8 test_icefinder_v0_contract03.py
+          python -B -X utf8 test_icefinder_v0_focus.py
+      - name: TE sign offline tests
+        working-directory: families/te_sign/05_tests
+        run: |
+          python -m pip install numpy shapely ezdxf reportlab pypdfium2 Pillow matplotlib pytest
+          python -m pytest -q

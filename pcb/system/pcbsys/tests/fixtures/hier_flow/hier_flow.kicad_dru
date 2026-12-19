@@ -1,0 +1,8 @@
+(version 1)
+# pcbsys test fixture: 2-layer minimums (same values as the S0 demo's demo.kicad_dru); the flow appends the sentinel.
+(rule "fx2l track width"   (constraint track_width (min 0.15mm)))
+(rule "fx2l clearance"     (constraint clearance (min 0.15mm)))
+(rule "fx2l hole"          (constraint hole_size (min 0.3mm)))
+(rule "fx2l annular ring"  (constraint annular_width (min 0.15mm)))
+(rule "fx2l hole to hole"  (constraint hole_to_hole (min 0.5mm)))
+(rule "fx2l edge"          (constraint edge_clearance (min 0.3mm)))

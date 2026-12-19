@@ -1,0 +1,674 @@
+{
+ "evidence_class": "geometry proposal on paper; NOT built in Fusion, NOT printed",
+ "date": "",
+ "frame": "xy Face view, angles CCW from the front, 90 = top loop; dt drawer frame (x = 0.5d - 0.866t, y = 0.866d + 0.5t)",
+ "assembly_and_mating": {
+  "order": "Lid -> brain (on H1..H3 bosses) -> 3 x M2.5x10 screws started through the light board as guide pins -> lower until screws enter the standoffs (screw tips reach the standoff tops while the light board is ~9.2 above full seat, long before the housings meet at 1.64) -> turn the 3 screws alternately to draw the board down parallel (Molex: one connector per board, parallel mating) -> stop on the standoff tops (hard datum Z 7.93)",
+  "mating_force": "21.5 N initial for 20 ckt (Molex product specification; not re-read here)",
+  "anti_reverse": "asymmetric stations (H1, H2 left; H3 right): a 180-deg board finds no standoffs for its guide screws; without screws the reversed board lands on GNSS MAX over the H1 standoff 1.65 before the contacts touch ( reversed_mate_key, PASS on paper)",
+  "anti_offset": "guide screws in d2.7 holes give +-0.10 lateral; housing nose engages 0.79 before the contacts (2.27 + 3.37 housings vs 4.85 contact touch)",
+  "tool_access": "flat blade 0.4 x 2.5 from +Z before the diffuser/Face are fitted; heads 1.24 below the diffuser bottom at worst (if the diffuser stays at Z 12.0)"
+ },
+ "features": [
+  {
+   "name": "MODE window",
+   "part": "shell",
+   "type": "cut",
+   "geometry": {
+    "theta": 194.5,
+    "R": [
+     33.86,
+     39.0
+    ],
+    "s": [
+     -3.9,
+     3.9
+    ],
+    "Z": [
+     "rear-open (Lid seam)",
+     9.31
+    ],
+    "crown_gap_to_light_top": [
+     0.58,
+     0.05
+    ]
+   },
+   "function": "knob exit; crown = anti-lift (+Z) stop over the tab",
+   "source": "width 7.8; crown from zstack (tuned Lid)",
+   "print": "Lid prints inner face up / shell prints Face side down (base practice); no support needed"
+  },
+  {
+   "name": "MODE Lid block",
+   "part": "lid",
+   "type": "add",
+   "geometry": {
+    "theta": 194.5,
+    "R": [
+     33.86,
+     38.5
+    ],
+    "s": [
+     -3.75,
+     3.75
+    ],
+    "Z": [
+     -4.1,
+     5.78
+    ],
+    "gap_to_switch_body_bottom": [
+     0.5,
+     0.05
+    ],
+    "side_play_to_window": 0.15
+   },
+   "function": "fills the rear-open window below the switch (outer skin), -Z stop for the switch body",
+   "source": "this study (zstack windows_and_stops)",
+   "print": "Lid prints inner face up / shell prints Face side down (base practice); no support needed"
+  },
+  {
+   "name": "MODE back-stop post",
+   "part": "lid",
+   "type": "add",
+   "geometry": {
+    "theta": 194.5,
+    "s": [
+     -2.2,
+     2.2
+    ],
+    "lower_section": {
+     "R": [
+      33.86,
+      34.6
+     ],
+     "Z": [
+      4.78,
+      5.49
+     ],
+     "note": "rises from the block"
+    },
+    "upper_section": {
+     "R": [
+      32.6,
+      34.6
+     ],
+     "Z": [
+      5.49,
+      7.53
+     ]
+    },
+    "underside_chamfer_45deg": {
+     "from_RZ": [
+      33.86,
+      4.23
+     ],
+     "to_RZ": [
+      32.6,
+      5.49
+     ],
+     "why": "clears the brain rim (R 33.56, top 3.93) by 0.30"
+    },
+    "backstop_face_R": 34.6,
+    "radial_gap_to_body_rear_face_R34.70": 0.1,
+    "post_top_gap_to_light_underside": [
+     0.4,
+     0.05
+    ]
+   },
+   "function": "reacts the 10 N radial press (body rear face -> post -> block -> Lid plate -> Lid screws -> shell); post top = -Z stop under the tab root",
+   "source": "this study; corrects the scratch figure that drew the post from Z 4.43 straight down onto the brain rim",
+   "print": "Lid prints inner face up / shell prints Face side down (base practice); no support needed"
+  },
+  {
+   "name": "POWER window",
+   "part": "shell",
+   "type": "cut",
+   "geometry": {
+    "theta": 265.6,
+    "R": [
+     33.86,
+     39.0
+    ],
+    "s": [
+     -3.95,
+     3.95
+    ],
+    "Z": [
+     "rear-open (Lid seam)",
+     9.31
+    ],
+    "crown_gap_to_light_top": [
+     0.58,
+     0.05
+    ]
+   },
+   "function": "knob exit and travel; crown = anti-lift stop; also the mic acoustic opening",
+   "source": "width 7.9",
+   "print": "Lid prints inner face up / shell prints Face side down (base practice); no support needed"
+  },
+  {
+   "name": "POWER Lid block with end cheeks",
+   "part": "lid",
+   "type": "add",
+   "geometry": {
+    "theta": 265.6,
+    "R": [
+     33.86,
+     38.5
+    ],
+    "s": [
+     -3.8,
+     3.8
+    ],
+    "Z": [
+     -4.1,
+     6.03
+    ],
+    "cheeks": {
+     "s": [
+      [
+       -3.8,
+       -3.5
+      ],
+      [
+       3.5,
+       3.8
+      ]
+     ],
+     "R": [
+      35.5,
+      38.1
+     ],
+     "Z": [
+      6.03,
+      7.53
+     ],
+     "gap_to_body_ends_s3.35": 0.15,
+     "note": "0.30 wide: print as part of the block; if the slicer drops them, widen into the window wall"
+    },
+    "gap_to_switch_body_bottom": [
+     0.5,
+     0.05
+    ]
+   },
+   "function": "-Z stop under the slide; cheeks = tangential abuse stops beside the body ends (slide force goes first into the part's own end stops and its 2 x d0.8 pegs in d0.9 NPTH)",
+   "source": "this study; SSSS810701 pegs per echoes_fab footprint",
+   "print": "Lid prints inner face up / shell prints Face side down (base practice); no support needed"
+  },
+  {
+   "name": "POWER back-stop post",
+   "part": "lid",
+   "type": "add",
+   "geometry": {
+    "theta": 265.6,
+    "R": [
+     31.9,
+     35.4
+    ],
+    "s": [
+     -2.6,
+     2.6
+    ],
+    "Z": [
+     -4.1,
+     7.53
+    ],
+    "backstop_face_R": 35.4,
+    "radial_gap_to_body_rear_face_R35.50": 0.1,
+    "post_top_gap_to_light_underside": [
+     0.4,
+     0.05
+    ],
+    "mic_duct": {
+     "groove_in_post_top": {
+      "R": [
+       32.0,
+       35.4
+      ],
+      "s": [
+       -0.6,
+       0.6
+      ],
+      "depth": 0.5
+     },
+     "why": "keeps the T3902 bottom port (d0.8 at R32.5) open to the window"
+    },
+    "gap_to_pack_platform": 6.4
+   },
+   "function": "full-height column (no brain board at 265.6 deg); reacts radial knob loads; post top = -Z stop under the tab root",
+   "source": "this study",
+   "print": "Lid prints inner face up / shell prints Face side down (base practice); no support needed"
+  },
+  {
+   "name": "station H1",
+   "part": "lid + hardware",
+   "type": "add",
+   "geometry": {
+    "centre_dt": [
+     -13.9,
+     14.7
+    ],
+    "centre_xy": [
+     -19.681,
+     -4.688
+    ],
+    "lid_boss": {
+     "d": 5.8,
+     "Z": [
+      -4.1,
+      2.33
+     ],
+     "top_is_datum": "brain bottom; boss height set from the measured brain thickness (tuned chain)",
+     "pilot": {
+      "d": 2.15,
+      "depth_to_Z": -2.0,
+      "tag": "EST, coupon: brass M2.5 forming its thread in PETG"
+     }
+    },
+    "standoff": "Sinhoo SMTSO2540CTJ brass, L 4.00 +-0.13, OD 5.56, spigot d4.09 x 1.53 in a d4.2 [EST] hole, pad d6.2",
+    "screw": "M2.5 x 10 brass DIN 84 / ISO 1207 slotted cheese head, dk max 4.50, k max 1.60 [std table, re-verify]; engages light 0.8 + standoff thread 5.53 + PETG pilot 3.6 (tip Z -1.27)",
+    "light_board_hole": "d2.7 (ISO 273 fine), head keep-out d4.9 on the light top"
+   },
+   "function": "fixes brain + light board to the Lid in one screw; standoff top = hard Z datum of the light board",
+   "source": "study + study + this study",
+   "print": "Lid prints inner face up / shell prints Face side down (base practice); no support needed"
+  },
+  {
+   "name": "station H2",
+   "part": "lid + hardware",
+   "type": "add",
+   "geometry": {
+    "centre_dt": [
+     -13.2,
+     21.6
+    ],
+    "centre_xy": [
+     -25.306,
+     -0.632
+    ],
+    "lid_boss": {
+     "d": 5.8,
+     "Z": [
+      -4.1,
+      2.33
+     ],
+     "top_is_datum": "brain bottom; boss height set from the measured brain thickness (tuned chain)",
+     "pilot": {
+      "d": 2.15,
+      "depth_to_Z": -2.0,
+      "tag": "EST, coupon: brass M2.5 forming its thread in PETG"
+     }
+    },
+    "standoff": "Sinhoo SMTSO2540CTJ brass, L 4.00 +-0.13, OD 5.56, spigot d4.09 x 1.53 in a d4.2 [EST] hole, pad d6.2",
+    "screw": "M2.5 x 10 brass DIN 84 / ISO 1207 slotted cheese head, dk max 4.50, k max 1.60 [std table, re-verify]; engages light 0.8 + standoff thread 5.53 + PETG pilot 3.6 (tip Z -1.27)",
+    "light_board_hole": "d2.7 (ISO 273 fine), head keep-out d4.9 on the light top"
+   },
+   "function": "fixes brain + light board to the Lid in one screw; standoff top = hard Z datum of the light board",
+   "source": "study + study + this study",
+   "print": "Lid prints inner face up / shell prints Face side down (base practice); no support needed"
+  },
+  {
+   "name": "station H3",
+   "part": "lid + hardware",
+   "type": "add",
+   "geometry": {
+    "centre_dt": [
+     18.0,
+     16.9
+    ],
+    "centre_xy": [
+     -5.636,
+     24.038
+    ],
+    "lid_boss": {
+     "d": 5.8,
+     "Z": [
+      -4.1,
+      2.33
+     ],
+     "top_is_datum": "brain bottom; boss height set from the measured brain thickness (tuned chain)",
+     "pilot": {
+      "d": 2.15,
+      "depth_to_Z": -2.0,
+      "tag": "EST, coupon: brass M2.5 forming its thread in PETG"
+     }
+    },
+    "standoff": "Sinhoo SMTSO2540CTJ brass, L 4.00 +-0.13, OD 5.56, spigot d4.09 x 1.53 in a d4.2 [EST] hole, pad d6.2",
+    "screw": "M2.5 x 10 brass DIN 84 / ISO 1207 slotted cheese head, dk max 4.50, k max 1.60 [std table, re-verify]; engages light 0.8 + standoff thread 5.53 + PETG pilot 3.6 (tip Z -1.27)",
+    "light_board_hole": "d2.7 (ISO 273 fine), head keep-out d4.9 on the light top"
+   },
+   "function": "fixes brain + light board to the Lid in one screw; standoff top = hard Z datum of the light board",
+   "source": "study + study + this study",
+   "print": "Lid prints inner face up / shell prints Face side down (base practice); no support needed"
+  },
+  {
+   "name": "pack platform (P1)",
+   "part": "lid",
+   "type": "add/cut",
+   "geometry": {
+    "pad": "Lid inner face itself, flat (no raised pad; any raised pad pushes the pack top up 1:1, see z budget)",
+    "pack_footprint_dt": [
+     -20.75,
+     -23.86,
+     20.75,
+     0.94
+    ],
+    "allowance_per_side": 0.5,
+    "drawer_side_note": "pack +t edge is 0.40 from the drawer cavity: no fence there",
+    "fence": {
+     "thickness": 1.2,
+     "Z": [
+      -4.1,
+      -2.1
+     ],
+     "height_above_tape_surface": 1.5,
+     "rim_side_-t": {
+      "dt": [
+       [
+        -21.25,
+        -25.56
+       ],
+       [
+        21.25,
+        -24.36
+       ]
+      ]
+     },
+     "end_-d": {
+      "dt": [
+       [
+        -22.45,
+        -24.36
+       ],
+       [
+        -21.25,
+        -2.06
+       ]
+      ],
+      "stop_reason": "hook column T- within 0.3 beyond t -2.06"
+     },
+     "end_+d": {
+      "dt": [
+       [
+        21.25,
+        -24.36
+       ],
+       [
+        22.45,
+        -4.06
+       ]
+      ],
+      "stop_reason": "hook column M- within 0.3 beyond t -4.06"
+     }
+    },
+    "coil_pocket": {
+     "part": "Molex 146236-2102 (15.00 x 25.00 x 0.27 incl. ferrite) [DS]; the choice is the RF review's",
+     "pocket_dt_bounds": [
+      -12.7,
+      -19.16,
+      12.7,
+      -3.76
+     ],
+     "depth": 0.35,
+     "Z": [
+      -4.45,
+      -4.1
+     ],
+     "skin_below": 1.25,
+     "inside_pad": true,
+     "cable_groove": "0.9 wide x 0.35 deep [EST: flat FPC/cable lead 102 mm] from the pocket edge to the J5 side, under the tape"
+    },
+    "foam_tape": "0.5 [EST] double-sided PE foam (assembly part; the design clarification allows it)",
+    "z_budget": [
+     {
+      "option": "L literal addendum stack (coil 0.3 + ferrite 0.3 + pad 1.0 + tape 1.0)",
+      "items_mm": [
+       [
+        "coil",
+        0.3
+       ],
+       [
+        "ferrite",
+        0.3
+       ],
+       [
+        "pad",
+        1.0
+       ],
+       [
+        "tape",
+        1.0
+       ]
+      ],
+      "pocketed_into_lid_plate": 0.0,
+      "under_pack_above_lid_face": 2.6,
+      "pack_top_Z": 8.6,
+      "gap_nominal_to_light_underside_7.93": -0.67,
+      "gap_worst_tuned_7.68": -0.92,
+      "gap_worst_tuned_after_0.30_swell_EST": -1.22,
+      "verdict": "FAIL (interference)"
+     },
+     {
+      "option": "L' same with the real 146236-2102 (0.27 incl. ferrite), not pocketed",
+      "items_mm": [
+       [
+        "coil+ferrite",
+        0.27
+       ],
+       [
+        "pad",
+        1.0
+       ],
+       [
+        "tape",
+        1.0
+       ]
+      ],
+      "pocketed_into_lid_plate": 0.0,
+      "under_pack_above_lid_face": 2.27,
+      "pack_top_Z": 8.27,
+      "gap_nominal_to_light_underside_7.93": -0.34,
+      "gap_worst_tuned_7.68": -0.59,
+      "gap_worst_tuned_after_0.30_swell_EST": -0.89,
+      "verdict": "FAIL (interference)"
+     },
+     {
+      "option": "P1 RECOMMENDED: coil pocketed 0.35 in the Lid plate, pad = Lid face, tape 0.5 [EST]",
+      "items_mm": [
+       [
+        "coil+ferrite",
+        0.27
+       ],
+       [
+        "tape",
+        0.5
+       ]
+      ],
+      "pocketed_into_lid_plate": 0.27,
+      "under_pack_above_lid_face": 0.5,
+      "pack_top_Z": 6.5,
+      "gap_nominal_to_light_underside_7.93": 1.43,
+      "gap_worst_tuned_7.68": 1.18,
+      "gap_worst_tuned_after_0.30_swell_EST": 0.88,
+      "verdict": "OK (>= 0.10 worst case incl. 0.30 swelling [EST])"
+     },
+     {
+      "option": "P2 coil pocketed, pad = Lid face, tape 1.0 [EST]",
+      "items_mm": [
+       [
+        "coil+ferrite",
+        0.27
+       ],
+       [
+        "tape",
+        1.0
+       ]
+      ],
+      "pocketed_into_lid_plate": 0.27,
+      "under_pack_above_lid_face": 1.0,
+      "pack_top_Z": 7.0,
+      "gap_nominal_to_light_underside_7.93": 0.93,
+      "gap_worst_tuned_7.68": 0.68,
+      "gap_worst_tuned_after_0.30_swell_EST": 0.38,
+      "verdict": "OK (>= 0.10 worst case incl. 0.30 swelling [EST])"
+     },
+     {
+      "option": "P3 coil pocketed, raised pad 0.5, tape 0.5",
+      "items_mm": [
+       [
+        "coil+ferrite",
+        0.27
+       ],
+       [
+        "pad",
+        0.5
+       ],
+       [
+        "tape",
+        0.5
+       ]
+      ],
+      "pocketed_into_lid_plate": 0.27,
+      "under_pack_above_lid_face": 1.0,
+      "pack_top_Z": 7.0,
+      "gap_nominal_to_light_underside_7.93": 0.93,
+      "gap_worst_tuned_7.68": 0.68,
+      "gap_worst_tuned_after_0.30_swell_EST": 0.38,
+      "verdict": "OK (>= 0.10 worst case incl. 0.30 swelling [EST])"
+     },
+     {
+      "option": "P4 coil pocketed, raised pad 1.0, tape 1.0 (pad >= 1.0 as read)",
+      "items_mm": [
+       [
+        "coil+ferrite",
+        0.27
+       ],
+       [
+        "pad",
+        1.0
+       ],
+       [
+        "tape",
+        1.0
+       ]
+      ],
+      "pocketed_into_lid_plate": 0.27,
+      "under_pack_above_lid_face": 2.0,
+      "pack_top_Z": 8.0,
+      "gap_nominal_to_light_underside_7.93": -0.07,
+      "gap_worst_tuned_7.68": -0.32,
+      "gap_worst_tuned_after_0.30_swell_EST": -0.62,
+      "verdict": "FAIL (interference)"
+     }
+    ],
+    "clearances": {
+     "drawer cavity / sweep (z -4.10..6.10)": {
+      "gap_to_pad": 0.0,
+      "overlap_mm2": 4.24
+     },
+     "hook column T-": {
+      "gap_to_pad": 0.4,
+      "overlap_mm2": 0.0
+     },
+     "hook column T+": {
+      "gap_to_pad": 8.23,
+      "overlap_mm2": 0.0
+     },
+     "hook column X_f": {
+      "gap_to_pad": 8.22,
+      "overlap_mm2": 0.0
+     },
+     "hook column M-": {
+      "gap_to_pad": 0.4,
+      "overlap_mm2": 0.0
+     },
+     "hook column M+": {
+      "gap_to_pad": 8.23,
+      "overlap_mm2": 0.0
+     },
+     "drawer tail block": {
+      "gap_to_pad": 4.5,
+      "overlap_mm2": 0.0
+     },
+     "Lid screw column 44.6 deg (boss d6.0 [EST])": {
+      "gap_to_pad": 10.63,
+      "overlap_mm2": 0.0
+     },
+     "Lid screw column 134.6 deg (boss d6.0 [EST])": {
+      "gap_to_pad": 30.44,
+      "overlap_mm2": 0.0
+     },
+     "Lid screw column 224.6 deg (boss d6.0 [EST])": {
+      "gap_to_pad": 12.89,
+      "overlap_mm2": 0.0
+     },
+     "Lid screw column 314.6 deg (boss d6.0 [EST])": {
+      "gap_to_pad": 7.52,
+      "overlap_mm2": 0.0
+     },
+     "Lid screw column 57.0 deg (boss d6.0 [EST])": {
+      "gap_to_pad": 11.88,
+      "overlap_mm2": 0.0
+     },
+     "Lid boss H1 d5.8": {
+      "gap_to_pad": 10.36,
+      "overlap_mm2": 0.0
+     },
+     "Lid boss H2 d5.8": {
+      "gap_to_pad": 17.26,
+      "overlap_mm2": 0.0
+     },
+     "Lid boss H3 d5.8": {
+      "gap_to_pad": 12.56,
+      "overlap_mm2": 0.0
+     },
+     "Lid POWER control post": {
+      "gap_to_pad": 6.4,
+      "overlap_mm2": 0.0
+     },
+     "Lid MODE control post": {
+      "gap_to_pad": 20.52,
+      "overlap_mm2": 0.0
+     },
+     "Lid lip ring R32.51..33.71 (z_top -2.90)": {
+      "gap_to_pad": 0.18,
+      "overlap_mm2": 0.0
+     }
+    }
+   },
+   "function": "pack restraint per the design: tape holds Z, fence holds XY; order Lid skin 1.25 -> coil (ferrite toward the pack) -> tape -> pack",
+   "source": "(this study); RF part per",
+   "print": "Lid prints inner face up / shell prints Face side down (base practice); no support needed"
+  },
+  {
+   "name": "Lid keep-out under the brain + deletions",
+   "part": "lid",
+   "type": "delete",
+   "geometry": {
+    "delete_base_features": [
+     "base bosses at 28/109/179/332 deg (R30.95 d6.5 to Z 4.0) - replaced by H1..H3",
+     "button cradle / platform at 194.5 deg (R27.23..33.71, z_top 3.41) - replaced by the MODE block + post",
+     "USB tongue at 150 deg (wing z_top 1.48, upper z_top 3.73) - replaced by the USB Lid shelf",
+     "any remaining XIAO pad / wall remnants",
+     "hook columns / tail block stay (drawer mechanism, already >= 0.30 from the brain outline)"
+    ],
+    "keep_out": {
+     "rule": "inside the brain outline + 0.30, Lid material top <= 2.33 - h_bottom_part - 0.05 solder - 0.10 clearance - 0.10 print; bare board: <= 2.13; except the three station bosses (top 2.33 = datum) and the USB Lid shelf under the brain tab (top 2.33 - 0.10)",
+     "per_part_max_lid_top_Z": {
+      "U1": -1.27,
+      "U2": 0.33,
+      "Q6": 0.83,
+      "C5": 0.63,
+      "C4": 0.63,
+      "Q1": 0.83,
+      "J5": 0.58
+     }
+    },
+    "usb_lid_shelf_dt": "box(-6.8, 32.6, 6.8, 38.0) minus R(33.56 - 0.5): top Z 2.23 under the brain USB tab [study / ]",
+    "cad_input": "the study PCB interference: BRAIN vs Back Lid 216.17 mm3 (slab 150.01, J5 23.63, U2 21.13, Q6 11.84 ...) was against base Lid features; re-run with the repack v03 poses after these deletions"
+   },
+   "function": "frees the brain envelope; no Lid material touches the brain except the 3 bosses and the USB shelf",
+   "source": "this study + CAD report the study",
+   "print": "Lid prints inner face up / shell prints Face side down (base practice); no support needed"
+  }
+ ]
+}

@@ -1,0 +1,15 @@
+{
+  "schema_id": "echoes.pcb.cpl_rotations",
+  "schema_version": "1.0.0",
+  "convention": "CPL Rotation = (KiCad footprint rotation + rotation_offset_deg) mod 360, CCW positive (check your fab's CPL convention; this table assumes positive = counter clockwise); bottom side uses rotation_offset_bottom_deg when given. Mid X/Y shift by offset_xy_mm rotated by the KiCad rotation. Only VERIFIED entries apply; everything else is NOT_VERIFIED and blocks G6. Seeded with no VERIFIED entries: the four rows are the capability demo's parts under their EXAMPLE supplier numbers; no fab assembly preview or vendor orientation image has been captured, so no correction can be cited. Key your own rows by your supplier's numbers.",
+  "entries": [
+    {"supplier_pn": "EXAMPLE-C-10UF-0805", "footprint": "C_0805_2012Metric", "status": "NOT_VERIFIED", "rotation_offset_deg": null, "offset_xy_mm": null,
+     "evidence": {"source": null, "source_sha256": null, "verified_at": null, "verified_by": null, "note": "S0 demo part; needs a fab preview capture"}},
+    {"supplier_pn": "EXAMPLE-LED-RED-0603", "footprint": "LED_0603_1608Metric", "status": "NOT_VERIFIED", "rotation_offset_deg": null, "offset_xy_mm": null,
+     "evidence": {"source": null, "source_sha256": null, "verified_at": null, "verified_by": null, "note": "S0 demo part; polarised, needs a fab preview capture"}},
+    {"supplier_pn": "EXAMPLE-R-5K1-0603", "footprint": "R_0603_1608Metric", "status": "NOT_VERIFIED", "rotation_offset_deg": null, "offset_xy_mm": null,
+     "evidence": {"source": null, "source_sha256": null, "verified_at": null, "verified_by": null, "note": "S0 demo part"}},
+    {"supplier_pn": "EXAMPLE-USBC-6P", "footprint": "USB_C_Receptacle_GCT_USB4125-xx-x_6P_TopMnt_Horizontal", "status": "NOT_VERIFIED", "rotation_offset_deg": null, "offset_xy_mm": null,
+     "evidence": {"source": null, "source_sha256": null, "verified_at": null, "verified_by": null, "note": "S0 demo part; connectors commonly need an offset, capture before use"}}
+  ]
+}

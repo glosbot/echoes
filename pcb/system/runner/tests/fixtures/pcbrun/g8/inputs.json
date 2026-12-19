@@ -1,0 +1,25 @@
+{
+ "gate": "G8",
+ "design": "ExampleBoardPCB",
+ "missing_inputs": [],
+ "missing_checker": [],
+ "checker_version": "g8 0.4.0",
+ "optional_absent": [
+  "pcb/ExampleBoardPCB/04_checks/g8_waivers.json"
+ ],
+ "inputs": [
+  {
+   "path": "pcb/ExampleBoardPCB/00_intent/cad_link.md",
+   "sha256": "15e21f91e69a13860789b791b2b5dee02d1848ea3ccb27ba327c5a34bae6cd06"
+  },
+  {
+   "path": "pcb/ExampleBoardPCB/00_intent/circuit_spec_r5.md",
+   "sha256": "edbb214bfffd8544df74ca630ecaedbb4ae55b6efa1909c6058e837b1b382acb"
+  },
+  {
+   "path": "pcb/ExampleBoardPCB/00_intent/circuit_spec_r6.md",
+   "sha256": "dea301903a109dc8e1e235733c6142093dd8c740647abce021ea778a76757f93"
+  }
+ ],
+ "_fixture_note": "trimmed copy of the real G8 inputs.json"
+}

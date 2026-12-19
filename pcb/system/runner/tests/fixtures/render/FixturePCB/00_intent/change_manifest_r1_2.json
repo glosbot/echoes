@@ -1,0 +1,11 @@
+{
+ "schema": "echoes.pcb.change_manifest/1",
+ "design": "FixturePCB",
+ "revision": "r1.2",
+ "base": {"preview": "reports/previews/20250101_rg_schematic_r1_1"},
+ "decisions": [
+  {"id": "D1", "status": "resolved", "by": "fixture", "text": "resolved fixture decision"},
+  {"id": "D2", "status": "open", "by": "fixture owner", "text": "open fixture decision"},
+  {"id": "D3", "status": "deferred", "by": "fixture", "text": "deferred fixture decision"}
+ ]
+}

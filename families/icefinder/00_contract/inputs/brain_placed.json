@@ -1,0 +1,10139 @@
+{
+ "evidence_class": "KiCad placement of the board revision netlist ( read-back: poses, pads and courtyards from pcbnew); heights = part data (repack v03 table / datasheet class), not a measured or Fusion fit check",
+ "date": "",
+ "revision": "board revision",
+ "frame": "drawer frame (d along 60 deg, t along 150 deg) seen from the Face = brain top view; x = 0.5 d - 0.8660254 t, y = 0.8660254 d + 0.5 t; bottom-side footprints are mirrored in d before rotation (as study); rotation_deg_dt_frame CCW in (d, t); board mm (KiCad, the routed board in 03_layout = limits transforms.kicad): x_k = x + 100, y_k = 100 - y, rot_k = rot_dt + 60 (top) / rot_dt + 180 + 60 after Flip(LEFT_RIGHT) (bottom); builds the board in the drawer frame (x_k = d + 100, y_k = 100 - t) and turns it +60 deg",
+ "z": {
+  "brain_top": 3.93,
+  "brain_bottom": 2.33,
+  "light_board_underside": 7.93,
+  "lid_inner_face": -4.1,
+  "board_thickness": 1.6
+ },
+ "outline_dt_source": {
+  "path": "brain_outline.json",
+  "sha256": "77ea3a197397878c923e05b118e7b03b9d048b0fbc960363accfc026ccb1f969"
+ },
+ "deviations_vs_repack_v03": [
+  {
+   "ref": "C1",
+   "repack_v03": {
+    "ref": "C1",
+    "d": 12.5,
+    "t": 29.47,
+    "rot": 90,
+    "side": "bottom"
+   },
+   "placed": {
+    "d": 14.3,
+    "t": 27.55,
+    "rot": 180.0,
+    "side": "bottom"
+   },
+   "why": "| board revision routing completion : (12.5, 29.47, 90) -> (14.3, 27.55, 180): EN RC cap moved off the C2 / R3 column so the scripted 0.5 mm 3V3 bottom trunk can reach R3 / C2 / C3 / U1 pin 2; CHIP_EN pad faces R3 pin 2"
+  },
+  {
+   "ref": "C7",
+   "repack_v03": {
+    "ref": "C7",
+    "d": 13.237,
+    "t": 24.15,
+    "rot": 90,
+    "side": "top"
+   },
+   "placed": {
+    "d": 17.05,
+    "t": 26.42,
+    "rot": 270.0,
+    "side": "top"
+   },
+   "why": "pulled to U3 VOUT (mechanical report: C7 within ~2 mm of U3) | board revision routing completion : (17.05, 26.6, 90) -> (17.05, 26.42, 270): G4 overhang nudge (0.18 mm toward the board centre) + turned 180 deg so the 3V3 pad faces U3 VOUT (direct 0.5 mm F.Cu link)"
+  },
+  {
+   "ref": "C8",
+   "repack_v03": {
+    "ref": "C8",
+    "d": -11.4,
+    "t": 28.84,
+    "rot": 90,
+    "side": "bottom"
+   },
+   "placed": {
+    "d": -9.6,
+    "t": 30.8,
+    "rot": 0.0,
+    "side": "top"
+   },
+   "why": "moved bottom -> top"
+  },
+  {
+   "ref": "C12",
+   "repack_v03": null,
+   "placed": {
+    "d": 24.5,
+    "t": 21.0,
+    "rot": 0.0,
+    "side": "top"
+   },
+   "why": "DNP compass fallback 100 nF at U6 VDD"
+  },
+  {
+   "ref": "C13",
+   "repack_v03": null,
+   "placed": {
+    "d": 26.36,
+    "t": 18.86,
+    "rot": 90.0,
+    "side": "top"
+   },
+   "why": "DNP compass fallback 220 nF at U6 C1 | board revision routing completion : (26.5, 19.0, 90) -> (26.36, 18.86, 90): G4 overhang nudge 0.198 mm inward (DNP part)"
+  },
+  {
+   "ref": "C22",
+   "repack_v03": {
+    "ref": "C22",
+    "d": -25.9,
+    "t": 15.7,
+    "rot": 0,
+    "side": "bottom"
+   },
+   "placed": {
+    "d": -26.55,
+    "t": 18.3,
+    "rot": 90.0,
+    "side": "bottom"
+   },
+   "why": "board revision routing completion : (-25.9, 15.7, 0) -> (-26.55, 18.3, 90): moved beside R9 (same orientation, VBAT / PWR_GATE pads side by side) to free the bottom corridor below Q1 for the scripted VSYS exit"
+  },
+  {
+   "ref": "C24",
+   "repack_v03": {
+    "ref": "RSV_Q5c",
+    "d": -24.7,
+    "t": 16.7,
+    "rot": 0,
+    "side": "top"
+   },
+   "placed": {
+    "d": 4.0,
+    "t": 13.1,
+    "rot": 90.0,
+    "side": "top"
+   },
+   "why": "RSV_Q5c pose -> rail-ready filter, next to R27"
+  },
+  {
+   "ref": "C25",
+   "repack_v03": null,
+   "placed": {
+    "d": -22.3,
+    "t": 22.55,
+    "rot": 0.0,
+    "side": "bottom"
+   },
+   "why": "new r10: NFC series C0G 560 pF in LA (U8 LA -> J5 pin 1)"
+  },
+  {
+   "ref": "C26",
+   "repack_v03": null,
+   "placed": {
+    "d": -20.2,
+    "t": 22.55,
+    "rot": 0.0,
+    "side": "bottom"
+   },
+   "why": "new r10: NFC series C0G 560 pF in LB (U8 LB -> J5 pin 2)"
+  },
+  {
+   "ref": "D1",
+   "repack_v03": {
+    "ref": "D1",
+    "d": 3.0,
+    "t": 27.6,
+    "rot": 0,
+    "side": "top"
+   },
+   "placed": {
+    "d": 8.8,
+    "t": 30.3,
+    "rot": 0.0,
+    "side": "top"
+   },
+   "why": "moved (U9 took its spot)"
+  },
+  {
+   "ref": "J2",
+   "repack_v03": {
+    "ref": "J2",
+    "d": -19.2,
+    "t": 20.0,
+    "rot": 90,
+    "side": "top"
+   },
+   "placed": {
+    "d": -19.3,
+    "t": 19.25,
+    "rot": 90.0,
+    "side": "top"
+   },
+   "why": "MOVED design decision [D] ): inward so the courtyard outer radius from the pendant centre is <= 32.30 (>= 0.30 to the MODE back-stop post at R 32.60); lead exit still toward -d (tail)"
+  },
+  {
+   "ref": "Q4",
+   "repack_v03": {
+    "ref": "Q4",
+    "d": -19.3,
+    "t": 13.3,
+    "rot": 90,
+    "side": "top"
+   },
+   "placed": {
+    "d": -2.0,
+    "t": 13.2,
+    "rot": 0.0,
+    "side": "top"
+   },
+   "why": "moved from the -d wing: charge-inhibit FET near U1 pin 19, outside the light GNSS cluster (allowed 0.98 < 1.25)"
+  },
+  {
+   "ref": "Q7",
+   "repack_v03": {
+    "ref": "RSV_Q5a",
+    "d": -24.7,
+    "t": 19.1,
+    "rot": 90,
+    "side": "top"
+   },
+   "placed": {
+    "d": -24.7,
+    "t": 19.1,
+    "rot": 90.0,
+    "side": "top"
+   },
+   "why": ""
+  },
+  {
+   "ref": "R6",
+   "repack_v03": {
+    "ref": "R6",
+    "d": 3.0,
+    "t": 26.1,
+    "rot": 0,
+    "side": "top"
+   },
+   "placed": {
+    "d": 8.8,
+    "t": 28.6,
+    "rot": 0.0,
+    "side": "top"
+   },
+   "why": "moved with D1"
+  },
+  {
+   "ref": "R8",
+   "repack_v03": {
+    "ref": "R8",
+    "d": -20.4,
+    "t": 15.2,
+    "rot": 90,
+    "side": "top"
+   },
+   "placed": {
+    "d": 5.2,
+    "t": 13.1,
+    "rot": 90.0,
+    "side": "top"
+   },
+   "why": "moved: CHG_INHIBIT pull-down at Q4"
+  },
+  {
+   "ref": "R10",
+   "repack_v03": {
+    "ref": "R10",
+    "d": -10.4,
+    "t": 28.84,
+    "rot": 90,
+    "side": "bottom"
+   },
+   "placed": {
+    "d": -9.6,
+    "t": 28.6,
+    "rot": 0.0,
+    "side": "top"
+   },
+   "why": "moved bottom -> top above U1 pin 39 (SW2 took the bottom spot)"
+  },
+  {
+   "ref": "R11",
+   "repack_v03": {
+    "ref": "R11",
+    "d": -10.9,
+    "t": 30.24,
+    "rot": 0,
+    "side": "bottom"
+   },
+   "placed": {
+    "d": -9.6,
+    "t": 29.7,
+    "rot": 0.0,
+    "side": "top"
+   },
+   "why": "moved bottom -> top"
+  },
+  {
+   "ref": "R14",
+   "repack_v03": {
+    "ref": "R14",
+    "d": -9.2,
+    "t": 18.6,
+    "rot": 90,
+    "side": "top"
+   },
+   "placed": {
+    "d": 8.2,
+    "t": 23.9,
+    "rot": 90.0,
+    "side": "top"
+   },
+   "why": "moved: LED_DATA 33 R beside U1 pin 6"
+  },
+  {
+   "ref": "R19",
+   "repack_v03": {
+    "ref": "R19",
+    "d": 6.0,
+    "t": 26.5,
+    "rot": 0,
+    "side": "top"
+   },
+   "placed": {
+    "d": 0.0,
+    "t": 18.0,
+    "rot": 90.0,
+    "side": "top"
+   },
+   "why": "moved (U9 took its spot): I2C SDA pull-up beside J4"
+  },
+  {
+   "ref": "R20",
+   "repack_v03": {
+    "ref": "R20",
+    "d": 6.0,
+    "t": 25.5,
+    "rot": 0,
+    "side": "top"
+   },
+   "placed": {
+    "d": 1.2,
+    "t": 18.0,
+    "rot": 90.0,
+    "side": "top"
+   },
+   "why": "moved with R19: I2C SCL pull-up"
+  },
+  {
+   "ref": "R26",
+   "repack_v03": {
+    "ref": "R26",
+    "d": -20.6,
+    "t": 24.0,
+    "rot": 0,
+    "side": "top"
+   },
+   "placed": {
+    "d": 1.6,
+    "t": 13.1,
+    "rot": 90.0,
+    "side": "top"
+   },
+   "why": "moved: rail-ready divider top over U1 pin 17 (brief: near U1 pin 17)"
+  },
+  {
+   "ref": "R27",
+   "repack_v03": {
+    "ref": "RSV_Q5b",
+    "d": -23.6,
+    "t": 21.0,
+    "rot": 90,
+    "side": "top"
+   },
+   "placed": {
+    "d": 2.8,
+    "t": 13.1,
+    "rot": 90.0,
+    "side": "top"
+   },
+   "why": "RSV_Q5b pose -> rail-ready divider bottom, next to R26"
+  },
+  {
+   "ref": "R28",
+   "repack_v03": {
+    "ref": "RSV_Q5d",
+    "d": -26.9,
+    "t": 18.0,
+    "rot": 90,
+    "side": "top"
+   },
+   "placed": {
+    "d": 8.2,
+    "t": 18.7,
+    "rot": 90.0,
+    "side": "top"
+   },
+   "why": "RSV_Q5d pose -> GNSS_RX 1 k limiter beside U1 pin 10"
+  },
+  {
+   "ref": "R29",
+   "repack_v03": {
+    "ref": "RSV_RAIL2",
+    "d": -0.1,
+    "t": 25.5,
+    "rot": 90,
+    "side": "top"
+   },
+   "placed": {
+    "d": 8.2,
+    "t": 26.2,
+    "rot": 90.0,
+    "side": "top"
+   },
+   "why": "RSV_RAIL2 pose -> MIC_CLK 330 R beside U1 pin 4"
+  },
+  {
+   "ref": "SW2",
+   "repack_v03": {
+    "ref": "SW2",
+    "d": 24.5,
+    "t": 17.9,
+    "rot": 0,
+    "side": "top"
+   },
+   "placed": {
+    "d": -13.0,
+    "t": 27.4,
+    "rot": 0.0,
+    "side": "bottom"
+   },
+   "why": "MOVED top -> bottom (brief: BOOT pressable from the Lid side); left of U1, above H2"
+  },
+  {
+   "ref": "SW3",
+   "repack_v03": {
+    "ref": "SW3",
+    "d": 7.2,
+    "t": 13.7,
+    "rot": 0,
+    "side": "top"
+   },
+   "placed": {
+    "d": 24.2,
+    "t": 18.6,
+    "rot": 90.0,
+    "side": "bottom"
+   },
+   "why": "MOVED top -> bottom (brief: RESET pressable from the Lid side); right wing under the DNP compass"
+  },
+  {
+   "ref": "TP9",
+   "repack_v03": null,
+   "placed": {
+    "d": 8.5,
+    "t": 21.5,
+    "rot": 0.0,
+    "side": "top"
+   },
+   "why": "new r10: PWR_GATE_SVC probe 2.0 mm centre-centre from TP8 GND (service ON = short to GND)"
+  },
+  {
+   "ref": "TP10",
+   "repack_v03": null,
+   "placed": {
+    "d": -7.5,
+    "t": 27.55,
+    "rot": 0.0,
+    "side": "top"
+   },
+   "why": "new r10: VLED out probe. second [D]: moved from (-9.05, 25.3) off J4's north exit onto the VLED 0.8 F.Cu segment at (-7.5, 27.55) above J4's courtyard (top side, Lid-reachable); courtyard t 26.50..28.60 clears J4 (t <= 26.44) and R10 (d <= -8.62)"
+  },
+  {
+   "ref": "U6",
+   "repack_v03": null,
+   "placed": {
+    "d": 24.5,
+    "t": 19.0,
+    "rot": 0.0,
+    "side": "top"
+   },
+   "why": "DNP compass fallback (study-4 spot taken by U3 / C7 in v03): right wing, far from Q1 / Q5 / U10 / J2"
+  },
+  {
+   "ref": "U9",
+   "repack_v03": {
+    "ref": "U9",
+    "d": -8.8,
+    "t": 29.6,
+    "rot": 0,
+    "side": "top"
+   },
+   "placed": {
+    "d": 12.3,
+    "t": 18.6,
+    "rot": 90.0,
+    "side": "top"
+   },
+   "why": "moved from (-8.8, 29.6): the USB pins 13 / 14 sit on the module's +d edge; outside the light GNSS cluster (allowed 0.98 < 1.45) and the WROOM +d escape corridor; under the provisional bank C183 / C184 (option-1) spots | board revision routing completion : (13.7, 21.6, 90) -> (12.3, 18.6, 90): re-placed between J1 and U1 in the +d corridor so USB_DP / USB_DN run through it as a coupled F.Cu pair (pins 6->1 and 4->3 flow-through); courtyard d >= 10.61 stays east of the binding light GNSS cluster height zone (d <= 10.55; a first try at (11.25, 22.8) violated it); under the provisional bank C183 spot (advisory only, as before)"
+  }
+ ],
+ "checks": {
+  "top_height_violations": [],
+  "advisory_conflicts_with_provisional_bank": [
+   "C7 h 1.45 > 1.38 under bank C184 (DNP) (provisional, advisory) (1.55 mm2)",
+   "U9 h 1.45 > 1.38 under bank C183 (provisional, advisory) (11.49 mm2)"
+  ],
+  "J2_courtyard_max_radius_mm": 32.203,
+  "J2_radius_limit_mm": 32.3,
+  "J2_radius_pass": true
+ },
+ "parts": [
+  {
+   "ref": "C1",
+   "footprint": "Capacitor_SMD:C_0402_1005Metric",
+   "side": "bottom",
+   "d": 14.3,
+   "t": 27.55,
+   "x": -16.709,
+   "y": 26.1592,
+   "board_mm": {
+    "x_k": 83.291,
+    "y_k": 73.8408,
+    "rot_k": 60.0,
+    "layer": "B.Cu",
+    "placed_drawer_frame_board": {
+     "x_k": 114.3,
+     "y_k": 72.45,
+     "rot_k": 0.0
+    }
+   },
+   "rotation_deg_dt_frame": 180.0,
+   "rotation_deg_xy_frame": 240.0,
+   "height_mm": 0.55,
+   "z_range": [
+    1.78,
+    2.33
+   ],
+   "courtyard_dt": [
+    [
+     15.205,
+     28.005
+    ],
+    [
+     15.205,
+     27.095
+    ],
+    [
+     13.395,
+     27.095
+    ],
+    [
+     13.395,
+     28.005
+    ]
+   ],
+   "courtyard_xy": [
+    [
+     -16.6505,
+     27.1704
+    ],
+    [
+     -15.8625,
+     26.7154
+    ],
+    [
+     -16.7675,
+     25.1479
+    ],
+    [
+     -17.5555,
+     25.6029
+    ]
+   ],
+   "courtyard_area_mm2": 1.647,
+   "dnp": false,
+   "board_only": false,
+   "note": "| board revision routing completion : (12.5, 29.47, 90) -> (14.3, 27.55, 180): EN RC cap moved off the C2 / R3 column so the scripted 0.5 mm 3V3 bottom trunk can reach R3 / C2 / C3 / U1 pin 2; CHIP_EN pad faces R3 pin 2",
+   "repack_v03_pose": {
+    "ref": "C1",
+    "d": 12.5,
+    "t": 29.47,
+    "rot": 90,
+    "side": "bottom"
+   }
+  },
+  {
+   "ref": "C2",
+   "footprint": "Capacitor_SMD:C_0603_1608Metric",
+   "side": "bottom",
+   "d": 11.3,
+   "t": 28.84,
+   "x": -19.3262,
+   "y": 24.2061,
+   "board_mm": {
+    "x_k": 80.6738,
+    "y_k": 75.7939,
+    "rot_k": 330.0,
+    "layer": "B.Cu",
+    "placed_drawer_frame_board": {
+     "x_k": 111.3,
+     "y_k": 71.16,
+     "rot_k": 270.0
+    }
+   },
+   "rotation_deg_dt_frame": 90.0,
+   "rotation_deg_xy_frame": 150.0,
+   "height_mm": 0.9,
+   "z_range": [
+    1.43,
+    2.33
+   ],
+   "courtyard_dt": [
+    [
+     12.025,
+     30.315
+    ],
+    [
+     12.025,
+     27.365
+    ],
+    [
+     10.575,
+     27.365
+    ],
+    [
+     10.575,
+     30.315
+    ]
+   ],
+   "courtyard_xy": [
+    [
+     -20.2411,
+     25.5715
+    ],
+    [
+     -17.6863,
+     24.0965
+    ],
+    [
+     -18.4113,
+     22.8407
+    ],
+    [
+     -20.9661,
+     24.3157
+    ]
+   ],
+   "courtyard_area_mm2": 4.278,
+   "dnp": false,
+   "board_only": false,
+   "note": "",
+   "repack_v03_pose": {
+    "ref": "C2",
+    "d": 11.3,
+    "t": 28.84,
+    "rot": 90,
+    "side": "bottom"
+   }
+  },
+  {
+   "ref": "C3",
+   "footprint": "Capacitor_SMD:C_0402_1005Metric",
+   "side": "bottom",
+   "d": 10.1,
+   "t": 28.84,
+   "x": -19.9262,
+   "y": 23.1669,
+   "board_mm": {
+    "x_k": 80.0738,
+    "y_k": 76.8331,
+    "rot_k": 330.0,
+    "layer": "B.Cu",
+    "placed_drawer_frame_board": {
+     "x_k": 110.1,
+     "y_k": 71.16,
+     "rot_k": 270.0
+    }
+   },
+   "rotation_deg_dt_frame": 90.0,
+   "rotation_deg_xy_frame": 150.0,
+   "height_mm": 0.55,
+   "z_range": [
+    1.78,
+    2.33
+   ],
+   "courtyard_dt": [
+    [
+     10.555,
+     29.745
+    ],
+    [
+     10.555,
+     27.935
+    ],
+    [
+     9.645,
+     27.935
+    ],
+    [
+     9.645,
+     29.745
+    ]
+   ],
+   "courtyard_xy": [
+    [
+     -20.4824,
+     24.0134
+    ],
+    [
+     -18.9149,
+     23.1084
+    ],
+    [
+     -19.3699,
+     22.3203
+    ],
+    [
+     -20.9374,
+     23.2253
+    ]
+   ],
+   "courtyard_area_mm2": 1.647,
+   "dnp": false,
+   "board_only": false,
+   "note": "",
+   "repack_v03_pose": {
+    "ref": "C3",
+    "d": 10.1,
+    "t": 28.84,
+    "rot": 90,
+    "side": "bottom"
+   }
+  },
+  {
+   "ref": "C4",
+   "footprint": "Capacitor_SMD:C_0805_2012Metric",
+   "side": "bottom",
+   "d": 21.275,
+   "t": 21.345,
+   "x": -7.8478,
+   "y": 29.0972,
+   "board_mm": {
+    "x_k": 92.1522,
+    "y_k": 70.9028,
+    "rot_k": 330.0,
+    "layer": "B.Cu",
+    "placed_drawer_frame_board": {
+     "x_k": 121.275,
+     "y_k": 78.655,
+     "rot_k": 270.0
+    }
+   },
+   "rotation_deg_dt_frame": 90.0,
+   "rotation_deg_xy_frame": 150.0,
+   "height_mm": 1.45,
+   "z_range": [
+    0.88,
+    2.33
+   ],
+   "courtyard_dt": [
+    [
+     22.25,
+     23.04
+    ],
+    [
+     22.25,
+     19.65
+    ],
+    [
+     20.3,
+     19.65
+    ],
+    [
+     20.3,
+     23.04
+    ]
+   ],
+   "courtyard_xy": [
+    [
+     -8.8282,
+     30.7891
+    ],
+    [
+     -5.8924,
+     29.0941
+    ],
+    [
+     -6.8674,
+     27.4053
+    ],
+    [
+     -9.8032,
+     29.1003
+    ]
+   ],
+   "courtyard_area_mm2": 6.611,
+   "dnp": false,
+   "board_only": false,
+   "note": "",
+   "repack_v03_pose": {
+    "ref": "C4",
+    "d": 21.275,
+    "t": 21.345,
+    "rot": 90,
+    "side": "bottom"
+   }
+  },
+  {
+   "ref": "C5",
+   "footprint": "Capacitor_SMD:C_0805_2012Metric",
+   "side": "bottom",
+   "d": 13.225,
+   "t": 19.045,
+   "x": -9.881,
+   "y": 20.9757,
+   "board_mm": {
+    "x_k": 90.119,
+    "y_k": 79.0243,
+    "rot_k": 330.0,
+    "layer": "B.Cu",
+    "placed_drawer_frame_board": {
+     "x_k": 113.225,
+     "y_k": 80.955,
+     "rot_k": 270.0
+    }
+   },
+   "rotation_deg_dt_frame": 90.0,
+   "rotation_deg_xy_frame": 150.0,
+   "height_mm": 1.45,
+   "z_range": [
+    0.88,
+    2.33
+   ],
+   "courtyard_dt": [
+    [
+     14.2,
+     20.74
+    ],
+    [
+     14.2,
+     17.35
+    ],
+    [
+     12.25,
+     17.35
+    ],
+    [
+     12.25,
+     20.74
+    ]
+   ],
+   "courtyard_xy": [
+    [
+     -10.8614,
+     22.6676
+    ],
+    [
+     -7.9255,
+     20.9726
+    ],
+    [
+     -8.9005,
+     19.2838
+    ],
+    [
+     -11.8364,
+     20.9788
+    ]
+   ],
+   "courtyard_area_mm2": 6.611,
+   "dnp": false,
+   "board_only": false,
+   "note": "",
+   "repack_v03_pose": {
+    "ref": "C5",
+    "d": 13.225,
+    "t": 19.045,
+    "rot": 90,
+    "side": "bottom"
+   }
+  },
+  {
+   "ref": "C6",
+   "footprint": "Capacitor_SMD:C_0402_1005Metric",
+   "side": "top",
+   "d": 12.763,
+   "t": 29.85,
+   "x": -19.4694,
+   "y": 25.9781,
+   "board_mm": {
+    "x_k": 80.5306,
+    "y_k": 74.0219,
+    "rot_k": 60.0,
+    "layer": "F.Cu",
+    "placed_drawer_frame_board": {
+     "x_k": 112.763,
+     "y_k": 70.15,
+     "rot_k": 0.0
+    }
+   },
+   "rotation_deg_dt_frame": 0.0,
+   "rotation_deg_xy_frame": 60.0,
+   "height_mm": 0.55,
+   "z_range": [
+    3.93,
+    4.48
+   ],
+   "courtyard_dt": [
+    [
+     13.668,
+     30.305
+    ],
+    [
+     13.668,
+     29.395
+    ],
+    [
+     11.858,
+     29.395
+    ],
+    [
+     11.858,
+     30.305
+    ]
+   ],
+   "courtyard_xy": [
+    [
+     -19.4109,
+     26.9893
+    ],
+    [
+     -18.6228,
+     26.5343
+    ],
+    [
+     -19.5278,
+     24.9668
+    ],
+    [
+     -20.3159,
+     25.4218
+    ]
+   ],
+   "courtyard_area_mm2": 1.647,
+   "dnp": false,
+   "board_only": false,
+   "note": "",
+   "repack_v03_pose": {
+    "ref": "C6",
+    "d": 12.763,
+    "t": 29.85,
+    "rot": 0,
+    "side": "top"
+   },
+   "height_check": {
+    "allowed_mm": 3.48,
+    "limiting": "light underside substrate (worst-low 7.68)",
+    "under": [],
+    "pass": true
+   }
+  },
+  {
+   "ref": "C7",
+   "footprint": "Capacitor_SMD:C_0805_2012Metric",
+   "side": "top",
+   "d": 17.05,
+   "t": 26.42,
+   "x": -14.3554,
+   "y": 27.9757,
+   "board_mm": {
+    "x_k": 85.6446,
+    "y_k": 72.0243,
+    "rot_k": 330.0,
+    "layer": "F.Cu",
+    "placed_drawer_frame_board": {
+     "x_k": 117.05,
+     "y_k": 73.58,
+     "rot_k": 270.0
+    }
+   },
+   "rotation_deg_dt_frame": 270.0,
+   "rotation_deg_xy_frame": 330.0,
+   "height_mm": 1.45,
+   "z_range": [
+    3.93,
+    5.38
+   ],
+   "courtyard_dt": [
+    [
+     18.025,
+     28.115
+    ],
+    [
+     18.025,
+     24.725
+    ],
+    [
+     16.075,
+     24.725
+    ],
+    [
+     16.075,
+     28.115
+    ]
+   ],
+   "courtyard_xy": [
+    [
+     -15.3358,
+     29.6676
+    ],
+    [
+     -12.4,
+     27.9726
+    ],
+    [
+     -13.375,
+     26.2839
+    ],
+    [
+     -16.3108,
+     27.9789
+    ]
+   ],
+   "courtyard_area_mm2": 6.611,
+   "dnp": false,
+   "board_only": false,
+   "note": "pulled to U3 VOUT (mechanical report: C7 within ~2 mm of U3) | board revision routing completion : (17.05, 26.6, 90) -> (17.05, 26.42, 270): G4 overhang nudge (0.18 mm toward the board centre) + turned 180 deg so the 3V3 pad faces U3 VOUT (direct 0.5 mm F.Cu link)",
+   "repack_v03_pose": {
+    "ref": "C7",
+    "d": 13.237,
+    "t": 24.15,
+    "rot": 90,
+    "side": "top"
+   },
+   "height_check": {
+    "allowed_mm": 3.48,
+    "limiting": "light underside substrate (worst-low 7.68)",
+    "under": [
+     {
+      "under": "bank C184 (DNP) (provisional, advisory)",
+      "overlap_mm2": 1.55,
+      "allowed_mm": 1.38
+     }
+    ],
+    "pass": true
+   }
+  },
+  {
+   "ref": "C8",
+   "footprint": "Capacitor_SMD:C_0402_1005Metric",
+   "side": "top",
+   "d": -9.6,
+   "t": 30.8,
+   "x": -31.4736,
+   "y": 7.0862,
+   "board_mm": {
+    "x_k": 68.5264,
+    "y_k": 92.9138,
+    "rot_k": 60.0,
+    "layer": "F.Cu",
+    "placed_drawer_frame_board": {
+     "x_k": 90.4,
+     "y_k": 69.2,
+     "rot_k": 0.0
+    }
+   },
+   "rotation_deg_dt_frame": 0.0,
+   "rotation_deg_xy_frame": 60.0,
+   "height_mm": 0.55,
+   "z_range": [
+    3.93,
+    4.48
+   ],
+   "courtyard_dt": [
+    [
+     -8.695,
+     31.255
+    ],
+    [
+     -8.695,
+     30.345
+    ],
+    [
+     -10.505,
+     30.345
+    ],
+    [
+     -10.505,
+     31.255
+    ]
+   ],
+   "courtyard_xy": [
+    [
+     -31.4151,
+     8.0974
+    ],
+    [
+     -30.627,
+     7.6424
+    ],
+    [
+     -31.532,
+     6.0749
+    ],
+    [
+     -32.3201,
+     6.5299
+    ]
+   ],
+   "courtyard_area_mm2": 1.647,
+   "dnp": false,
+   "board_only": false,
+   "note": "moved bottom -> top",
+   "repack_v03_pose": {
+    "ref": "C8",
+    "d": -11.4,
+    "t": 28.84,
+    "rot": 90,
+    "side": "bottom"
+   },
+   "height_check": {
+    "allowed_mm": 3.48,
+    "limiting": "light underside substrate (worst-low 7.68)",
+    "under": [],
+    "pass": true
+   }
+  },
+  {
+   "ref": "C12",
+   "footprint": "Capacitor_SMD:C_0402_1005Metric",
+   "side": "top",
+   "d": 24.5,
+   "t": 21.0,
+   "x": -5.9365,
+   "y": 31.7176,
+   "board_mm": {
+    "x_k": 94.0635,
+    "y_k": 68.2824,
+    "rot_k": 60.0,
+    "layer": "F.Cu",
+    "placed_drawer_frame_board": {
+     "x_k": 124.5,
+     "y_k": 79.0,
+     "rot_k": 0.0
+    }
+   },
+   "rotation_deg_dt_frame": 0.0,
+   "rotation_deg_xy_frame": 60.0,
+   "height_mm": 0.55,
+   "z_range": [
+    3.93,
+    4.48
+   ],
+   "courtyard_dt": [
+    [
+     25.405,
+     21.455
+    ],
+    [
+     25.405,
+     20.545
+    ],
+    [
+     23.595,
+     20.545
+    ],
+    [
+     23.595,
+     21.455
+    ]
+   ],
+   "courtyard_xy": [
+    [
+     -5.8781,
+     32.7289
+    ],
+    [
+     -5.09,
+     32.2739
+    ],
+    [
+     -5.995,
+     30.7064
+    ],
+    [
+     -6.7831,
+     31.1614
+    ]
+   ],
+   "courtyard_area_mm2": 1.647,
+   "dnp": true,
+   "board_only": false,
+   "note": "DNP compass fallback 100 nF at U6 VDD",
+   "repack_v03_pose": null,
+   "height_check": {
+    "allowed_mm": 3.48,
+    "limiting": "light underside substrate (worst-low 7.68)",
+    "under": [],
+    "pass": true
+   }
+  },
+  {
+   "ref": "C13",
+   "footprint": "Capacitor_SMD:C_0402_1005Metric",
+   "side": "top",
+   "d": 26.36,
+   "t": 18.86,
+   "x": -3.1532,
+   "y": 32.2584,
+   "board_mm": {
+    "x_k": 96.8468,
+    "y_k": 67.7416,
+    "rot_k": 150.0,
+    "layer": "F.Cu",
+    "placed_drawer_frame_board": {
+     "x_k": 126.36,
+     "y_k": 81.14,
+     "rot_k": 90.0
+    }
+   },
+   "rotation_deg_dt_frame": 90.0,
+   "rotation_deg_xy_frame": 150.0,
+   "height_mm": 0.55,
+   "z_range": [
+    3.93,
+    4.48
+   ],
+   "courtyard_dt": [
+    [
+     26.815,
+     19.765
+    ],
+    [
+     26.815,
+     17.955
+    ],
+    [
+     25.905,
+     17.955
+    ],
+    [
+     25.905,
+     19.765
+    ]
+   ],
+   "courtyard_xy": [
+    [
+     -3.7095,
+     33.105
+    ],
+    [
+     -2.142,
+     32.2
+    ],
+    [
+     -2.597,
+     31.4119
+    ],
+    [
+     -4.1645,
+     32.3169
+    ]
+   ],
+   "courtyard_area_mm2": 1.647,
+   "dnp": true,
+   "board_only": false,
+   "note": "DNP compass fallback 220 nF at U6 C1 | board revision routing completion : (26.5, 19.0, 90) -> (26.36, 18.86, 90): G4 overhang nudge 0.198 mm inward (DNP part)",
+   "repack_v03_pose": null,
+   "height_check": {
+    "allowed_mm": 3.48,
+    "limiting": "light underside substrate (worst-low 7.68)",
+    "under": [],
+    "pass": true
+   }
+  },
+  {
+   "ref": "C17",
+   "footprint": "Capacitor_SMD:C_0402_1005Metric",
+   "side": "bottom",
+   "d": -24.3,
+   "t": 19.7,
+   "x": -29.2107,
+   "y": -11.1944,
+   "board_mm": {
+    "x_k": 70.7893,
+    "y_k": 111.1944,
+    "rot_k": 330.0,
+    "layer": "B.Cu",
+    "placed_drawer_frame_board": {
+     "x_k": 75.7,
+     "y_k": 80.3,
+     "rot_k": 270.0
+    }
+   },
+   "rotation_deg_dt_frame": 90.0,
+   "rotation_deg_xy_frame": 150.0,
+   "height_mm": 0.55,
+   "z_range": [
+    1.78,
+    2.33
+   ],
+   "courtyard_dt": [
+    [
+     -23.845,
+     20.605
+    ],
+    [
+     -23.845,
+     18.795
+    ],
+    [
+     -24.755,
+     18.795
+    ],
+    [
+     -24.755,
+     20.605
+    ]
+   ],
+   "courtyard_xy": [
+    [
+     -29.767,
+     -10.3479
+    ],
+    [
+     -28.1994,
+     -11.2529
+    ],
+    [
+     -28.6544,
+     -12.041
+    ],
+    [
+     -30.222,
+     -11.136
+    ]
+   ],
+   "courtyard_area_mm2": 1.647,
+   "dnp": false,
+   "board_only": false,
+   "note": "",
+   "repack_v03_pose": {
+    "ref": "C17",
+    "d": -24.3,
+    "t": 19.7,
+    "rot": 90,
+    "side": "bottom"
+   }
+  },
+  {
+   "ref": "C18",
+   "footprint": "Capacitor_SMD:C_0402_1005Metric",
+   "side": "bottom",
+   "d": -22.3,
+   "t": 21.4,
+   "x": -29.6829,
+   "y": -8.6124,
+   "board_mm": {
+    "x_k": 70.3171,
+    "y_k": 108.6124,
+    "rot_k": 240.0,
+    "layer": "B.Cu",
+    "placed_drawer_frame_board": {
+     "x_k": 77.7,
+     "y_k": 78.6,
+     "rot_k": 180.0
+    }
+   },
+   "rotation_deg_dt_frame": 0.0,
+   "rotation_deg_xy_frame": 60.0,
+   "height_mm": 0.55,
+   "z_range": [
+    1.78,
+    2.33
+   ],
+   "courtyard_dt": [
+    [
+     -21.395,
+     21.855
+    ],
+    [
+     -21.395,
+     20.945
+    ],
+    [
+     -23.205,
+     20.945
+    ],
+    [
+     -23.205,
+     21.855
+    ]
+   ],
+   "courtyard_xy": [
+    [
+     -29.6245,
+     -7.6011
+    ],
+    [
+     -28.8364,
+     -8.0561
+    ],
+    [
+     -29.7414,
+     -9.6236
+    ],
+    [
+     -30.5295,
+     -9.1686
+    ]
+   ],
+   "courtyard_area_mm2": 1.647,
+   "dnp": true,
+   "board_only": false,
+   "note": "",
+   "repack_v03_pose": {
+    "ref": "C18",
+    "d": -22.3,
+    "t": 21.4,
+    "rot": 0,
+    "side": "bottom"
+   }
+  },
+  {
+   "ref": "C22",
+   "footprint": "Capacitor_SMD:C_0402_1005Metric",
+   "side": "bottom",
+   "d": -26.55,
+   "t": 18.3,
+   "x": -29.1233,
+   "y": -13.843,
+   "board_mm": {
+    "x_k": 70.8767,
+    "y_k": 113.843,
+    "rot_k": 330.0,
+    "layer": "B.Cu",
+    "placed_drawer_frame_board": {
+     "x_k": 73.45,
+     "y_k": 81.7,
+     "rot_k": 270.0
+    }
+   },
+   "rotation_deg_dt_frame": 90.0,
+   "rotation_deg_xy_frame": 150.0,
+   "height_mm": 0.55,
+   "z_range": [
+    1.78,
+    2.33
+   ],
+   "courtyard_dt": [
+    [
+     -26.095,
+     19.205
+    ],
+    [
+     -26.095,
+     17.395
+    ],
+    [
+     -27.005,
+     17.395
+    ],
+    [
+     -27.005,
+     19.205
+    ]
+   ],
+   "courtyard_xy": [
+    [
+     -29.6795,
+     -12.9964
+    ],
+    [
+     -28.112,
+     -13.9014
+    ],
+    [
+     -28.567,
+     -14.6895
+    ],
+    [
+     -30.1345,
+     -13.7845
+    ]
+   ],
+   "courtyard_area_mm2": 1.647,
+   "dnp": false,
+   "board_only": false,
+   "note": "board revision routing completion : (-25.9, 15.7, 0) -> (-26.55, 18.3, 90): moved beside R9 (same orientation, VBAT / PWR_GATE pads side by side) to free the bottom corridor below Q1 for the scripted VSYS exit",
+   "repack_v03_pose": {
+    "ref": "C22",
+    "d": -25.9,
+    "t": 15.7,
+    "rot": 0,
+    "side": "bottom"
+   }
+  },
+  {
+   "ref": "C23",
+   "footprint": "Capacitor_SMD:C_0402_1005Metric",
+   "side": "top",
+   "d": -15.8,
+   "t": 27.3,
+   "x": -31.5425,
+   "y": -0.0332,
+   "board_mm": {
+    "x_k": 68.4575,
+    "y_k": 100.0332,
+    "rot_k": 150.0,
+    "layer": "F.Cu",
+    "placed_drawer_frame_board": {
+     "x_k": 84.2,
+     "y_k": 72.7,
+     "rot_k": 90.0
+    }
+   },
+   "rotation_deg_dt_frame": 90.0,
+   "rotation_deg_xy_frame": 150.0,
+   "height_mm": 0.55,
+   "z_range": [
+    3.93,
+    4.48
+   ],
+   "courtyard_dt": [
+    [
+     -15.345,
+     28.205
+    ],
+    [
+     -15.345,
+     26.395
+    ],
+    [
+     -16.255,
+     26.395
+    ],
+    [
+     -16.255,
+     28.205
+    ]
+   ],
+   "courtyard_xy": [
+    [
+     -32.0987,
+     0.8133
+    ],
+    [
+     -30.5312,
+     -0.0917
+    ],
+    [
+     -30.9862,
+     -0.8797
+    ],
+    [
+     -32.5537,
+     0.0253
+    ]
+   ],
+   "courtyard_area_mm2": 1.647,
+   "dnp": false,
+   "board_only": false,
+   "note": "",
+   "repack_v03_pose": {
+    "ref": "C23",
+    "d": -15.8,
+    "t": 27.3,
+    "rot": 90,
+    "side": "top"
+   },
+   "height_check": {
+    "allowed_mm": 3.48,
+    "limiting": "light underside substrate (worst-low 7.68)",
+    "under": [],
+    "pass": true
+   }
+  },
+  {
+   "ref": "C24",
+   "footprint": "Capacitor_SMD:C_0402_1005Metric",
+   "side": "top",
+   "d": 4.0,
+   "t": 13.1,
+   "x": -9.3449,
+   "y": 10.0141,
+   "board_mm": {
+    "x_k": 90.6551,
+    "y_k": 89.9859,
+    "rot_k": 150.0,
+    "layer": "F.Cu",
+    "placed_drawer_frame_board": {
+     "x_k": 104.0,
+     "y_k": 86.9,
+     "rot_k": 90.0
+    }
+   },
+   "rotation_deg_dt_frame": 90.0,
+   "rotation_deg_xy_frame": 150.0,
+   "height_mm": 0.55,
+   "z_range": [
+    3.93,
+    4.48
+   ],
+   "courtyard_dt": [
+    [
+     4.455,
+     14.005
+    ],
+    [
+     4.455,
+     12.195
+    ],
+    [
+     3.545,
+     12.195
+    ],
+    [
+     3.545,
+     14.005
+    ]
+   ],
+   "courtyard_xy": [
+    [
+     -9.9012,
+     10.8606
+    ],
+    [
+     -8.3337,
+     9.9556
+    ],
+    [
+     -8.7887,
+     9.1676
+    ],
+    [
+     -10.3562,
+     10.0726
+    ]
+   ],
+   "courtyard_area_mm2": 1.647,
+   "dnp": false,
+   "board_only": false,
+   "note": "RSV_Q5c pose -> rail-ready filter, next to R27",
+   "repack_v03_pose": {
+    "ref": "RSV_Q5c",
+    "d": -24.7,
+    "t": 16.7,
+    "rot": 0,
+    "side": "top"
+   },
+   "height_check": {
+    "allowed_mm": 0.98,
+    "limiting": "GNSS_cluster",
+    "under": [
+     {
+      "under": "GNSS_cluster",
+      "overlap_mm2": 0.95,
+      "allowed_mm": 0.98
+     }
+    ],
+    "pass": true
+   }
+  },
+  {
+   "ref": "C25",
+   "footprint": "Capacitor_SMD:C_0402_1005Metric",
+   "side": "bottom",
+   "d": -22.3,
+   "t": 22.55,
+   "x": -30.6789,
+   "y": -8.0374,
+   "board_mm": {
+    "x_k": 69.3211,
+    "y_k": 108.0374,
+    "rot_k": 240.0,
+    "layer": "B.Cu",
+    "placed_drawer_frame_board": {
+     "x_k": 77.7,
+     "y_k": 77.45,
+     "rot_k": 180.0
+    }
+   },
+   "rotation_deg_dt_frame": 0.0,
+   "rotation_deg_xy_frame": 60.0,
+   "height_mm": 0.55,
+   "z_range": [
+    1.78,
+    2.33
+   ],
+   "courtyard_dt": [
+    [
+     -21.395,
+     23.005
+    ],
+    [
+     -21.395,
+     22.095
+    ],
+    [
+     -23.205,
+     22.095
+    ],
+    [
+     -23.205,
+     23.005
+    ]
+   ],
+   "courtyard_xy": [
+    [
+     -30.6204,
+     -7.0261
+    ],
+    [
+     -29.8323,
+     -7.4811
+    ],
+    [
+     -30.7373,
+     -9.0486
+    ],
+    [
+     -31.5254,
+     -8.5936
+    ]
+   ],
+   "courtyard_area_mm2": 1.647,
+   "dnp": false,
+   "board_only": false,
+   "note": "new r10: NFC series C0G 560 pF in LA (U8 LA -> J5 pin 1)",
+   "repack_v03_pose": null
+  },
+  {
+   "ref": "C26",
+   "footprint": "Capacitor_SMD:C_0402_1005Metric",
+   "side": "bottom",
+   "d": -20.2,
+   "t": 22.55,
+   "x": -29.6289,
+   "y": -6.2187,
+   "board_mm": {
+    "x_k": 70.3711,
+    "y_k": 106.2187,
+    "rot_k": 240.0,
+    "layer": "B.Cu",
+    "placed_drawer_frame_board": {
+     "x_k": 79.8,
+     "y_k": 77.45,
+     "rot_k": 180.0
+    }
+   },
+   "rotation_deg_dt_frame": 0.0,
+   "rotation_deg_xy_frame": 60.0,
+   "height_mm": 0.55,
+   "z_range": [
+    1.78,
+    2.33
+   ],
+   "courtyard_dt": [
+    [
+     -19.295,
+     23.005
+    ],
+    [
+     -19.295,
+     22.095
+    ],
+    [
+     -21.105,
+     22.095
+    ],
+    [
+     -21.105,
+     23.005
+    ]
+   ],
+   "courtyard_xy": [
+    [
+     -29.5704,
+     -5.2075
+    ],
+    [
+     -28.7823,
+     -5.6625
+    ],
+    [
+     -29.6873,
+     -7.23
+    ],
+    [
+     -30.4754,
+     -6.775
+    ]
+   ],
+   "courtyard_area_mm2": 1.647,
+   "dnp": false,
+   "board_only": false,
+   "note": "new r10: NFC series C0G 560 pF in LB (U8 LB -> J5 pin 2)",
+   "repack_v03_pose": null
+  },
+  {
+   "ref": "D1",
+   "footprint": "LED_SMD:LED_0805_2012Metric",
+   "side": "top",
+   "d": 8.8,
+   "t": 30.3,
+   "x": -21.8406,
+   "y": 22.771,
+   "board_mm": {
+    "x_k": 78.1594,
+    "y_k": 77.229,
+    "rot_k": 60.0,
+    "layer": "F.Cu",
+    "placed_drawer_frame_board": {
+     "x_k": 108.8,
+     "y_k": 69.7,
+     "rot_k": 0.0
+    }
+   },
+   "rotation_deg_dt_frame": 0.0,
+   "rotation_deg_xy_frame": 60.0,
+   "height_mm": 0.8,
+   "z_range": [
+    3.93,
+    4.73
+   ],
+   "courtyard_dt": [
+    [
+     10.475,
+     31.245
+    ],
+    [
+     10.475,
+     29.355
+    ],
+    [
+     7.125,
+     29.355
+    ],
+    [
+     7.125,
+     31.245
+    ]
+   ],
+   "courtyard_xy": [
+    [
+     -21.8215,
+     24.6941
+    ],
+    [
+     -20.1847,
+     23.7491
+    ],
+    [
+     -21.8597,
+     20.8479
+    ],
+    [
+     -23.4965,
+     21.7929
+    ]
+   ],
+   "courtyard_area_mm2": 6.332,
+   "dnp": false,
+   "board_only": false,
+   "note": "moved (U9 took its spot)",
+   "repack_v03_pose": {
+    "ref": "D1",
+    "d": 3.0,
+    "t": 27.6,
+    "rot": 0,
+    "side": "top"
+   },
+   "height_check": {
+    "allowed_mm": 3.48,
+    "limiting": "light underside substrate (worst-low 7.68)",
+    "under": [],
+    "pass": true
+   }
+  },
+  {
+   "ref": "H1",
+   "footprint": "icefinder_family:Standoff_SMTSO2540CTJ_M2.5_Spigot_D4.2",
+   "side": "top",
+   "d": -13.9,
+   "t": 14.7,
+   "x": -19.6806,
+   "y": -4.6878,
+   "board_mm": {
+    "x_k": 80.3194,
+    "y_k": 104.6878,
+    "rot_k": 60.0,
+    "layer": "F.Cu",
+    "placed_drawer_frame_board": {
+     "x_k": 86.1,
+     "y_k": 85.3,
+     "rot_k": 0.0
+    }
+   },
+   "rotation_deg_dt_frame": 0.0,
+   "rotation_deg_xy_frame": 60.0,
+   "height_mm": 4.0,
+   "z_range": [
+    3.93,
+    7.93
+   ],
+   "courtyard_dt": [
+    [
+     -13.6318,
+     17.9364
+    ],
+    [
+     -13.2774,
+     17.8872
+    ],
+    [
+     -12.9306,
+     17.7994
+    ],
+    [
+     -12.5955,
+     17.6739
+    ],
+    [
+     -12.2763,
+     17.5124
+    ],
+    [
+     -11.9767,
+     17.3167
+    ],
+    [
+     -11.7005,
+     17.0892
+    ],
+    [
+     -11.4511,
+     16.8328
+    ],
+    [
+     -11.2313,
+     16.5504
+    ],
+    [
+     -11.0439,
+     16.2456
+    ],
+    [
+     -10.8912,
+     15.922
+    ],
+    [
+     -10.7751,
+     15.5836
+    ],
+    [
+     -10.6968,
+     15.2345
+    ],
+    [
+     -10.6575,
+     14.8789
+    ],
+    [
+     -10.655,
+     14.7
+    ],
+    [
+     -10.6575,
+     14.5211
+    ],
+    [
+     -10.6968,
+     14.1655
+    ],
+    [
+     -10.7751,
+     13.8164
+    ],
+    [
+     -10.8912,
+     13.478
+    ],
+    [
+     -11.0439,
+     13.1544
+    ],
+    [
+     -11.2313,
+     12.8496
+    ],
+    [
+     -11.4511,
+     12.5672
+    ],
+    [
+     -11.7005,
+     12.3108
+    ],
+    [
+     -11.9767,
+     12.0833
+    ],
+    [
+     -12.2763,
+     11.8876
+    ],
+    [
+     -12.5955,
+     11.7261
+    ],
+    [
+     -12.9306,
+     11.6006
+    ],
+    [
+     -13.2774,
+     11.5128
+    ],
+    [
+     -13.6318,
+     11.4636
+    ],
+    [
+     -13.9895,
+     11.4538
+    ],
+    [
+     -14.3461,
+     11.4833
+    ],
+    [
+     -14.6972,
+     11.5519
+    ],
+    [
+     -15.0387,
+     11.6587
+    ],
+    [
+     -15.3663,
+     11.8024
+    ],
+    [
+     -15.6762,
+     11.9813
+    ],
+    [
+     -15.9645,
+     12.1932
+    ],
+    [
+     -16.2277,
+     12.4356
+    ],
+    [
+     -16.4627,
+     12.7054
+    ],
+    [
+     -16.6666,
+     12.9994
+    ],
+    [
+     -16.8369,
+     13.3141
+    ],
+    [
+     -16.9715,
+     13.6456
+    ],
+    [
+     -17.0689,
+     13.9898
+    ],
+    [
+     -17.1278,
+     14.3428
+    ],
+    [
+     -17.1475,
+     14.7
+    ],
+    [
+     -17.1278,
+     15.0572
+    ],
+    [
+     -17.0689,
+     15.4102
+    ],
+    [
+     -16.9715,
+     15.7545
+    ],
+    [
+     -16.8369,
+     16.0859
+    ],
+    [
+     -16.6666,
+     16.4006
+    ],
+    [
+     -16.4627,
+     16.6946
+    ],
+    [
+     -16.2277,
+     16.9644
+    ],
+    [
+     -15.9645,
+     17.2068
+    ],
+    [
+     -15.6762,
+     17.4187
+    ],
+    [
+     -15.3663,
+     17.5976
+    ],
+    [
+     -15.0387,
+     17.7413
+    ],
+    [
+     -14.6972,
+     17.8481
+    ],
+    [
+     -14.3461,
+     17.9167
+    ],
+    [
+     -13.9895,
+     17.9462
+    ]
+   ],
+   "courtyard_xy": [
+    [
+     -22.3493,
+     -2.8373
+    ],
+    [
+     -22.1295,
+     -2.555
+    ],
+    [
+     -21.88,
+     -2.2985
+    ],
+    [
+     -21.6038,
+     -2.0711
+    ],
+    [
+     -21.3043,
+     -1.8754
+    ],
+    [
+     -20.9851,
+     -1.7138
+    ],
+    [
+     -20.6499,
+     -1.5883
+    ],
+    [
+     -20.3032,
+     -1.5005
+    ],
+    [
+     -19.9487,
+     -1.4514
+    ],
+    [
+     -19.5911,
+     -1.4415
+    ],
+    [
+     -19.2345,
+     -1.4711
+    ],
+    [
+     -18.8833,
+     -1.5397
+    ],
+    [
+     -18.5419,
+     -1.6465
+    ],
+    [
+     -18.2143,
+     -1.7902
+    ],
+    [
+     -18.0581,
+     -1.8775
+    ],
+    [
+     -17.9044,
+     -1.9691
+    ],
+    [
+     -17.6161,
+     -2.181
+    ],
+    [
+     -17.3529,
+     -2.4233
+    ],
+    [
+     -17.1179,
+     -2.6931
+    ],
+    [
+     -16.914,
+     -2.9871
+    ],
+    [
+     -16.7437,
+     -3.3018
+    ],
+    [
+     -16.6091,
+     -3.6333
+    ],
+    [
+     -16.5117,
+     -3.9775
+    ],
+    [
+     -16.4528,
+     -4.3305
+    ],
+    [
+     -16.4331,
+     -4.6878
+    ],
+    [
+     -16.4529,
+     -5.045
+    ],
+    [
+     -16.5117,
+     -5.3979
+    ],
+    [
+     -16.6091,
+     -5.7422
+    ],
+    [
+     -16.7437,
+     -6.0737
+    ],
+    [
+     -16.914,
+     -6.3884
+    ],
+    [
+     -17.1179,
+     -6.6824
+    ],
+    [
+     -17.3528,
+     -6.9522
+    ],
+    [
+     -17.6161,
+     -7.1945
+    ],
+    [
+     -17.9043,
+     -7.4064
+    ],
+    [
+     -18.2142,
+     -7.5853
+    ],
+    [
+     -18.5419,
+     -7.7291
+    ],
+    [
+     -18.8834,
+     -7.8358
+    ],
+    [
+     -19.2345,
+     -7.9044
+    ],
+    [
+     -19.5911,
+     -7.934
+    ],
+    [
+     -19.9488,
+     -7.9241
+    ],
+    [
+     -20.3032,
+     -7.875
+    ],
+    [
+     -20.65,
+     -7.7872
+    ],
+    [
+     -20.9851,
+     -7.6617
+    ],
+    [
+     -21.3043,
+     -7.5002
+    ],
+    [
+     -21.6038,
+     -7.3045
+    ],
+    [
+     -21.8801,
+     -7.077
+    ],
+    [
+     -22.1295,
+     -6.8205
+    ],
+    [
+     -22.3492,
+     -6.5382
+    ],
+    [
+     -22.5366,
+     -6.2334
+    ],
+    [
+     -22.6893,
+     -5.9098
+    ],
+    [
+     -22.8055,
+     -5.5714
+    ],
+    [
+     -22.8838,
+     -5.2223
+    ],
+    [
+     -22.9231,
+     -4.8666
+    ],
+    [
+     -22.9231,
+     -4.5088
+    ],
+    [
+     -22.8838,
+     -4.1532
+    ],
+    [
+     -22.8055,
+     -3.8041
+    ],
+    [
+     -22.6894,
+     -3.4657
+    ],
+    [
+     -22.5366,
+     -3.1422
+    ]
+   ],
+   "courtyard_area_mm2": 33.065,
+   "dnp": false,
+   "board_only": false,
+   "note": "",
+   "repack_v03_pose": {
+    "ref": "H1",
+    "d": -13.9,
+    "t": 14.7,
+    "rot": 0,
+    "side": "top"
+   }
+  },
+  {
+   "ref": "H2",
+   "footprint": "icefinder_family:Standoff_SMTSO2540CTJ_M2.5_Spigot_D4.2",
+   "side": "top",
+   "d": -13.2,
+   "t": 21.6,
+   "x": -25.3061,
+   "y": -0.6315,
+   "board_mm": {
+    "x_k": 74.6939,
+    "y_k": 100.6315,
+    "rot_k": 60.0,
+    "layer": "F.Cu",
+    "placed_drawer_frame_board": {
+     "x_k": 86.8,
+     "y_k": 78.4,
+     "rot_k": 0.0
+    }
+   },
+   "rotation_deg_dt_frame": 0.0,
+   "rotation_deg_xy_frame": 60.0,
+   "height_mm": 4.0,
+   "z_range": [
+    3.93,
+    7.93
+   ],
+   "courtyard_dt": [
+    [
+     -12.9318,
+     24.8364
+    ],
+    [
+     -12.5774,
+     24.7872
+    ],
+    [
+     -12.2306,
+     24.6994
+    ],
+    [
+     -11.8955,
+     24.5739
+    ],
+    [
+     -11.5763,
+     24.4124
+    ],
+    [
+     -11.2767,
+     24.2167
+    ],
+    [
+     -11.0005,
+     23.9892
+    ],
+    [
+     -10.7511,
+     23.7328
+    ],
+    [
+     -10.5313,
+     23.4504
+    ],
+    [
+     -10.3439,
+     23.1456
+    ],
+    [
+     -10.1912,
+     22.822
+    ],
+    [
+     -10.0751,
+     22.4836
+    ],
+    [
+     -9.9968,
+     22.1345
+    ],
+    [
+     -9.9575,
+     21.7789
+    ],
+    [
+     -9.955,
+     21.6
+    ],
+    [
+     -9.9575,
+     21.4211
+    ],
+    [
+     -9.9968,
+     21.0655
+    ],
+    [
+     -10.0751,
+     20.7164
+    ],
+    [
+     -10.1912,
+     20.378
+    ],
+    [
+     -10.3439,
+     20.0544
+    ],
+    [
+     -10.5313,
+     19.7496
+    ],
+    [
+     -10.7511,
+     19.4672
+    ],
+    [
+     -11.0005,
+     19.2108
+    ],
+    [
+     -11.2767,
+     18.9833
+    ],
+    [
+     -11.5763,
+     18.7876
+    ],
+    [
+     -11.8955,
+     18.6261
+    ],
+    [
+     -12.2306,
+     18.5006
+    ],
+    [
+     -12.5774,
+     18.4128
+    ],
+    [
+     -12.9318,
+     18.3636
+    ],
+    [
+     -13.2895,
+     18.3538
+    ],
+    [
+     -13.6461,
+     18.3833
+    ],
+    [
+     -13.9972,
+     18.4519
+    ],
+    [
+     -14.3387,
+     18.5587
+    ],
+    [
+     -14.6663,
+     18.7024
+    ],
+    [
+     -14.9762,
+     18.8813
+    ],
+    [
+     -15.2645,
+     19.0932
+    ],
+    [
+     -15.5277,
+     19.3356
+    ],
+    [
+     -15.7627,
+     19.6054
+    ],
+    [
+     -15.9666,
+     19.8994
+    ],
+    [
+     -16.1369,
+     20.2141
+    ],
+    [
+     -16.2715,
+     20.5456
+    ],
+    [
+     -16.3689,
+     20.8898
+    ],
+    [
+     -16.4278,
+     21.2428
+    ],
+    [
+     -16.4475,
+     21.6
+    ],
+    [
+     -16.4278,
+     21.9572
+    ],
+    [
+     -16.3689,
+     22.3102
+    ],
+    [
+     -16.2715,
+     22.6545
+    ],
+    [
+     -16.1369,
+     22.9859
+    ],
+    [
+     -15.9666,
+     23.3006
+    ],
+    [
+     -15.7627,
+     23.5946
+    ],
+    [
+     -15.5277,
+     23.8645
+    ],
+    [
+     -15.2645,
+     24.1068
+    ],
+    [
+     -14.9762,
+     24.3187
+    ],
+    [
+     -14.6663,
+     24.4976
+    ],
+    [
+     -14.3387,
+     24.6413
+    ],
+    [
+     -13.9972,
+     24.7481
+    ],
+    [
+     -13.6461,
+     24.8167
+    ],
+    [
+     -13.2895,
+     24.8462
+    ]
+   ],
+   "courtyard_xy": [
+    [
+     -27.9749,
+     1.2189
+    ],
+    [
+     -27.755,
+     1.5013
+    ],
+    [
+     -27.5056,
+     1.7577
+    ],
+    [
+     -27.2294,
+     1.9851
+    ],
+    [
+     -26.9299,
+     2.1808
+    ],
+    [
+     -26.6106,
+     2.3424
+    ],
+    [
+     -26.2755,
+     2.4679
+    ],
+    [
+     -25.9288,
+     2.5557
+    ],
+    [
+     -25.5743,
+     2.6048
+    ],
+    [
+     -25.2166,
+     2.6147
+    ],
+    [
+     -24.86,
+     2.5852
+    ],
+    [
+     -24.5089,
+     2.5165
+    ],
+    [
+     -24.1674,
+     2.4098
+    ],
+    [
+     -23.8398,
+     2.266
+    ],
+    [
+     -23.6836,
+     2.1787
+    ],
+    [
+     -23.53,
+     2.0871
+    ],
+    [
+     -23.2417,
+     1.8753
+    ],
+    [
+     -22.9785,
+     1.6329
+    ],
+    [
+     -22.7435,
+     1.3632
+    ],
+    [
+     -22.5396,
+     1.0691
+    ],
+    [
+     -22.3693,
+     0.7544
+    ],
+    [
+     -22.2346,
+     0.4229
+    ],
+    [
+     -22.1373,
+     0.0787
+    ],
+    [
+     -22.0784,
+     -0.2743
+    ],
+    [
+     -22.0587,
+     -0.6316
+    ],
+    [
+     -22.0784,
+     -0.9888
+    ],
+    [
+     -22.1373,
+     -1.3417
+    ],
+    [
+     -22.2347,
+     -1.6859
+    ],
+    [
+     -22.3692,
+     -2.0175
+    ],
+    [
+     -22.5396,
+     -2.3321
+    ],
+    [
+     -22.7435,
+     -2.6262
+    ],
+    [
+     -22.9784,
+     -2.896
+    ],
+    [
+     -23.2417,
+     -3.1383
+    ],
+    [
+     -23.5299,
+     -3.3502
+    ],
+    [
+     -23.8398,
+     -3.5291
+    ],
+    [
+     -24.1674,
+     -3.6728
+    ],
+    [
+     -24.509,
+     -3.7796
+    ],
+    [
+     -24.8601,
+     -3.8482
+    ],
+    [
+     -25.2167,
+     -3.8778
+    ],
+    [
+     -25.5744,
+     -3.8679
+    ],
+    [
+     -25.9288,
+     -3.8187
+    ],
+    [
+     -26.2755,
+     -3.731
+    ],
+    [
+     -26.6107,
+     -3.6055
+    ],
+    [
+     -26.9299,
+     -3.444
+    ],
+    [
+     -27.2294,
+     -3.2483
+    ],
+    [
+     -27.5056,
+     -3.0208
+    ],
+    [
+     -27.7551,
+     -2.7643
+    ],
+    [
+     -27.9748,
+     -2.482
+    ],
+    [
+     -28.1622,
+     -2.1772
+    ],
+    [
+     -28.3149,
+     -1.8536
+    ],
+    [
+     -28.4311,
+     -1.5151
+    ],
+    [
+     -28.5094,
+     -1.166
+    ],
+    [
+     -28.5487,
+     -0.8104
+    ],
+    [
+     -28.5487,
+     -0.4526
+    ],
+    [
+     -28.5093,
+     -0.097
+    ],
+    [
+     -28.4311,
+     0.2521
+    ],
+    [
+     -28.3149,
+     0.5905
+    ],
+    [
+     -28.1622,
+     0.9141
+    ]
+   ],
+   "courtyard_area_mm2": 33.065,
+   "dnp": false,
+   "board_only": false,
+   "note": "",
+   "repack_v03_pose": {
+    "ref": "H2",
+    "d": -13.2,
+    "t": 21.6,
+    "rot": 0,
+    "side": "top"
+   }
+  },
+  {
+   "ref": "H3",
+   "footprint": "icefinder_family:Standoff_SMTSO2540CTJ_M2.5_Spigot_D4.2",
+   "side": "top",
+   "d": 18.0,
+   "t": 16.9,
+   "x": -5.6358,
+   "y": 24.0385,
+   "board_mm": {
+    "x_k": 94.3642,
+    "y_k": 75.9615,
+    "rot_k": 60.0,
+    "layer": "F.Cu",
+    "placed_drawer_frame_board": {
+     "x_k": 118.0,
+     "y_k": 83.1,
+     "rot_k": 0.0
+    }
+   },
+   "rotation_deg_dt_frame": 0.0,
+   "rotation_deg_xy_frame": 60.0,
+   "height_mm": 4.0,
+   "z_range": [
+    3.93,
+    7.93
+   ],
+   "courtyard_dt": [
+    [
+     18.2682,
+     20.1364
+    ],
+    [
+     18.6226,
+     20.0872
+    ],
+    [
+     18.9694,
+     19.9994
+    ],
+    [
+     19.3045,
+     19.8739
+    ],
+    [
+     19.6237,
+     19.7124
+    ],
+    [
+     19.9233,
+     19.5167
+    ],
+    [
+     20.1995,
+     19.2892
+    ],
+    [
+     20.4489,
+     19.0328
+    ],
+    [
+     20.6687,
+     18.7504
+    ],
+    [
+     20.8561,
+     18.4456
+    ],
+    [
+     21.0088,
+     18.122
+    ],
+    [
+     21.1249,
+     17.7836
+    ],
+    [
+     21.2032,
+     17.4345
+    ],
+    [
+     21.2425,
+     17.0789
+    ],
+    [
+     21.245,
+     16.9
+    ],
+    [
+     21.2425,
+     16.7211
+    ],
+    [
+     21.2032,
+     16.3655
+    ],
+    [
+     21.1249,
+     16.0164
+    ],
+    [
+     21.0088,
+     15.678
+    ],
+    [
+     20.8561,
+     15.3544
+    ],
+    [
+     20.6687,
+     15.0496
+    ],
+    [
+     20.4489,
+     14.7672
+    ],
+    [
+     20.1995,
+     14.5108
+    ],
+    [
+     19.9233,
+     14.2833
+    ],
+    [
+     19.6237,
+     14.0876
+    ],
+    [
+     19.3045,
+     13.9261
+    ],
+    [
+     18.9694,
+     13.8006
+    ],
+    [
+     18.6226,
+     13.7128
+    ],
+    [
+     18.2682,
+     13.6636
+    ],
+    [
+     17.9105,
+     13.6538
+    ],
+    [
+     17.5539,
+     13.6833
+    ],
+    [
+     17.2028,
+     13.7519
+    ],
+    [
+     16.8613,
+     13.8587
+    ],
+    [
+     16.5337,
+     14.0024
+    ],
+    [
+     16.2238,
+     14.1813
+    ],
+    [
+     15.9355,
+     14.3932
+    ],
+    [
+     15.6723,
+     14.6356
+    ],
+    [
+     15.4373,
+     14.9054
+    ],
+    [
+     15.2334,
+     15.1994
+    ],
+    [
+     15.0631,
+     15.5141
+    ],
+    [
+     14.9285,
+     15.8456
+    ],
+    [
+     14.8311,
+     16.1898
+    ],
+    [
+     14.7722,
+     16.5428
+    ],
+    [
+     14.7525,
+     16.9
+    ],
+    [
+     14.7722,
+     17.2572
+    ],
+    [
+     14.8311,
+     17.6102
+    ],
+    [
+     14.9285,
+     17.9545
+    ],
+    [
+     15.0631,
+     18.2859
+    ],
+    [
+     15.2334,
+     18.6006
+    ],
+    [
+     15.4373,
+     18.8946
+    ],
+    [
+     15.6723,
+     19.1645
+    ],
+    [
+     15.9355,
+     19.4068
+    ],
+    [
+     16.2238,
+     19.6187
+    ],
+    [
+     16.5337,
+     19.7976
+    ],
+    [
+     16.8613,
+     19.9413
+    ],
+    [
+     17.2028,
+     20.0481
+    ],
+    [
+     17.5539,
+     20.1167
+    ],
+    [
+     17.9105,
+     20.1462
+    ]
+   ],
+   "courtyard_xy": [
+    [
+     -8.3045,
+     25.8889
+    ],
+    [
+     -8.0847,
+     26.1712
+    ],
+    [
+     -7.8353,
+     26.4277
+    ],
+    [
+     -7.5591,
+     26.6551
+    ],
+    [
+     -7.2596,
+     26.8508
+    ],
+    [
+     -6.9403,
+     27.0124
+    ],
+    [
+     -6.6052,
+     27.1379
+    ],
+    [
+     -6.2584,
+     27.2257
+    ],
+    [
+     -5.904,
+     27.2748
+    ],
+    [
+     -5.5463,
+     27.2847
+    ],
+    [
+     -5.1897,
+     27.2552
+    ],
+    [
+     -4.8386,
+     27.1865
+    ],
+    [
+     -4.4971,
+     27.0798
+    ],
+    [
+     -4.1695,
+     26.936
+    ],
+    [
+     -4.0133,
+     26.8487
+    ],
+    [
+     -3.8596,
+     26.7571
+    ],
+    [
+     -3.5713,
+     26.5453
+    ],
+    [
+     -3.3082,
+     26.3029
+    ],
+    [
+     -3.0731,
+     26.0332
+    ],
+    [
+     -2.8693,
+     25.7391
+    ],
+    [
+     -2.699,
+     25.4244
+    ],
+    [
+     -2.5643,
+     25.0929
+    ],
+    [
+     -2.467,
+     24.7487
+    ],
+    [
+     -2.4081,
+     24.3957
+    ],
+    [
+     -2.3884,
+     24.0384
+    ],
+    [
+     -2.4081,
+     23.6812
+    ],
+    [
+     -2.467,
+     23.3283
+    ],
+    [
+     -2.5643,
+     22.984
+    ],
+    [
+     -2.6989,
+     22.6525
+    ],
+    [
+     -2.8693,
+     22.3378
+    ],
+    [
+     -3.0731,
+     22.0438
+    ],
+    [
+     -3.3081,
+     21.774
+    ],
+    [
+     -3.5713,
+     21.5317
+    ],
+    [
+     -3.8596,
+     21.3198
+    ],
+    [
+     -4.1695,
+     21.1409
+    ],
+    [
+     -4.4971,
+     20.9971
+    ],
+    [
+     -4.8387,
+     20.8904
+    ],
+    [
+     -5.1898,
+     20.8218
+    ],
+    [
+     -5.5464,
+     20.7922
+    ],
+    [
+     -5.9041,
+     20.8021
+    ],
+    [
+     -6.2584,
+     20.8513
+    ],
+    [
+     -6.6052,
+     20.939
+    ],
+    [
+     -6.9404,
+     21.0645
+    ],
+    [
+     -7.2596,
+     21.226
+    ],
+    [
+     -7.5591,
+     21.4217
+    ],
+    [
+     -7.8353,
+     21.6492
+    ],
+    [
+     -8.0848,
+     21.9057
+    ],
+    [
+     -8.3045,
+     22.188
+    ],
+    [
+     -8.4919,
+     22.4928
+    ],
+    [
+     -8.6446,
+     22.8164
+    ],
+    [
+     -8.7608,
+     23.1549
+    ],
+    [
+     -8.839,
+     23.5039
+    ],
+    [
+     -8.8784,
+     23.8596
+    ],
+    [
+     -8.8784,
+     24.2174
+    ],
+    [
+     -8.839,
+     24.573
+    ],
+    [
+     -8.7608,
+     24.9221
+    ],
+    [
+     -8.6446,
+     25.2605
+    ],
+    [
+     -8.4919,
+     25.584
+    ]
+   ],
+   "courtyard_area_mm2": 33.065,
+   "dnp": false,
+   "board_only": false,
+   "note": "",
+   "repack_v03_pose": {
+    "ref": "H3",
+    "d": 18.0,
+    "t": 16.9,
+    "rot": 0,
+    "side": "top"
+   }
+  },
+  {
+   "ref": "J1",
+   "footprint": "Connector_USB:USB_C_Receptacle_GCT_USB4110",
+   "side": "top",
+   "d": 0.0,
+   "t": 33.375,
+   "x": -28.9036,
+   "y": 16.6875,
+   "board_mm": {
+    "x_k": 71.0964,
+    "y_k": 83.3125,
+    "rot_k": 240.0,
+    "layer": "F.Cu",
+    "placed_drawer_frame_board": {
+     "x_k": 100.0,
+     "y_k": 66.625,
+     "rot_k": 180.0
+    }
+   },
+   "rotation_deg_dt_frame": 180.0,
+   "rotation_deg_xy_frame": 240.0,
+   "height_mm": 3.26,
+   "z_range": [
+    3.93,
+    7.19
+   ],
+   "courtyard_dt": [
+    [
+     4.965,
+     37.55
+    ],
+    [
+     4.965,
+     35.7
+    ],
+    [
+     6.695,
+     35.7
+    ],
+    [
+     6.695,
+     32.7
+    ],
+    [
+     4.965,
+     32.7
+    ],
+    [
+     4.965,
+     31.77
+    ],
+    [
+     6.695,
+     31.77
+    ],
+    [
+     6.695,
+     28.77
+    ],
+    [
+     4.245,
+     28.77
+    ],
+    [
+     4.245,
+     28.62
+    ],
+    [
+     -4.245,
+     28.62
+    ],
+    [
+     -4.245,
+     28.77
+    ],
+    [
+     -6.695,
+     28.77
+    ],
+    [
+     -6.695,
+     31.77
+    ],
+    [
+     -4.965,
+     31.77
+    ],
+    [
+     -4.965,
+     32.7
+    ],
+    [
+     -6.695,
+     32.7
+    ],
+    [
+     -6.695,
+     35.7
+    ],
+    [
+     -4.965,
+     35.7
+    ],
+    [
+     -4.965,
+     37.55
+    ]
+   ],
+   "courtyard_xy": [
+    [
+     -30.0368,
+     23.0748
+    ],
+    [
+     -28.4346,
+     22.1498
+    ],
+    [
+     -27.5696,
+     23.648
+    ],
+    [
+     -24.9715,
+     22.148
+    ],
+    [
+     -25.8365,
+     20.6498
+    ],
+    [
+     -25.0311,
+     20.1848
+    ],
+    [
+     -24.1661,
+     21.683
+    ],
+    [
+     -21.5681,
+     20.183
+    ],
+    [
+     -22.7931,
+     18.0613
+    ],
+    [
+     -22.6631,
+     17.9863
+    ],
+    [
+     -26.9081,
+     10.6337
+    ],
+    [
+     -27.0381,
+     10.7087
+    ],
+    [
+     -28.2631,
+     8.587
+    ],
+    [
+     -30.8611,
+     10.087
+    ],
+    [
+     -29.9961,
+     11.5852
+    ],
+    [
+     -30.8015,
+     12.0502
+    ],
+    [
+     -31.6665,
+     10.552
+    ],
+    [
+     -34.2646,
+     12.052
+    ],
+    [
+     -33.3996,
+     13.5502
+    ],
+    [
+     -35.0018,
+     14.4752
+    ]
+   ],
+   "courtyard_area_mm2": 109.219,
+   "dnp": false,
+   "board_only": false,
+   "note": "",
+   "repack_v03_pose": {
+    "ref": "J1",
+    "d": 0.0,
+    "t": 33.375,
+    "rot": 180,
+    "side": "top"
+   },
+   "height_check": {
+    "allowed_mm": 3.48,
+    "limiting": "light underside substrate (worst-low 7.68)",
+    "under": [],
+    "pass": true
+   }
+  },
+  {
+   "ref": "J2",
+   "footprint": "echoes_fab:WirePad_2.5x4.0mm_x2_P3.7mm_BAT",
+   "side": "top",
+   "d": -19.3,
+   "t": 19.25,
+   "x": -26.321,
+   "y": -7.0893,
+   "board_mm": {
+    "x_k": 73.679,
+    "y_k": 107.0893,
+    "rot_k": 150.0,
+    "layer": "F.Cu",
+    "placed_drawer_frame_board": {
+     "x_k": 80.7,
+     "y_k": 80.75,
+     "rot_k": 90.0
+    }
+   },
+   "rotation_deg_dt_frame": 90.0,
+   "rotation_deg_xy_frame": 150.0,
+   "height_mm": 2.0,
+   "z_range": [
+    3.93,
+    5.93
+   ],
+   "courtyard_dt": [
+    [
+     -17.055,
+     22.595
+    ],
+    [
+     -17.055,
+     15.905
+    ],
+    [
+     -22.945,
+     15.905
+    ],
+    [
+     -22.945,
+     22.595
+    ]
+   ],
+   "courtyard_xy": [
+    [
+     -28.0953,
+     -3.4726
+    ],
+    [
+     -22.3016,
+     -6.8176
+    ],
+    [
+     -25.2466,
+     -11.9185
+    ],
+    [
+     -31.0403,
+     -8.5735
+    ]
+   ],
+   "courtyard_area_mm2": 39.404,
+   "dnp": false,
+   "board_only": true,
+   "note": "MOVED design decision [D] ): inward so the courtyard outer radius from the pendant centre is <= 32.30 (>= 0.30 to the MODE back-stop post at R 32.60); lead exit still toward -d (tail)",
+   "repack_v03_pose": {
+    "ref": "J2",
+    "d": -19.2,
+    "t": 20.0,
+    "rot": 90,
+    "side": "top"
+   },
+   "height_check": {
+    "allowed_mm": 3.48,
+    "limiting": "light underside substrate (worst-low 7.68)",
+    "under": [],
+    "pass": true
+   }
+  },
+  {
+   "ref": "J4",
+   "footprint": "Connector_Molex:Molex_SlimStack_52991-0208_2x10_P0.50mm_Vertical",
+   "side": "top",
+   "d": -4.5,
+   "t": 21.5,
+   "x": -20.8695,
+   "y": 6.8529,
+   "board_mm": {
+    "x_k": 79.1305,
+    "y_k": 93.1471,
+    "rot_k": 150.0,
+    "layer": "F.Cu",
+    "placed_drawer_frame_board": {
+     "x_k": 95.5,
+     "y_k": 78.5,
+     "rot_k": 90.0
+    }
+   },
+   "rotation_deg_dt_frame": 90.0,
+   "rotation_deg_xy_frame": 150.0,
+   "height_mm": 2.27,
+   "z_range": [
+    3.93,
+    6.2
+   ],
+   "courtyard_dt": [
+    [
+     -1.105,
+     26.395
+    ],
+    [
+     -1.105,
+     16.605
+    ],
+    [
+     -7.895,
+     16.605
+    ],
+    [
+     -7.895,
+     26.395
+    ]
+   ],
+   "courtyard_xy": [
+    [
+     -23.4112,
+     12.2405
+    ],
+    [
+     -14.9329,
+     7.3455
+    ],
+    [
+     -18.3279,
+     1.4652
+    ],
+    [
+     -26.8062,
+     6.3602
+    ]
+   ],
+   "courtyard_area_mm2": 66.474,
+   "dnp": false,
+   "board_only": false,
+   "note": "",
+   "repack_v03_pose": {
+    "ref": "J4",
+    "d": -4.5,
+    "t": 21.5,
+    "rot": 90,
+    "side": "top"
+   }
+  },
+  {
+   "ref": "J5",
+   "footprint": "icefinder_family:WirePad_1.5x2.5mm_x2_P2.54mm_COIL",
+   "side": "bottom",
+   "d": -19.6,
+   "t": 19.5,
+   "x": -26.6875,
+   "y": -7.2241,
+   "board_mm": {
+    "x_k": 73.3125,
+    "y_k": 107.2241,
+    "rot_k": 150.0,
+    "layer": "B.Cu",
+    "placed_drawer_frame_board": {
+     "x_k": 80.4,
+     "y_k": 80.5,
+     "rot_k": 90.0
+    }
+   },
+   "rotation_deg_dt_frame": 270.0,
+   "rotation_deg_xy_frame": 330.0,
+   "height_mm": 1.5,
+   "z_range": [
+    0.83,
+    2.33
+   ],
+   "courtyard_dt": [
+    [
+     -17.005,
+     21.765
+    ],
+    [
+     -17.005,
+     17.235
+    ],
+    [
+     -21.095,
+     17.235
+    ],
+    [
+     -21.095,
+     21.765
+    ]
+   ],
+   "courtyard_xy": [
+    [
+     -27.3515,
+     -3.8443
+    ],
+    [
+     -23.4284,
+     -6.1093
+    ],
+    [
+     -25.4734,
+     -9.6513
+    ],
+    [
+     -29.3965,
+     -7.3863
+    ]
+   ],
+   "courtyard_area_mm2": 18.528,
+   "dnp": false,
+   "board_only": true,
+   "note": "",
+   "repack_v03_pose": {
+    "ref": "J5",
+    "d": -19.6,
+    "t": 19.5,
+    "rot": 270,
+    "side": "bottom"
+   }
+  },
+  {
+   "ref": "Q1",
+   "footprint": "Package_TO_SOT_SMD:SOT-23",
+   "side": "bottom",
+   "d": -24.0,
+   "t": 16.8,
+   "x": -26.5492,
+   "y": -12.3846,
+   "board_mm": {
+    "x_k": 73.4508,
+    "y_k": 112.3846,
+    "rot_k": 240.0,
+    "layer": "B.Cu",
+    "placed_drawer_frame_board": {
+     "x_k": 76.0,
+     "y_k": 83.2,
+     "rot_k": 180.0
+    }
+   },
+   "rotation_deg_dt_frame": 0.0,
+   "rotation_deg_xy_frame": 60.0,
+   "height_mm": 1.25,
+   "z_range": [
+    1.08,
+    2.33
+   ],
+   "courtyard_dt": [
+    [
+     -23.105,
+     18.495
+    ],
+    [
+     -23.105,
+     18.295
+    ],
+    [
+     -22.075,
+     18.295
+    ],
+    [
+     -22.075,
+     17.195
+    ],
+    [
+     -23.105,
+     17.195
+    ],
+    [
+     -23.105,
+     16.405
+    ],
+    [
+     -22.075,
+     16.405
+    ],
+    [
+     -22.075,
+     15.305
+    ],
+    [
+     -23.105,
+     15.305
+    ],
+    [
+     -23.105,
+     15.105
+    ],
+    [
+     -24.895,
+     15.105
+    ],
+    [
+     -24.895,
+     16.255
+    ],
+    [
+     -25.925,
+     16.255
+    ],
+    [
+     -25.925,
+     17.345
+    ],
+    [
+     -24.895,
+     17.345
+    ],
+    [
+     -24.895,
+     18.495
+    ]
+   ],
+   "courtyard_xy": [
+    [
+     -27.5696,
+     -10.762
+    ],
+    [
+     -27.3964,
+     -10.862
+    ],
+    [
+     -26.8814,
+     -9.97
+    ],
+    [
+     -25.9288,
+     -10.52
+    ],
+    [
+     -26.4438,
+     -11.412
+    ],
+    [
+     -25.7596,
+     -11.807
+    ],
+    [
+     -25.2446,
+     -10.915
+    ],
+    [
+     -24.292,
+     -11.465
+    ],
+    [
+     -24.807,
+     -12.357
+    ],
+    [
+     -24.6338,
+     -12.457
+    ],
+    [
+     -25.5288,
+     -14.0072
+    ],
+    [
+     -26.5247,
+     -13.4322
+    ],
+    [
+     -27.0397,
+     -14.3242
+    ],
+    [
+     -27.9837,
+     -13.7792
+    ],
+    [
+     -27.4687,
+     -12.8872
+    ],
+    [
+     -28.4646,
+     -12.3122
+    ]
+   ],
+   "courtyard_area_mm2": 9.457,
+   "dnp": false,
+   "board_only": false,
+   "note": "",
+   "repack_v03_pose": {
+    "ref": "Q1",
+    "d": -24.0,
+    "t": 16.8,
+    "rot": 0,
+    "side": "bottom"
+   }
+  },
+  {
+   "ref": "Q4",
+   "footprint": "Package_TO_SOT_SMD:SOT-23",
+   "side": "top",
+   "d": -2.0,
+   "t": 13.2,
+   "x": -12.4315,
+   "y": 4.8679,
+   "board_mm": {
+    "x_k": 87.5685,
+    "y_k": 95.1321,
+    "rot_k": 60.0,
+    "layer": "F.Cu",
+    "placed_drawer_frame_board": {
+     "x_k": 98.0,
+     "y_k": 86.8,
+     "rot_k": 0.0
+    }
+   },
+   "rotation_deg_dt_frame": 0.0,
+   "rotation_deg_xy_frame": 60.0,
+   "height_mm": 1.25,
+   "z_range": [
+    3.93,
+    5.18
+   ],
+   "courtyard_dt": [
+    [
+     -1.105,
+     14.895
+    ],
+    [
+     -1.105,
+     13.745
+    ],
+    [
+     -0.075,
+     13.745
+    ],
+    [
+     -0.075,
+     12.655
+    ],
+    [
+     -1.105,
+     12.655
+    ],
+    [
+     -1.105,
+     11.505
+    ],
+    [
+     -2.895,
+     11.505
+    ],
+    [
+     -2.895,
+     11.705
+    ],
+    [
+     -3.925,
+     11.705
+    ],
+    [
+     -3.925,
+     12.805
+    ],
+    [
+     -2.895,
+     12.805
+    ],
+    [
+     -2.895,
+     13.595
+    ],
+    [
+     -3.925,
+     13.595
+    ],
+    [
+     -3.925,
+     14.695
+    ],
+    [
+     -2.895,
+     14.695
+    ],
+    [
+     -2.895,
+     14.895
+    ]
+   ],
+   "courtyard_xy": [
+    [
+     -13.4519,
+     6.4905
+    ],
+    [
+     -12.456,
+     5.9155
+    ],
+    [
+     -11.941,
+     6.8075
+    ],
+    [
+     -10.9971,
+     6.2625
+    ],
+    [
+     -11.5121,
+     5.3705
+    ],
+    [
+     -10.5161,
+     4.7955
+    ],
+    [
+     -11.4111,
+     3.2454
+    ],
+    [
+     -11.5843,
+     3.3454
+    ],
+    [
+     -12.0993,
+     2.4534
+    ],
+    [
+     -13.052,
+     3.0034
+    ],
+    [
+     -12.537,
+     3.8954
+    ],
+    [
+     -13.2211,
+     4.2904
+    ],
+    [
+     -13.7361,
+     3.3984
+    ],
+    [
+     -14.6887,
+     3.9484
+    ],
+    [
+     -14.1737,
+     4.8404
+    ],
+    [
+     -14.3469,
+     4.9404
+    ]
+   ],
+   "courtyard_area_mm2": 9.457,
+   "dnp": false,
+   "board_only": false,
+   "note": "moved from the -d wing: charge-inhibit FET near U1 pin 19, outside the light GNSS cluster (allowed 0.98 < 1.25)",
+   "repack_v03_pose": {
+    "ref": "Q4",
+    "d": -19.3,
+    "t": 13.3,
+    "rot": 90,
+    "side": "top"
+   },
+   "height_check": {
+    "allowed_mm": 3.48,
+    "limiting": "light underside substrate (worst-low 7.68)",
+    "under": [
+     {
+      "under": "bank C182 (provisional, advisory)",
+      "overlap_mm2": 1.32,
+      "allowed_mm": 1.38
+     }
+    ],
+    "pass": true
+   }
+  },
+  {
+   "ref": "Q5",
+   "footprint": "Package_TO_SOT_SMD:SOT-23",
+   "side": "top",
+   "d": -18.7,
+   "t": 25.1,
+   "x": -31.0872,
+   "y": -3.6447,
+   "board_mm": {
+    "x_k": 68.9128,
+    "y_k": 103.6447,
+    "rot_k": 240.0,
+    "layer": "F.Cu",
+    "placed_drawer_frame_board": {
+     "x_k": 81.3,
+     "y_k": 74.9,
+     "rot_k": 180.0
+    }
+   },
+   "rotation_deg_dt_frame": 180.0,
+   "rotation_deg_xy_frame": 240.0,
+   "height_mm": 1.25,
+   "z_range": [
+    3.93,
+    5.18
+   ],
+   "courtyard_dt": [
+    [
+     -17.805,
+     26.795
+    ],
+    [
+     -17.805,
+     26.595
+    ],
+    [
+     -16.775,
+     26.595
+    ],
+    [
+     -16.775,
+     25.495
+    ],
+    [
+     -17.805,
+     25.495
+    ],
+    [
+     -17.805,
+     24.705
+    ],
+    [
+     -16.775,
+     24.705
+    ],
+    [
+     -16.775,
+     23.605
+    ],
+    [
+     -17.805,
+     23.605
+    ],
+    [
+     -17.805,
+     23.405
+    ],
+    [
+     -19.595,
+     23.405
+    ],
+    [
+     -19.595,
+     24.555
+    ],
+    [
+     -20.625,
+     24.555
+    ],
+    [
+     -20.625,
+     25.645
+    ],
+    [
+     -19.595,
+     25.645
+    ],
+    [
+     -19.595,
+     26.795
+    ]
+   ],
+   "courtyard_xy": [
+    [
+     -32.1077,
+     -2.0221
+    ],
+    [
+     -31.9344,
+     -2.1221
+    ],
+    [
+     -31.4194,
+     -1.2301
+    ],
+    [
+     -30.4668,
+     -1.7801
+    ],
+    [
+     -30.9818,
+     -2.6721
+    ],
+    [
+     -30.2977,
+     -3.0671
+    ],
+    [
+     -29.7827,
+     -2.1751
+    ],
+    [
+     -28.83,
+     -2.7251
+    ],
+    [
+     -29.345,
+     -3.6171
+    ],
+    [
+     -29.1718,
+     -3.7171
+    ],
+    [
+     -30.0668,
+     -5.2673
+    ],
+    [
+     -31.0628,
+     -4.6923
+    ],
+    [
+     -31.5778,
+     -5.5843
+    ],
+    [
+     -32.5217,
+     -5.0393
+    ],
+    [
+     -32.0067,
+     -4.1473
+    ],
+    [
+     -33.0027,
+     -3.5723
+    ]
+   ],
+   "courtyard_area_mm2": 9.457,
+   "dnp": false,
+   "board_only": false,
+   "note": "",
+   "repack_v03_pose": {
+    "ref": "Q5",
+    "d": -18.7,
+    "t": 25.1,
+    "rot": 180,
+    "side": "top"
+   },
+   "height_check": {
+    "allowed_mm": 3.48,
+    "limiting": "light underside substrate (worst-low 7.68)",
+    "under": [],
+    "pass": true
+   }
+  },
+  {
+   "ref": "Q6",
+   "footprint": "Package_TO_SOT_SMD:SOT-23",
+   "side": "bottom",
+   "d": -18.8,
+   "t": 25.1,
+   "x": -31.1372,
+   "y": -3.7313,
+   "board_mm": {
+    "x_k": 68.8628,
+    "y_k": 103.7313,
+    "rot_k": 150.0,
+    "layer": "B.Cu",
+    "placed_drawer_frame_board": {
+     "x_k": 81.2,
+     "y_k": 74.9,
+     "rot_k": 90.0
+    }
+   },
+   "rotation_deg_dt_frame": 270.0,
+   "rotation_deg_xy_frame": 330.0,
+   "height_mm": 1.25,
+   "z_range": [
+    1.08,
+    2.33
+   ],
+   "courtyard_dt": [
+    [
+     -18.255,
+     27.025
+    ],
+    [
+     -18.255,
+     25.995
+    ],
+    [
+     -17.105,
+     25.995
+    ],
+    [
+     -17.105,
+     24.205
+    ],
+    [
+     -17.305,
+     24.205
+    ],
+    [
+     -17.305,
+     23.175
+    ],
+    [
+     -18.405,
+     23.175
+    ],
+    [
+     -18.405,
+     24.205
+    ],
+    [
+     -19.195,
+     24.205
+    ],
+    [
+     -19.195,
+     23.175
+    ],
+    [
+     -20.295,
+     23.175
+    ],
+    [
+     -20.295,
+     24.205
+    ],
+    [
+     -20.495,
+     24.205
+    ],
+    [
+     -20.495,
+     25.995
+    ],
+    [
+     -19.345,
+     25.995
+    ],
+    [
+     -19.345,
+     27.025
+    ]
+   ],
+   "courtyard_xy": [
+    [
+     -32.5318,
+     -2.2968
+    ],
+    [
+     -31.6398,
+     -2.8118
+    ],
+    [
+     -31.0648,
+     -1.8159
+    ],
+    [
+     -29.5146,
+     -2.7109
+    ],
+    [
+     -29.6146,
+     -2.8841
+    ],
+    [
+     -28.7226,
+     -3.3991
+    ],
+    [
+     -29.2726,
+     -4.3517
+    ],
+    [
+     -30.1646,
+     -3.8367
+    ],
+    [
+     -30.5596,
+     -4.5209
+    ],
+    [
+     -29.6676,
+     -5.0359
+    ],
+    [
+     -30.2176,
+     -5.9885
+    ],
+    [
+     -31.1096,
+     -5.4735
+    ],
+    [
+     -31.2096,
+     -5.6467
+    ],
+    [
+     -32.7598,
+     -4.7517
+    ],
+    [
+     -32.1848,
+     -3.7558
+    ],
+    [
+     -33.0768,
+     -3.2408
+    ]
+   ],
+   "courtyard_area_mm2": 9.457,
+   "dnp": false,
+   "board_only": false,
+   "note": "",
+   "repack_v03_pose": {
+    "ref": "Q6",
+    "d": -18.8,
+    "t": 25.1,
+    "rot": 270,
+    "side": "bottom"
+   }
+  },
+  {
+   "ref": "Q7",
+   "footprint": "Package_TO_SOT_SMD:SOT-23",
+   "side": "top",
+   "d": -24.7,
+   "t": 19.1,
+   "x": -28.8911,
+   "y": -11.8408,
+   "board_mm": {
+    "x_k": 71.1089,
+    "y_k": 111.8408,
+    "rot_k": 150.0,
+    "layer": "F.Cu",
+    "placed_drawer_frame_board": {
+     "x_k": 75.3,
+     "y_k": 80.9,
+     "rot_k": 90.0
+    }
+   },
+   "rotation_deg_dt_frame": 90.0,
+   "rotation_deg_xy_frame": 150.0,
+   "height_mm": 1.25,
+   "z_range": [
+    3.93,
+    5.18
+   ],
+   "courtyard_dt": [
+    [
+     -24.155,
+     21.025
+    ],
+    [
+     -24.155,
+     19.995
+    ],
+    [
+     -23.005,
+     19.995
+    ],
+    [
+     -23.005,
+     18.205
+    ],
+    [
+     -23.205,
+     18.205
+    ],
+    [
+     -23.205,
+     17.175
+    ],
+    [
+     -24.305,
+     17.175
+    ],
+    [
+     -24.305,
+     18.205
+    ],
+    [
+     -25.095,
+     18.205
+    ],
+    [
+     -25.095,
+     17.175
+    ],
+    [
+     -26.195,
+     17.175
+    ],
+    [
+     -26.195,
+     18.205
+    ],
+    [
+     -26.395,
+     18.205
+    ],
+    [
+     -26.395,
+     19.995
+    ],
+    [
+     -25.245,
+     19.995
+    ],
+    [
+     -25.245,
+     21.025
+    ]
+   ],
+   "courtyard_xy": [
+    [
+     -30.2857,
+     -10.4063
+    ],
+    [
+     -29.3937,
+     -10.9213
+    ],
+    [
+     -28.8187,
+     -9.9254
+    ],
+    [
+     -27.2685,
+     -10.8204
+    ],
+    [
+     -27.3685,
+     -10.9936
+    ],
+    [
+     -26.4765,
+     -11.5086
+    ],
+    [
+     -27.0265,
+     -12.4612
+    ],
+    [
+     -27.9185,
+     -11.9462
+    ],
+    [
+     -28.3135,
+     -12.6304
+    ],
+    [
+     -27.4215,
+     -13.1454
+    ],
+    [
+     -27.9715,
+     -14.098
+    ],
+    [
+     -28.8635,
+     -13.583
+    ],
+    [
+     -28.9635,
+     -13.7562
+    ],
+    [
+     -30.5137,
+     -12.8612
+    ],
+    [
+     -29.9387,
+     -11.8653
+    ],
+    [
+     -30.8307,
+     -11.3503
+    ]
+   ],
+   "courtyard_area_mm2": 9.457,
+   "dnp": false,
+   "board_only": false,
+   "note": "",
+   "repack_v03_pose": {
+    "ref": "RSV_Q5a",
+    "d": -24.7,
+    "t": 19.1,
+    "rot": 90,
+    "side": "top"
+   },
+   "height_check": {
+    "allowed_mm": 3.48,
+    "limiting": "light underside substrate (worst-low 7.68)",
+    "under": [],
+    "pass": true
+   }
+  },
+  {
+   "ref": "R1",
+   "footprint": "Resistor_SMD:R_0402_1005Metric",
+   "side": "top",
+   "d": -3.0,
+   "t": 27.6,
+   "x": -25.4023,
+   "y": 11.2019,
+   "board_mm": {
+    "x_k": 74.5977,
+    "y_k": 88.7981,
+    "rot_k": 60.0,
+    "layer": "F.Cu",
+    "placed_drawer_frame_board": {
+     "x_k": 97.0,
+     "y_k": 72.4,
+     "rot_k": 0.0
+    }
+   },
+   "rotation_deg_dt_frame": 0.0,
+   "rotation_deg_xy_frame": 60.0,
+   "height_mm": 0.55,
+   "z_range": [
+    3.93,
+    4.48
+   ],
+   "courtyard_dt": [
+    [
+     -2.075,
+     28.065
+    ],
+    [
+     -2.075,
+     27.135
+    ],
+    [
+     -3.925,
+     27.135
+    ],
+    [
+     -3.925,
+     28.065
+    ]
+   ],
+   "courtyard_xy": [
+    [
+     -25.3425,
+     12.2355
+    ],
+    [
+     -24.5371,
+     11.7705
+    ],
+    [
+     -25.4621,
+     10.1684
+    ],
+    [
+     -26.2675,
+     10.6334
+    ]
+   ],
+   "courtyard_area_mm2": 1.721,
+   "dnp": false,
+   "board_only": false,
+   "note": "",
+   "repack_v03_pose": {
+    "ref": "R1",
+    "d": -3.0,
+    "t": 27.6,
+    "rot": 0,
+    "side": "top"
+   },
+   "height_check": {
+    "allowed_mm": 3.48,
+    "limiting": "light underside substrate (worst-low 7.68)",
+    "under": [],
+    "pass": true
+   }
+  },
+  {
+   "ref": "R2",
+   "footprint": "Resistor_SMD:R_0402_1005Metric",
+   "side": "top",
+   "d": -5.0,
+   "t": 27.6,
+   "x": -26.4023,
+   "y": 9.4699,
+   "board_mm": {
+    "x_k": 73.5977,
+    "y_k": 90.5301,
+    "rot_k": 60.0,
+    "layer": "F.Cu",
+    "placed_drawer_frame_board": {
+     "x_k": 95.0,
+     "y_k": 72.4,
+     "rot_k": 0.0
+    }
+   },
+   "rotation_deg_dt_frame": 0.0,
+   "rotation_deg_xy_frame": 60.0,
+   "height_mm": 0.55,
+   "z_range": [
+    3.93,
+    4.48
+   ],
+   "courtyard_dt": [
+    [
+     -4.075,
+     28.065
+    ],
+    [
+     -4.075,
+     27.135
+    ],
+    [
+     -5.925,
+     27.135
+    ],
+    [
+     -5.925,
+     28.065
+    ]
+   ],
+   "courtyard_xy": [
+    [
+     -26.3425,
+     10.5034
+    ],
+    [
+     -25.5371,
+     10.0384
+    ],
+    [
+     -26.4621,
+     8.4363
+    ],
+    [
+     -27.2675,
+     8.9013
+    ]
+   ],
+   "courtyard_area_mm2": 1.72,
+   "dnp": false,
+   "board_only": false,
+   "note": "",
+   "repack_v03_pose": {
+    "ref": "R2",
+    "d": -5.0,
+    "t": 27.6,
+    "rot": 0,
+    "side": "top"
+   },
+   "height_check": {
+    "allowed_mm": 3.48,
+    "limiting": "light underside substrate (worst-low 7.68)",
+    "under": [],
+    "pass": true
+   }
+  },
+  {
+   "ref": "R3",
+   "footprint": "Resistor_SMD:R_0402_1005Metric",
+   "side": "bottom",
+   "d": 12.5,
+   "t": 27.57,
+   "x": -17.6263,
+   "y": 24.6103,
+   "board_mm": {
+    "x_k": 82.3737,
+    "y_k": 75.3897,
+    "rot_k": 330.0,
+    "layer": "B.Cu",
+    "placed_drawer_frame_board": {
+     "x_k": 112.5,
+     "y_k": 72.43,
+     "rot_k": 270.0
+    }
+   },
+   "rotation_deg_dt_frame": 90.0,
+   "rotation_deg_xy_frame": 150.0,
+   "height_mm": 0.55,
+   "z_range": [
+    1.78,
+    2.33
+   ],
+   "courtyard_dt": [
+    [
+     12.965,
+     28.495
+    ],
+    [
+     12.965,
+     26.645
+    ],
+    [
+     12.035,
+     26.645
+    ],
+    [
+     12.035,
+     28.495
+    ]
+   ],
+   "courtyard_xy": [
+    [
+     -18.1949,
+     25.4755
+    ],
+    [
+     -16.5927,
+     24.5505
+    ],
+    [
+     -17.0577,
+     23.7451
+    ],
+    [
+     -18.6599,
+     24.6701
+    ]
+   ],
+   "courtyard_area_mm2": 1.72,
+   "dnp": false,
+   "board_only": false,
+   "note": "",
+   "repack_v03_pose": {
+    "ref": "R3",
+    "d": 12.5,
+    "t": 27.57,
+    "rot": 90,
+    "side": "bottom"
+   }
+  },
+  {
+   "ref": "R4",
+   "footprint": "Resistor_SMD:R_0402_1005Metric",
+   "side": "top",
+   "d": -9.2,
+   "t": 22.6,
+   "x": -24.1722,
+   "y": 3.3326,
+   "board_mm": {
+    "x_k": 75.8278,
+    "y_k": 96.6674,
+    "rot_k": 150.0,
+    "layer": "F.Cu",
+    "placed_drawer_frame_board": {
+     "x_k": 90.8,
+     "y_k": 77.4,
+     "rot_k": 90.0
+    }
+   },
+   "rotation_deg_dt_frame": 90.0,
+   "rotation_deg_xy_frame": 150.0,
+   "height_mm": 0.55,
+   "z_range": [
+    3.93,
+    4.48
+   ],
+   "courtyard_dt": [
+    [
+     -8.735,
+     23.525
+    ],
+    [
+     -8.735,
+     21.675
+    ],
+    [
+     -9.665,
+     21.675
+    ],
+    [
+     -9.665,
+     23.525
+    ]
+   ],
+   "courtyard_xy": [
+    [
+     -24.7407,
+     4.1978
+    ],
+    [
+     -23.1386,
+     3.2728
+    ],
+    [
+     -23.6036,
+     2.4674
+    ],
+    [
+     -25.2057,
+     3.3924
+    ]
+   ],
+   "courtyard_area_mm2": 1.72,
+   "dnp": false,
+   "board_only": false,
+   "note": "",
+   "repack_v03_pose": {
+    "ref": "R4",
+    "d": -9.2,
+    "t": 22.6,
+    "rot": 90,
+    "side": "top"
+   },
+   "height_check": {
+    "allowed_mm": 3.48,
+    "limiting": "light underside substrate (worst-low 7.68)",
+    "under": [],
+    "pass": true
+   }
+  },
+  {
+   "ref": "R5",
+   "footprint": "Resistor_SMD:R_0402_1005Metric",
+   "side": "bottom",
+   "d": 20.675,
+   "t": 23.985,
+   "x": -10.4341,
+   "y": 29.8976,
+   "board_mm": {
+    "x_k": 89.5659,
+    "y_k": 70.1024,
+    "rot_k": 330.0,
+    "layer": "B.Cu",
+    "placed_drawer_frame_board": {
+     "x_k": 120.675,
+     "y_k": 76.015,
+     "rot_k": 270.0
+    }
+   },
+   "rotation_deg_dt_frame": 90.0,
+   "rotation_deg_xy_frame": 150.0,
+   "height_mm": 0.55,
+   "z_range": [
+    1.78,
+    2.33
+   ],
+   "courtyard_dt": [
+    [
+     21.14,
+     24.91
+    ],
+    [
+     21.14,
+     23.06
+    ],
+    [
+     20.21,
+     23.06
+    ],
+    [
+     20.21,
+     24.91
+    ]
+   ],
+   "courtyard_xy": [
+    [
+     -11.0027,
+     30.7628
+    ],
+    [
+     -9.4005,
+     29.8378
+    ],
+    [
+     -9.8655,
+     29.0324
+    ],
+    [
+     -11.4677,
+     29.9574
+    ]
+   ],
+   "courtyard_area_mm2": 1.72,
+   "dnp": false,
+   "board_only": false,
+   "note": "",
+   "repack_v03_pose": {
+    "ref": "R5",
+    "d": 20.675,
+    "t": 23.985,
+    "rot": 90,
+    "side": "bottom"
+   }
+  },
+  {
+   "ref": "R6",
+   "footprint": "Resistor_SMD:R_0402_1005Metric",
+   "side": "top",
+   "d": 8.8,
+   "t": 28.6,
+   "x": -20.3683,
+   "y": 21.921,
+   "board_mm": {
+    "x_k": 79.6317,
+    "y_k": 78.079,
+    "rot_k": 60.0,
+    "layer": "F.Cu",
+    "placed_drawer_frame_board": {
+     "x_k": 108.8,
+     "y_k": 71.4,
+     "rot_k": 0.0
+    }
+   },
+   "rotation_deg_dt_frame": 0.0,
+   "rotation_deg_xy_frame": 60.0,
+   "height_mm": 0.55,
+   "z_range": [
+    3.93,
+    4.48
+   ],
+   "courtyard_dt": [
+    [
+     9.725,
+     29.065
+    ],
+    [
+     9.725,
+     28.135
+    ],
+    [
+     7.875,
+     28.135
+    ],
+    [
+     7.875,
+     29.065
+    ]
+   ],
+   "courtyard_xy": [
+    [
+     -20.3085,
+     22.9546
+    ],
+    [
+     -19.5031,
+     22.4896
+    ],
+    [
+     -20.4281,
+     20.8875
+    ],
+    [
+     -21.2335,
+     21.3525
+    ]
+   ],
+   "courtyard_area_mm2": 1.72,
+   "dnp": false,
+   "board_only": false,
+   "note": "moved with D1",
+   "repack_v03_pose": {
+    "ref": "R6",
+    "d": 3.0,
+    "t": 26.1,
+    "rot": 0,
+    "side": "top"
+   },
+   "height_check": {
+    "allowed_mm": 0.98,
+    "limiting": "GNSS_cluster",
+    "under": [
+     {
+      "under": "GNSS_cluster",
+      "overlap_mm2": 0.278,
+      "allowed_mm": 0.98
+     }
+    ],
+    "pass": true
+   }
+  },
+  {
+   "ref": "R7",
+   "footprint": "Resistor_SMD:R_0402_1005Metric",
+   "side": "bottom",
+   "d": 14.025,
+   "t": 26.455,
+   "x": -15.8982,
+   "y": 25.3735,
+   "board_mm": {
+    "x_k": 84.1018,
+    "y_k": 74.6265,
+    "rot_k": 240.0,
+    "layer": "B.Cu",
+    "placed_drawer_frame_board": {
+     "x_k": 114.025,
+     "y_k": 73.545,
+     "rot_k": 180.0
+    }
+   },
+   "rotation_deg_dt_frame": 0.0,
+   "rotation_deg_xy_frame": 60.0,
+   "height_mm": 0.55,
+   "z_range": [
+    1.78,
+    2.33
+   ],
+   "courtyard_dt": [
+    [
+     14.95,
+     26.92
+    ],
+    [
+     14.95,
+     25.99
+    ],
+    [
+     13.1,
+     25.99
+    ],
+    [
+     13.1,
+     26.92
+    ]
+   ],
+   "courtyard_xy": [
+    [
+     -15.8384,
+     26.4071
+    ],
+    [
+     -15.033,
+     25.9421
+    ],
+    [
+     -15.958,
+     24.3399
+    ],
+    [
+     -16.7634,
+     24.8049
+    ]
+   ],
+   "courtyard_area_mm2": 1.721,
+   "dnp": false,
+   "board_only": false,
+   "note": "",
+   "repack_v03_pose": {
+    "ref": "R7",
+    "d": 14.025,
+    "t": 26.455,
+    "rot": 0,
+    "side": "bottom"
+   }
+  },
+  {
+   "ref": "R8",
+   "footprint": "Resistor_SMD:R_0402_1005Metric",
+   "side": "top",
+   "d": 5.2,
+   "t": 13.1,
+   "x": -8.7449,
+   "y": 11.0533,
+   "board_mm": {
+    "x_k": 91.2551,
+    "y_k": 88.9467,
+    "rot_k": 150.0,
+    "layer": "F.Cu",
+    "placed_drawer_frame_board": {
+     "x_k": 105.2,
+     "y_k": 86.9,
+     "rot_k": 90.0
+    }
+   },
+   "rotation_deg_dt_frame": 90.0,
+   "rotation_deg_xy_frame": 150.0,
+   "height_mm": 0.55,
+   "z_range": [
+    3.93,
+    4.48
+   ],
+   "courtyard_dt": [
+    [
+     5.665,
+     14.025
+    ],
+    [
+     5.665,
+     12.175
+    ],
+    [
+     4.735,
+     12.175
+    ],
+    [
+     4.735,
+     14.025
+    ]
+   ],
+   "courtyard_xy": [
+    [
+     -9.3135,
+     11.9185
+    ],
+    [
+     -7.7114,
+     10.9935
+    ],
+    [
+     -8.1764,
+     10.1881
+    ],
+    [
+     -9.7785,
+     11.1131
+    ]
+   ],
+   "courtyard_area_mm2": 1.721,
+   "dnp": false,
+   "board_only": false,
+   "note": "moved: CHG_INHIBIT pull-down at Q4",
+   "repack_v03_pose": {
+    "ref": "R8",
+    "d": -20.4,
+    "t": 15.2,
+    "rot": 90,
+    "side": "top"
+   },
+   "height_check": {
+    "allowed_mm": 3.48,
+    "limiting": "light underside substrate (worst-low 7.68)",
+    "under": [],
+    "pass": true
+   }
+  },
+  {
+   "ref": "R9",
+   "footprint": "Resistor_SMD:R_0402_1005Metric",
+   "side": "bottom",
+   "d": -25.4,
+   "t": 18.3,
+   "x": -28.5483,
+   "y": -12.847,
+   "board_mm": {
+    "x_k": 71.4517,
+    "y_k": 112.847,
+    "rot_k": 330.0,
+    "layer": "B.Cu",
+    "placed_drawer_frame_board": {
+     "x_k": 74.6,
+     "y_k": 81.7,
+     "rot_k": 270.0
+    }
+   },
+   "rotation_deg_dt_frame": 90.0,
+   "rotation_deg_xy_frame": 150.0,
+   "height_mm": 0.55,
+   "z_range": [
+    1.78,
+    2.33
+   ],
+   "courtyard_dt": [
+    [
+     -24.935,
+     19.225
+    ],
+    [
+     -24.935,
+     17.375
+    ],
+    [
+     -25.865,
+     17.375
+    ],
+    [
+     -25.865,
+     19.225
+    ]
+   ],
+   "courtyard_xy": [
+    [
+     -29.1168,
+     -11.9818
+    ],
+    [
+     -27.5147,
+     -12.9068
+    ],
+    [
+     -27.9797,
+     -13.7122
+    ],
+    [
+     -29.5818,
+     -12.7872
+    ]
+   ],
+   "courtyard_area_mm2": 1.721,
+   "dnp": false,
+   "board_only": false,
+   "note": "",
+   "repack_v03_pose": {
+    "ref": "R9",
+    "d": -25.4,
+    "t": 18.3,
+    "rot": 90,
+    "side": "bottom"
+   }
+  },
+  {
+   "ref": "R10",
+   "footprint": "Resistor_SMD:R_0402_1005Metric",
+   "side": "top",
+   "d": -9.6,
+   "t": 28.6,
+   "x": -29.5683,
+   "y": 5.9862,
+   "board_mm": {
+    "x_k": 70.4317,
+    "y_k": 94.0138,
+    "rot_k": 60.0,
+    "layer": "F.Cu",
+    "placed_drawer_frame_board": {
+     "x_k": 90.4,
+     "y_k": 71.4,
+     "rot_k": 0.0
+    }
+   },
+   "rotation_deg_dt_frame": 0.0,
+   "rotation_deg_xy_frame": 60.0,
+   "height_mm": 0.55,
+   "z_range": [
+    3.93,
+    4.48
+   ],
+   "courtyard_dt": [
+    [
+     -8.675,
+     29.065
+    ],
+    [
+     -8.675,
+     28.135
+    ],
+    [
+     -10.525,
+     28.135
+    ],
+    [
+     -10.525,
+     29.065
+    ]
+   ],
+   "courtyard_xy": [
+    [
+     -29.5085,
+     7.0197
+    ],
+    [
+     -28.7031,
+     6.5547
+    ],
+    [
+     -29.6281,
+     4.9526
+    ],
+    [
+     -30.4335,
+     5.4176
+    ]
+   ],
+   "courtyard_area_mm2": 1.72,
+   "dnp": false,
+   "board_only": false,
+   "note": "moved bottom -> top above U1 pin 39 (SW2 took the bottom spot)",
+   "repack_v03_pose": {
+    "ref": "R10",
+    "d": -10.4,
+    "t": 28.84,
+    "rot": 90,
+    "side": "bottom"
+   },
+   "height_check": {
+    "allowed_mm": 3.48,
+    "limiting": "light underside substrate (worst-low 7.68)",
+    "under": [],
+    "pass": true
+   }
+  },
+  {
+   "ref": "R11",
+   "footprint": "Resistor_SMD:R_0402_1005Metric",
+   "side": "top",
+   "d": -9.6,
+   "t": 29.7,
+   "x": -30.521,
+   "y": 6.5362,
+   "board_mm": {
+    "x_k": 69.479,
+    "y_k": 93.4638,
+    "rot_k": 60.0,
+    "layer": "F.Cu",
+    "placed_drawer_frame_board": {
+     "x_k": 90.4,
+     "y_k": 70.3,
+     "rot_k": 0.0
+    }
+   },
+   "rotation_deg_dt_frame": 0.0,
+   "rotation_deg_xy_frame": 60.0,
+   "height_mm": 0.55,
+   "z_range": [
+    3.93,
+    4.48
+   ],
+   "courtyard_dt": [
+    [
+     -8.675,
+     30.165
+    ],
+    [
+     -8.675,
+     29.235
+    ],
+    [
+     -10.525,
+     29.235
+    ],
+    [
+     -10.525,
+     30.165
+    ]
+   ],
+   "courtyard_xy": [
+    [
+     -30.4612,
+     7.5697
+    ],
+    [
+     -29.6558,
+     7.1047
+    ],
+    [
+     -30.5808,
+     5.5026
+    ],
+    [
+     -31.3862,
+     5.9676
+    ]
+   ],
+   "courtyard_area_mm2": 1.721,
+   "dnp": false,
+   "board_only": false,
+   "note": "moved bottom -> top",
+   "repack_v03_pose": {
+    "ref": "R11",
+    "d": -10.9,
+    "t": 30.24,
+    "rot": 0,
+    "side": "bottom"
+   },
+   "height_check": {
+    "allowed_mm": 3.48,
+    "limiting": "light underside substrate (worst-low 7.68)",
+    "under": [],
+    "pass": true
+   }
+  },
+  {
+   "ref": "R13",
+   "footprint": "Resistor_SMD:R_0402_1005Metric",
+   "side": "top",
+   "d": -10.6,
+   "t": 26.4,
+   "x": -28.1631,
+   "y": 4.0201,
+   "board_mm": {
+    "x_k": 71.8369,
+    "y_k": 95.9799,
+    "rot_k": 150.0,
+    "layer": "F.Cu",
+    "placed_drawer_frame_board": {
+     "x_k": 89.4,
+     "y_k": 73.6,
+     "rot_k": 90.0
+    }
+   },
+   "rotation_deg_dt_frame": 90.0,
+   "rotation_deg_xy_frame": 150.0,
+   "height_mm": 0.55,
+   "z_range": [
+    3.93,
+    4.48
+   ],
+   "courtyard_dt": [
+    [
+     -10.135,
+     27.325
+    ],
+    [
+     -10.135,
+     25.475
+    ],
+    [
+     -11.065,
+     25.475
+    ],
+    [
+     -11.065,
+     27.325
+    ]
+   ],
+   "courtyard_xy": [
+    [
+     -28.7316,
+     4.8853
+    ],
+    [
+     -27.1295,
+     3.9603
+    ],
+    [
+     -27.5945,
+     3.1549
+    ],
+    [
+     -29.1966,
+     4.0799
+    ]
+   ],
+   "courtyard_area_mm2": 1.72,
+   "dnp": false,
+   "board_only": false,
+   "note": "",
+   "repack_v03_pose": {
+    "ref": "R13",
+    "d": -10.6,
+    "t": 26.4,
+    "rot": 90,
+    "side": "top"
+   },
+   "height_check": {
+    "allowed_mm": 3.48,
+    "limiting": "light underside substrate (worst-low 7.68)",
+    "under": [],
+    "pass": true
+   }
+  },
+  {
+   "ref": "R14",
+   "footprint": "Resistor_SMD:R_0402_1005Metric",
+   "side": "top",
+   "d": 8.2,
+   "t": 23.9,
+   "x": -16.598,
+   "y": 19.0514,
+   "board_mm": {
+    "x_k": 83.402,
+    "y_k": 80.9486,
+    "rot_k": 150.0,
+    "layer": "F.Cu",
+    "placed_drawer_frame_board": {
+     "x_k": 108.2,
+     "y_k": 76.1,
+     "rot_k": 90.0
+    }
+   },
+   "rotation_deg_dt_frame": 90.0,
+   "rotation_deg_xy_frame": 150.0,
+   "height_mm": 0.55,
+   "z_range": [
+    3.93,
+    4.48
+   ],
+   "courtyard_dt": [
+    [
+     8.665,
+     24.825
+    ],
+    [
+     8.665,
+     22.975
+    ],
+    [
+     7.735,
+     22.975
+    ],
+    [
+     7.735,
+     24.825
+    ]
+   ],
+   "courtyard_xy": [
+    [
+     -17.1666,
+     19.9166
+    ],
+    [
+     -15.5644,
+     18.9916
+    ],
+    [
+     -16.0294,
+     18.1862
+    ],
+    [
+     -17.6316,
+     19.1112
+    ]
+   ],
+   "courtyard_area_mm2": 1.72,
+   "dnp": false,
+   "board_only": false,
+   "note": "moved: LED_DATA 33 R beside U1 pin 6",
+   "repack_v03_pose": {
+    "ref": "R14",
+    "d": -9.2,
+    "t": 18.6,
+    "rot": 90,
+    "side": "top"
+   },
+   "height_check": {
+    "allowed_mm": 0.98,
+    "limiting": "GNSS_cluster",
+    "under": [
+     {
+      "under": "GNSS_cluster",
+      "overlap_mm2": 1.758,
+      "allowed_mm": 0.98
+     }
+    ],
+    "pass": true
+   }
+  },
+  {
+   "ref": "R15",
+   "footprint": "Resistor_SMD:R_0402_1005Metric",
+   "side": "top",
+   "d": -9.2,
+   "t": 20.6,
+   "x": -22.4401,
+   "y": 2.3326,
+   "board_mm": {
+    "x_k": 77.5599,
+    "y_k": 97.6674,
+    "rot_k": 150.0,
+    "layer": "F.Cu",
+    "placed_drawer_frame_board": {
+     "x_k": 90.8,
+     "y_k": 79.4,
+     "rot_k": 90.0
+    }
+   },
+   "rotation_deg_dt_frame": 90.0,
+   "rotation_deg_xy_frame": 150.0,
+   "height_mm": 0.55,
+   "z_range": [
+    3.93,
+    4.48
+   ],
+   "courtyard_dt": [
+    [
+     -8.735,
+     21.525
+    ],
+    [
+     -8.735,
+     19.675
+    ],
+    [
+     -9.665,
+     19.675
+    ],
+    [
+     -9.665,
+     21.525
+    ]
+   ],
+   "courtyard_xy": [
+    [
+     -23.0087,
+     3.1978
+    ],
+    [
+     -21.4065,
+     2.2728
+    ],
+    [
+     -21.8715,
+     1.4674
+    ],
+    [
+     -23.4737,
+     2.3924
+    ]
+   ],
+   "courtyard_area_mm2": 1.72,
+   "dnp": false,
+   "board_only": false,
+   "note": "",
+   "repack_v03_pose": {
+    "ref": "R15",
+    "d": -9.2,
+    "t": 20.6,
+    "rot": 90,
+    "side": "top"
+   },
+   "height_check": {
+    "allowed_mm": 3.48,
+    "limiting": "light underside substrate (worst-low 7.68)",
+    "under": [],
+    "pass": true
+   }
+  },
+  {
+   "ref": "R17",
+   "footprint": "Resistor_SMD:R_0402_1005Metric",
+   "side": "bottom",
+   "d": 12.9,
+   "t": 16.44,
+   "x": -7.7875,
+   "y": 19.3917,
+   "board_mm": {
+    "x_k": 92.2125,
+    "y_k": 80.6083,
+    "rot_k": 240.0,
+    "layer": "B.Cu",
+    "placed_drawer_frame_board": {
+     "x_k": 112.9,
+     "y_k": 83.56,
+     "rot_k": 180.0
+    }
+   },
+   "rotation_deg_dt_frame": 0.0,
+   "rotation_deg_xy_frame": 60.0,
+   "height_mm": 0.55,
+   "z_range": [
+    1.78,
+    2.33
+   ],
+   "courtyard_dt": [
+    [
+     13.825,
+     16.905
+    ],
+    [
+     13.825,
+     15.975
+    ],
+    [
+     11.975,
+     15.975
+    ],
+    [
+     11.975,
+     16.905
+    ]
+   ],
+   "courtyard_xy": [
+    [
+     -7.7277,
+     20.4253
+    ],
+    [
+     -6.9223,
+     19.9603
+    ],
+    [
+     -7.8473,
+     18.3582
+    ],
+    [
+     -8.6527,
+     18.8232
+    ]
+   ],
+   "courtyard_area_mm2": 1.721,
+   "dnp": false,
+   "board_only": false,
+   "note": "",
+   "repack_v03_pose": {
+    "ref": "R17",
+    "d": 12.9,
+    "t": 16.44,
+    "rot": 0,
+    "side": "bottom"
+   }
+  },
+  {
+   "ref": "R18",
+   "footprint": "Resistor_SMD:R_0402_1005Metric",
+   "side": "bottom",
+   "d": 14.7,
+   "t": 19.34,
+   "x": -9.3989,
+   "y": 22.4006,
+   "board_mm": {
+    "x_k": 90.6011,
+    "y_k": 77.5994,
+    "rot_k": 330.0,
+    "layer": "B.Cu",
+    "placed_drawer_frame_board": {
+     "x_k": 114.7,
+     "y_k": 80.66,
+     "rot_k": 270.0
+    }
+   },
+   "rotation_deg_dt_frame": 90.0,
+   "rotation_deg_xy_frame": 150.0,
+   "height_mm": 0.55,
+   "z_range": [
+    1.78,
+    2.33
+   ],
+   "courtyard_dt": [
+    [
+     15.165,
+     20.265
+    ],
+    [
+     15.165,
+     18.415
+    ],
+    [
+     14.235,
+     18.415
+    ],
+    [
+     14.235,
+     20.265
+    ]
+   ],
+   "courtyard_xy": [
+    [
+     -9.9675,
+     23.2658
+    ],
+    [
+     -8.3654,
+     22.3408
+    ],
+    [
+     -8.8304,
+     21.5354
+    ],
+    [
+     -10.4325,
+     22.4604
+    ]
+   ],
+   "courtyard_area_mm2": 1.72,
+   "dnp": false,
+   "board_only": false,
+   "note": "",
+   "repack_v03_pose": {
+    "ref": "R18",
+    "d": 14.7,
+    "t": 19.34,
+    "rot": 90,
+    "side": "bottom"
+   }
+  },
+  {
+   "ref": "R19",
+   "footprint": "Resistor_SMD:R_0402_1005Metric",
+   "side": "top",
+   "d": 0.0,
+   "t": 18.0,
+   "x": -15.5885,
+   "y": 9.0,
+   "board_mm": {
+    "x_k": 84.4115,
+    "y_k": 91.0,
+    "rot_k": 150.0,
+    "layer": "F.Cu",
+    "placed_drawer_frame_board": {
+     "x_k": 100.0,
+     "y_k": 82.0,
+     "rot_k": 90.0
+    }
+   },
+   "rotation_deg_dt_frame": 90.0,
+   "rotation_deg_xy_frame": 150.0,
+   "height_mm": 0.55,
+   "z_range": [
+    3.93,
+    4.48
+   ],
+   "courtyard_dt": [
+    [
+     0.465,
+     18.925
+    ],
+    [
+     0.465,
+     17.075
+    ],
+    [
+     -0.465,
+     17.075
+    ],
+    [
+     -0.465,
+     18.925
+    ]
+   ],
+   "courtyard_xy": [
+    [
+     -16.157,
+     9.8652
+    ],
+    [
+     -14.5549,
+     8.9402
+    ],
+    [
+     -15.0199,
+     8.1348
+    ],
+    [
+     -16.622,
+     9.0598
+    ]
+   ],
+   "courtyard_area_mm2": 1.721,
+   "dnp": false,
+   "board_only": false,
+   "note": "moved (U9 took its spot): I2C SDA pull-up beside J4",
+   "repack_v03_pose": {
+    "ref": "R19",
+    "d": 6.0,
+    "t": 26.5,
+    "rot": 0,
+    "side": "top"
+   },
+   "height_check": {
+    "allowed_mm": 0.98,
+    "limiting": "GNSS_cluster",
+    "under": [
+     {
+      "under": "GNSS_cluster",
+      "overlap_mm2": 0.925,
+      "allowed_mm": 0.98
+     }
+    ],
+    "pass": true
+   }
+  },
+  {
+   "ref": "R20",
+   "footprint": "Resistor_SMD:R_0402_1005Metric",
+   "side": "top",
+   "d": 1.2,
+   "t": 18.0,
+   "x": -14.9885,
+   "y": 10.0392,
+   "board_mm": {
+    "x_k": 85.0115,
+    "y_k": 89.9608,
+    "rot_k": 150.0,
+    "layer": "F.Cu",
+    "placed_drawer_frame_board": {
+     "x_k": 101.2,
+     "y_k": 82.0,
+     "rot_k": 90.0
+    }
+   },
+   "rotation_deg_dt_frame": 90.0,
+   "rotation_deg_xy_frame": 150.0,
+   "height_mm": 0.55,
+   "z_range": [
+    3.93,
+    4.48
+   ],
+   "courtyard_dt": [
+    [
+     1.665,
+     18.925
+    ],
+    [
+     1.665,
+     17.075
+    ],
+    [
+     0.735,
+     17.075
+    ],
+    [
+     0.735,
+     18.925
+    ]
+   ],
+   "courtyard_xy": [
+    [
+     -15.557,
+     10.9044
+    ],
+    [
+     -13.9549,
+     9.9794
+    ],
+    [
+     -14.4199,
+     9.174
+    ],
+    [
+     -16.022,
+     10.099
+    ]
+   ],
+   "courtyard_area_mm2": 1.721,
+   "dnp": false,
+   "board_only": false,
+   "note": "moved with R19: I2C SCL pull-up",
+   "repack_v03_pose": {
+    "ref": "R20",
+    "d": 6.0,
+    "t": 25.5,
+    "rot": 0,
+    "side": "top"
+   },
+   "height_check": {
+    "allowed_mm": 0.98,
+    "limiting": "GNSS_cluster",
+    "under": [
+     {
+      "under": "GNSS_cluster",
+      "overlap_mm2": 1.758,
+      "allowed_mm": 0.98
+     }
+    ],
+    "pass": true
+   }
+  },
+  {
+   "ref": "R23",
+   "footprint": "Resistor_SMD:R_0402_1005Metric",
+   "side": "top",
+   "d": -13.2,
+   "t": 29.5,
+   "x": -32.1477,
+   "y": 3.3185,
+   "board_mm": {
+    "x_k": 67.8523,
+    "y_k": 96.6815,
+    "rot_k": 60.0,
+    "layer": "F.Cu",
+    "placed_drawer_frame_board": {
+     "x_k": 86.8,
+     "y_k": 70.5,
+     "rot_k": 0.0
+    }
+   },
+   "rotation_deg_dt_frame": 0.0,
+   "rotation_deg_xy_frame": 60.0,
+   "height_mm": 0.55,
+   "z_range": [
+    3.93,
+    4.48
+   ],
+   "courtyard_dt": [
+    [
+     -12.275,
+     29.965
+    ],
+    [
+     -12.275,
+     29.035
+    ],
+    [
+     -14.125,
+     29.035
+    ],
+    [
+     -14.125,
+     29.965
+    ]
+   ],
+   "courtyard_xy": [
+    [
+     -32.088,
+     4.352
+    ],
+    [
+     -31.2825,
+     3.887
+    ],
+    [
+     -32.2075,
+     2.2849
+    ],
+    [
+     -33.013,
+     2.7499
+    ]
+   ],
+   "courtyard_area_mm2": 1.721,
+   "dnp": false,
+   "board_only": false,
+   "note": "",
+   "repack_v03_pose": {
+    "ref": "R23",
+    "d": -13.2,
+    "t": 29.5,
+    "rot": 0,
+    "side": "top"
+   },
+   "height_check": {
+    "allowed_mm": 3.48,
+    "limiting": "light underside substrate (worst-low 7.68)",
+    "under": [],
+    "pass": true
+   }
+  },
+  {
+   "ref": "R24",
+   "footprint": "Resistor_SMD:R_0402_1005Metric",
+   "side": "bottom",
+   "d": -17.3,
+   "t": 26.5,
+   "x": -31.5997,
+   "y": -1.7322,
+   "board_mm": {
+    "x_k": 68.4003,
+    "y_k": 101.7322,
+    "rot_k": 240.0,
+    "layer": "B.Cu",
+    "placed_drawer_frame_board": {
+     "x_k": 82.7,
+     "y_k": 73.5,
+     "rot_k": 180.0
+    }
+   },
+   "rotation_deg_dt_frame": 0.0,
+   "rotation_deg_xy_frame": 60.0,
+   "height_mm": 0.55,
+   "z_range": [
+    1.78,
+    2.33
+   ],
+   "courtyard_dt": [
+    [
+     -16.375,
+     26.965
+    ],
+    [
+     -16.375,
+     26.035
+    ],
+    [
+     -18.225,
+     26.035
+    ],
+    [
+     -18.225,
+     26.965
+    ]
+   ],
+   "courtyard_xy": [
+    [
+     -31.5399,
+     -0.6987
+    ],
+    [
+     -30.7345,
+     -1.1637
+    ],
+    [
+     -31.6595,
+     -2.7658
+    ],
+    [
+     -32.4649,
+     -2.3008
+    ]
+   ],
+   "courtyard_area_mm2": 1.721,
+   "dnp": false,
+   "board_only": false,
+   "note": "",
+   "repack_v03_pose": {
+    "ref": "R24",
+    "d": -17.3,
+    "t": 26.5,
+    "rot": 0,
+    "side": "bottom"
+   }
+  },
+  {
+   "ref": "R25",
+   "footprint": "Resistor_SMD:R_0402_1005Metric",
+   "side": "bottom",
+   "d": -16.6,
+   "t": 25.1,
+   "x": -30.0372,
+   "y": -1.826,
+   "board_mm": {
+    "x_k": 69.9628,
+    "y_k": 101.826,
+    "rot_k": 330.0,
+    "layer": "B.Cu",
+    "placed_drawer_frame_board": {
+     "x_k": 83.4,
+     "y_k": 74.9,
+     "rot_k": 270.0
+    }
+   },
+   "rotation_deg_dt_frame": 90.0,
+   "rotation_deg_xy_frame": 150.0,
+   "height_mm": 0.55,
+   "z_range": [
+    1.78,
+    2.33
+   ],
+   "courtyard_dt": [
+    [
+     -16.135,
+     26.025
+    ],
+    [
+     -16.135,
+     24.175
+    ],
+    [
+     -17.065,
+     24.175
+    ],
+    [
+     -17.065,
+     26.025
+    ]
+   ],
+   "courtyard_xy": [
+    [
+     -30.6058,
+     -0.9608
+    ],
+    [
+     -29.0037,
+     -1.8858
+    ],
+    [
+     -29.4687,
+     -2.6912
+    ],
+    [
+     -31.0708,
+     -1.7662
+    ]
+   ],
+   "courtyard_area_mm2": 1.72,
+   "dnp": false,
+   "board_only": false,
+   "note": "",
+   "repack_v03_pose": {
+    "ref": "R25",
+    "d": -16.6,
+    "t": 25.1,
+    "rot": 90,
+    "side": "bottom"
+   }
+  },
+  {
+   "ref": "R26",
+   "footprint": "Resistor_SMD:R_0402_1005Metric",
+   "side": "top",
+   "d": 1.6,
+   "t": 13.1,
+   "x": -10.5449,
+   "y": 7.9356,
+   "board_mm": {
+    "x_k": 89.4551,
+    "y_k": 92.0644,
+    "rot_k": 150.0,
+    "layer": "F.Cu",
+    "placed_drawer_frame_board": {
+     "x_k": 101.6,
+     "y_k": 86.9,
+     "rot_k": 90.0
+    }
+   },
+   "rotation_deg_dt_frame": 90.0,
+   "rotation_deg_xy_frame": 150.0,
+   "height_mm": 0.55,
+   "z_range": [
+    3.93,
+    4.48
+   ],
+   "courtyard_dt": [
+    [
+     2.065,
+     14.025
+    ],
+    [
+     2.065,
+     12.175
+    ],
+    [
+     1.135,
+     12.175
+    ],
+    [
+     1.135,
+     14.025
+    ]
+   ],
+   "courtyard_xy": [
+    [
+     -11.1135,
+     8.8008
+    ],
+    [
+     -9.5114,
+     7.8758
+    ],
+    [
+     -9.9764,
+     7.0704
+    ],
+    [
+     -11.5785,
+     7.9954
+    ]
+   ],
+   "courtyard_area_mm2": 1.721,
+   "dnp": false,
+   "board_only": false,
+   "note": "moved: rail-ready divider top over U1 pin 17 (brief: near U1 pin 17)",
+   "repack_v03_pose": {
+    "ref": "R26",
+    "d": -20.6,
+    "t": 24.0,
+    "rot": 0,
+    "side": "top"
+   },
+   "height_check": {
+    "allowed_mm": 0.98,
+    "limiting": "GNSS_cluster",
+    "under": [
+     {
+      "under": "GNSS_cluster",
+      "overlap_mm2": 1.758,
+      "allowed_mm": 0.98
+     }
+    ],
+    "pass": true
+   }
+  },
+  {
+   "ref": "R27",
+   "footprint": "Resistor_SMD:R_0402_1005Metric",
+   "side": "top",
+   "d": 2.8,
+   "t": 13.1,
+   "x": -9.9449,
+   "y": 8.9749,
+   "board_mm": {
+    "x_k": 90.0551,
+    "y_k": 91.0251,
+    "rot_k": 150.0,
+    "layer": "F.Cu",
+    "placed_drawer_frame_board": {
+     "x_k": 102.8,
+     "y_k": 86.9,
+     "rot_k": 90.0
+    }
+   },
+   "rotation_deg_dt_frame": 90.0,
+   "rotation_deg_xy_frame": 150.0,
+   "height_mm": 0.55,
+   "z_range": [
+    3.93,
+    4.48
+   ],
+   "courtyard_dt": [
+    [
+     3.265,
+     14.025
+    ],
+    [
+     3.265,
+     12.175
+    ],
+    [
+     2.335,
+     12.175
+    ],
+    [
+     2.335,
+     14.025
+    ]
+   ],
+   "courtyard_xy": [
+    [
+     -10.5135,
+     9.8401
+    ],
+    [
+     -8.9114,
+     8.9151
+    ],
+    [
+     -9.3764,
+     8.1097
+    ],
+    [
+     -10.9785,
+     9.0347
+    ]
+   ],
+   "courtyard_area_mm2": 1.72,
+   "dnp": false,
+   "board_only": false,
+   "note": "RSV_Q5b pose -> rail-ready divider bottom, next to R26",
+   "repack_v03_pose": {
+    "ref": "RSV_Q5b",
+    "d": -23.6,
+    "t": 21.0,
+    "rot": 90,
+    "side": "top"
+   },
+   "height_check": {
+    "allowed_mm": 0.98,
+    "limiting": "GNSS_cluster",
+    "under": [
+     {
+      "under": "GNSS_cluster",
+      "overlap_mm2": 1.758,
+      "allowed_mm": 0.98
+     }
+    ],
+    "pass": true
+   }
+  },
+  {
+   "ref": "R28",
+   "footprint": "Resistor_SMD:R_0402_1005Metric",
+   "side": "top",
+   "d": 8.2,
+   "t": 18.7,
+   "x": -12.0947,
+   "y": 16.4514,
+   "board_mm": {
+    "x_k": 87.9053,
+    "y_k": 83.5486,
+    "rot_k": 150.0,
+    "layer": "F.Cu",
+    "placed_drawer_frame_board": {
+     "x_k": 108.2,
+     "y_k": 81.3,
+     "rot_k": 90.0
+    }
+   },
+   "rotation_deg_dt_frame": 90.0,
+   "rotation_deg_xy_frame": 150.0,
+   "height_mm": 0.55,
+   "z_range": [
+    3.93,
+    4.48
+   ],
+   "courtyard_dt": [
+    [
+     8.665,
+     19.625
+    ],
+    [
+     8.665,
+     17.775
+    ],
+    [
+     7.735,
+     17.775
+    ],
+    [
+     7.735,
+     19.625
+    ]
+   ],
+   "courtyard_xy": [
+    [
+     -12.6632,
+     17.3166
+    ],
+    [
+     -11.0611,
+     16.3916
+    ],
+    [
+     -11.5261,
+     15.5862
+    ],
+    [
+     -13.1282,
+     16.5112
+    ]
+   ],
+   "courtyard_area_mm2": 1.721,
+   "dnp": false,
+   "board_only": false,
+   "note": "RSV_Q5d pose -> GNSS_RX 1 k limiter beside U1 pin 10",
+   "repack_v03_pose": {
+    "ref": "RSV_Q5d",
+    "d": -26.9,
+    "t": 18.0,
+    "rot": 90,
+    "side": "top"
+   },
+   "height_check": {
+    "allowed_mm": 0.98,
+    "limiting": "GNSS_cluster",
+    "under": [
+     {
+      "under": "GNSS_cluster",
+      "overlap_mm2": 1.758,
+      "allowed_mm": 0.98
+     }
+    ],
+    "pass": true
+   }
+  },
+  {
+   "ref": "R29",
+   "footprint": "Resistor_SMD:R_0402_1005Metric",
+   "side": "top",
+   "d": 8.2,
+   "t": 26.2,
+   "x": -18.5899,
+   "y": 20.2014,
+   "board_mm": {
+    "x_k": 81.4101,
+    "y_k": 79.7986,
+    "rot_k": 150.0,
+    "layer": "F.Cu",
+    "placed_drawer_frame_board": {
+     "x_k": 108.2,
+     "y_k": 73.8,
+     "rot_k": 90.0
+    }
+   },
+   "rotation_deg_dt_frame": 90.0,
+   "rotation_deg_xy_frame": 150.0,
+   "height_mm": 0.55,
+   "z_range": [
+    3.93,
+    4.48
+   ],
+   "courtyard_dt": [
+    [
+     8.665,
+     27.125
+    ],
+    [
+     8.665,
+     25.275
+    ],
+    [
+     7.735,
+     25.275
+    ],
+    [
+     7.735,
+     27.125
+    ]
+   ],
+   "courtyard_xy": [
+    [
+     -19.1584,
+     21.0666
+    ],
+    [
+     -17.5563,
+     20.1416
+    ],
+    [
+     -18.0213,
+     19.3362
+    ],
+    [
+     -19.6234,
+     20.2612
+    ]
+   ],
+   "courtyard_area_mm2": 1.721,
+   "dnp": false,
+   "board_only": false,
+   "note": "RSV_RAIL2 pose -> MIC_CLK 330 R beside U1 pin 4",
+   "repack_v03_pose": {
+    "ref": "RSV_RAIL2",
+    "d": -0.1,
+    "t": 25.5,
+    "rot": 90,
+    "side": "top"
+   },
+   "height_check": {
+    "allowed_mm": 0.98,
+    "limiting": "GNSS_cluster",
+    "under": [
+     {
+      "under": "GNSS_cluster",
+      "overlap_mm2": 1.758,
+      "allowed_mm": 0.98
+     }
+    ],
+    "pass": true
+   }
+  },
+  {
+   "ref": "SW2",
+   "footprint": "Button_Switch_SMD:SW_SPST_B3U-1000P",
+   "side": "bottom",
+   "d": -13.0,
+   "t": 27.4,
+   "x": -30.2291,
+   "y": 2.4417,
+   "board_mm": {
+    "x_k": 69.7709,
+    "y_k": 97.5583,
+    "rot_k": 240.0,
+    "layer": "B.Cu",
+    "placed_drawer_frame_board": {
+     "x_k": 87.0,
+     "y_k": 72.6,
+     "rot_k": 180.0
+    }
+   },
+   "rotation_deg_dt_frame": 0.0,
+   "rotation_deg_xy_frame": 60.0,
+   "height_mm": 1.6,
+   "z_range": [
+    0.73,
+    2.33
+   ],
+   "courtyard_dt": [
+    [
+     -10.605,
+     29.045
+    ],
+    [
+     -10.605,
+     25.755
+    ],
+    [
+     -15.395,
+     25.755
+    ],
+    [
+     -15.395,
+     29.045
+    ]
+   ],
+   "courtyard_xy": [
+    [
+     -30.4562,
+     5.3383
+    ],
+    [
+     -27.607,
+     3.6933
+    ],
+    [
+     -30.002,
+     -0.455
+    ],
+    [
+     -32.8512,
+     1.19
+    ]
+   ],
+   "courtyard_area_mm2": 15.759,
+   "dnp": false,
+   "board_only": false,
+   "note": "MOVED top -> bottom (brief: BOOT pressable from the Lid side); left of U1, above H2",
+   "repack_v03_pose": {
+    "ref": "SW2",
+    "d": 24.5,
+    "t": 17.9,
+    "rot": 0,
+    "side": "top"
+   }
+  },
+  {
+   "ref": "SW3",
+   "footprint": "Button_Switch_SMD:SW_SPST_B3U-1000P",
+   "side": "bottom",
+   "d": 24.2,
+   "t": 18.6,
+   "x": -4.0081,
+   "y": 30.2578,
+   "board_mm": {
+    "x_k": 95.9919,
+    "y_k": 69.7422,
+    "rot_k": 330.0,
+    "layer": "B.Cu",
+    "placed_drawer_frame_board": {
+     "x_k": 124.2,
+     "y_k": 81.4,
+     "rot_k": 270.0
+    }
+   },
+   "rotation_deg_dt_frame": 90.0,
+   "rotation_deg_xy_frame": 150.0,
+   "height_mm": 1.6,
+   "z_range": [
+    0.73,
+    2.33
+   ],
+   "courtyard_dt": [
+    [
+     25.845,
+     20.995
+    ],
+    [
+     25.845,
+     16.205
+    ],
+    [
+     22.555,
+     16.205
+    ],
+    [
+     22.555,
+     20.995
+    ]
+   ],
+   "courtyard_xy": [
+    [
+     -5.2597,
+     32.8799
+    ],
+    [
+     -1.1114,
+     30.4849
+    ],
+    [
+     -2.7564,
+     27.6357
+    ],
+    [
+     -6.9047,
+     30.0307
+    ]
+   ],
+   "courtyard_area_mm2": 15.759,
+   "dnp": false,
+   "board_only": false,
+   "note": "MOVED top -> bottom (brief: RESET pressable from the Lid side); right wing under the DNP compass",
+   "repack_v03_pose": {
+    "ref": "SW3",
+    "d": 7.2,
+    "t": 13.7,
+    "rot": 0,
+    "side": "top"
+   }
+  },
+  {
+   "ref": "TP1",
+   "footprint": "TestPoint:TestPoint_Pad_D1.0mm",
+   "side": "top",
+   "d": 4.5,
+   "t": 19.5,
+   "x": -14.6375,
+   "y": 13.6471,
+   "board_mm": {
+    "x_k": 85.3625,
+    "y_k": 86.3529,
+    "rot_k": 60.0,
+    "layer": "F.Cu",
+    "placed_drawer_frame_board": {
+     "x_k": 104.5,
+     "y_k": 80.5,
+     "rot_k": 0.0
+    }
+   },
+   "rotation_deg_dt_frame": 0.0,
+   "rotation_deg_xy_frame": 60.0,
+   "height_mm": 0.0,
+   "z_range": [
+    3.93,
+    3.93
+   ],
+   "courtyard_dt": [
+    [
+     4.75,
+     20.4657
+    ],
+    [
+     4.9393,
+     20.3956
+    ],
+    [
+     5.1106,
+     20.2888
+    ],
+    [
+     5.2569,
+     20.1498
+    ],
+    [
+     5.3722,
+     19.9841
+    ],
+    [
+     5.4518,
+     19.7986
+    ],
+    [
+     5.4924,
+     19.6009
+    ],
+    [
+     5.495,
+     19.5
+    ],
+    [
+     5.4924,
+     19.3991
+    ],
+    [
+     5.4518,
+     19.2014
+    ],
+    [
+     5.3722,
+     19.0159
+    ],
+    [
+     5.2569,
+     18.8502
+    ],
+    [
+     5.1106,
+     18.7112
+    ],
+    [
+     4.9393,
+     18.6044
+    ],
+    [
+     4.75,
+     18.5343
+    ],
+    [
+     4.5505,
+     18.5037
+    ],
+    [
+     4.3489,
+     18.514
+    ],
+    [
+     4.1535,
+     18.5645
+    ],
+    [
+     3.9723,
+     18.6534
+    ],
+    [
+     3.8127,
+     18.777
+    ],
+    [
+     3.6812,
+     18.9301
+    ],
+    [
+     3.5833,
+     19.1066
+    ],
+    [
+     3.5229,
+     19.2992
+    ],
+    [
+     3.5024,
+     19.5
+    ],
+    [
+     3.5229,
+     19.7008
+    ],
+    [
+     3.5833,
+     19.8934
+    ],
+    [
+     3.6812,
+     20.0699
+    ],
+    [
+     3.8127,
+     20.223
+    ],
+    [
+     3.9723,
+     20.3466
+    ],
+    [
+     4.1535,
+     20.4355
+    ],
+    [
+     4.3489,
+     20.486
+    ],
+    [
+     4.5505,
+     20.4963
+    ]
+   ],
+   "courtyard_xy": [
+    [
+     -15.3488,
+     14.3465
+    ],
+    [
+     -15.1935,
+     14.4754
+    ],
+    [
+     -15.0153,
+     14.5703
+    ],
+    [
+     -14.8218,
+     14.6275
+    ],
+    [
+     -14.6206,
+     14.6445
+    ],
+    [
+     -14.4202,
+     14.6207
+    ],
+    [
+     -14.2287,
+     14.557
+    ],
+    [
+     -14.14,
+     14.5088
+    ],
+    [
+     -14.0539,
+     14.4561
+    ],
+    [
+     -13.903,
+     14.3221
+    ],
+    [
+     -13.7822,
+     14.1604
+    ],
+    [
+     -13.6963,
+     13.9777
+    ],
+    [
+     -13.6491,
+     13.7815
+    ],
+    [
+     -13.6422,
+     13.5798
+    ],
+    [
+     -13.6762,
+     13.3808
+    ],
+    [
+     -13.7494,
+     13.1927
+    ],
+    [
+     -13.8591,
+     13.0233
+    ],
+    [
+     -14.0006,
+     12.8793
+    ],
+    [
+     -14.1682,
+     12.7668
+    ],
+    [
+     -14.355,
+     12.6904
+    ],
+    [
+     -14.5533,
+     12.6531
+    ],
+    [
+     -14.7552,
+     12.6565
+    ],
+    [
+     -14.9521,
+     12.7005
+    ],
+    [
+     -15.1363,
+     12.7832
+    ],
+    [
+     -15.2999,
+     12.9013
+    ],
+    [
+     -15.4365,
+     13.0499
+    ],
+    [
+     -15.5404,
+     13.223
+    ],
+    [
+     -15.6073,
+     13.4134
+    ],
+    [
+     -15.6345,
+     13.6134
+    ],
+    [
+     -15.6209,
+     13.8148
+    ],
+    [
+     -15.5669,
+     14.0093
+    ],
+    [
+     -15.4751,
+     14.189
+    ]
+   ],
+   "courtyard_area_mm2": 3.105,
+   "dnp": false,
+   "board_only": true,
+   "note": "",
+   "repack_v03_pose": {
+    "ref": "TP1",
+    "d": 4.5,
+    "t": 19.5,
+    "rot": 0,
+    "side": "top"
+   },
+   "height_check": {
+    "allowed_mm": 0.98,
+    "limiting": "GNSS_cluster",
+    "under": [
+     {
+      "under": "GNSS_cluster",
+      "overlap_mm2": 3.113,
+      "allowed_mm": 0.98
+     }
+    ],
+    "pass": true
+   }
+  },
+  {
+   "ref": "TP2",
+   "footprint": "TestPoint:TestPoint_Pad_D1.0mm",
+   "side": "top",
+   "d": 2.5,
+   "t": 19.5,
+   "x": -15.6375,
+   "y": 11.9151,
+   "board_mm": {
+    "x_k": 84.3625,
+    "y_k": 88.0849,
+    "rot_k": 60.0,
+    "layer": "F.Cu",
+    "placed_drawer_frame_board": {
+     "x_k": 102.5,
+     "y_k": 80.5,
+     "rot_k": 0.0
+    }
+   },
+   "rotation_deg_dt_frame": 0.0,
+   "rotation_deg_xy_frame": 60.0,
+   "height_mm": 0.0,
+   "z_range": [
+    3.93,
+    3.93
+   ],
+   "courtyard_dt": [
+    [
+     2.75,
+     20.4657
+    ],
+    [
+     2.9393,
+     20.3956
+    ],
+    [
+     3.1106,
+     20.2888
+    ],
+    [
+     3.2569,
+     20.1498
+    ],
+    [
+     3.3722,
+     19.9841
+    ],
+    [
+     3.4518,
+     19.7986
+    ],
+    [
+     3.4924,
+     19.6009
+    ],
+    [
+     3.495,
+     19.5
+    ],
+    [
+     3.4924,
+     19.3991
+    ],
+    [
+     3.4518,
+     19.2014
+    ],
+    [
+     3.3722,
+     19.0159
+    ],
+    [
+     3.2569,
+     18.8502
+    ],
+    [
+     3.1106,
+     18.7112
+    ],
+    [
+     2.9393,
+     18.6044
+    ],
+    [
+     2.75,
+     18.5343
+    ],
+    [
+     2.5505,
+     18.5037
+    ],
+    [
+     2.3489,
+     18.514
+    ],
+    [
+     2.1535,
+     18.5645
+    ],
+    [
+     1.9723,
+     18.6534
+    ],
+    [
+     1.8127,
+     18.777
+    ],
+    [
+     1.6812,
+     18.9301
+    ],
+    [
+     1.5833,
+     19.1066
+    ],
+    [
+     1.5229,
+     19.2992
+    ],
+    [
+     1.5024,
+     19.5
+    ],
+    [
+     1.5229,
+     19.7008
+    ],
+    [
+     1.5833,
+     19.8934
+    ],
+    [
+     1.6812,
+     20.0699
+    ],
+    [
+     1.8127,
+     20.223
+    ],
+    [
+     1.9723,
+     20.3466
+    ],
+    [
+     2.1535,
+     20.4355
+    ],
+    [
+     2.3489,
+     20.486
+    ],
+    [
+     2.5505,
+     20.4963
+    ]
+   ],
+   "courtyard_xy": [
+    [
+     -16.3488,
+     12.6144
+    ],
+    [
+     -16.1935,
+     12.7433
+    ],
+    [
+     -16.0153,
+     12.8383
+    ],
+    [
+     -15.8218,
+     12.8955
+    ],
+    [
+     -15.6206,
+     12.9125
+    ],
+    [
+     -15.4202,
+     12.8886
+    ],
+    [
+     -15.2287,
+     12.825
+    ],
+    [
+     -15.14,
+     12.7768
+    ],
+    [
+     -15.0539,
+     12.7241
+    ],
+    [
+     -14.903,
+     12.59
+    ],
+    [
+     -14.7822,
+     12.4284
+    ],
+    [
+     -14.6963,
+     12.2457
+    ],
+    [
+     -14.6491,
+     12.0495
+    ],
+    [
+     -14.6422,
+     11.8477
+    ],
+    [
+     -14.6762,
+     11.6487
+    ],
+    [
+     -14.7494,
+     11.4606
+    ],
+    [
+     -14.8591,
+     11.2912
+    ],
+    [
+     -15.0006,
+     11.1472
+    ],
+    [
+     -15.1682,
+     11.0348
+    ],
+    [
+     -15.355,
+     10.9583
+    ],
+    [
+     -15.5533,
+     10.921
+    ],
+    [
+     -15.7552,
+     10.9245
+    ],
+    [
+     -15.9521,
+     10.9685
+    ],
+    [
+     -16.1363,
+     11.0511
+    ],
+    [
+     -16.2999,
+     11.1693
+    ],
+    [
+     -16.4365,
+     11.3179
+    ],
+    [
+     -16.5404,
+     11.4909
+    ],
+    [
+     -16.6073,
+     11.6813
+    ],
+    [
+     -16.6345,
+     11.8814
+    ],
+    [
+     -16.6209,
+     12.0827
+    ],
+    [
+     -16.5669,
+     12.2772
+    ],
+    [
+     -16.4751,
+     12.4569
+    ]
+   ],
+   "courtyard_area_mm2": 3.105,
+   "dnp": false,
+   "board_only": true,
+   "note": "",
+   "repack_v03_pose": {
+    "ref": "TP2",
+    "d": 2.5,
+    "t": 19.5,
+    "rot": 0,
+    "side": "top"
+   },
+   "height_check": {
+    "allowed_mm": 0.98,
+    "limiting": "GNSS_cluster",
+    "under": [
+     {
+      "under": "GNSS_cluster",
+      "overlap_mm2": 3.113,
+      "allowed_mm": 0.98
+     }
+    ],
+    "pass": true
+   }
+  },
+  {
+   "ref": "TP3",
+   "footprint": "TestPoint:TestPoint_Pad_D1.0mm",
+   "side": "top",
+   "d": 4.5,
+   "t": 17.5,
+   "x": -12.9054,
+   "y": 12.6471,
+   "board_mm": {
+    "x_k": 87.0946,
+    "y_k": 87.3529,
+    "rot_k": 60.0,
+    "layer": "F.Cu",
+    "placed_drawer_frame_board": {
+     "x_k": 104.5,
+     "y_k": 82.5,
+     "rot_k": 0.0
+    }
+   },
+   "rotation_deg_dt_frame": 0.0,
+   "rotation_deg_xy_frame": 60.0,
+   "height_mm": 0.0,
+   "z_range": [
+    3.93,
+    3.93
+   ],
+   "courtyard_dt": [
+    [
+     4.75,
+     18.4657
+    ],
+    [
+     4.9393,
+     18.3956
+    ],
+    [
+     5.1106,
+     18.2888
+    ],
+    [
+     5.2569,
+     18.1498
+    ],
+    [
+     5.3722,
+     17.9841
+    ],
+    [
+     5.4518,
+     17.7986
+    ],
+    [
+     5.4924,
+     17.6009
+    ],
+    [
+     5.495,
+     17.5
+    ],
+    [
+     5.4924,
+     17.3991
+    ],
+    [
+     5.4518,
+     17.2014
+    ],
+    [
+     5.3722,
+     17.0159
+    ],
+    [
+     5.2569,
+     16.8502
+    ],
+    [
+     5.1106,
+     16.7112
+    ],
+    [
+     4.9393,
+     16.6044
+    ],
+    [
+     4.75,
+     16.5343
+    ],
+    [
+     4.5505,
+     16.5037
+    ],
+    [
+     4.3489,
+     16.514
+    ],
+    [
+     4.1535,
+     16.5645
+    ],
+    [
+     3.9723,
+     16.6534
+    ],
+    [
+     3.8127,
+     16.777
+    ],
+    [
+     3.6812,
+     16.9301
+    ],
+    [
+     3.5833,
+     17.1066
+    ],
+    [
+     3.5229,
+     17.2992
+    ],
+    [
+     3.5024,
+     17.5
+    ],
+    [
+     3.5229,
+     17.7008
+    ],
+    [
+     3.5833,
+     17.8934
+    ],
+    [
+     3.6812,
+     18.0699
+    ],
+    [
+     3.8127,
+     18.223
+    ],
+    [
+     3.9723,
+     18.3466
+    ],
+    [
+     4.1535,
+     18.4355
+    ],
+    [
+     4.3489,
+     18.486
+    ],
+    [
+     4.5505,
+     18.4963
+    ]
+   ],
+   "courtyard_xy": [
+    [
+     -13.6168,
+     13.3465
+    ],
+    [
+     -13.4614,
+     13.4754
+    ],
+    [
+     -13.2833,
+     13.5703
+    ],
+    [
+     -13.0897,
+     13.6275
+    ],
+    [
+     -12.8886,
+     13.6445
+    ],
+    [
+     -12.6881,
+     13.6207
+    ],
+    [
+     -12.4966,
+     13.557
+    ],
+    [
+     -12.4079,
+     13.5088
+    ],
+    [
+     -12.3219,
+     13.4561
+    ],
+    [
+     -12.1709,
+     13.3221
+    ],
+    [
+     -12.0501,
+     13.1604
+    ],
+    [
+     -11.9643,
+     12.9777
+    ],
+    [
+     -11.917,
+     12.7815
+    ],
+    [
+     -11.9102,
+     12.5798
+    ],
+    [
+     -11.9441,
+     12.3808
+    ],
+    [
+     -12.0174,
+     12.1927
+    ],
+    [
+     -12.1271,
+     12.0233
+    ],
+    [
+     -12.2685,
+     11.8793
+    ],
+    [
+     -12.4361,
+     11.7668
+    ],
+    [
+     -12.623,
+     11.6904
+    ],
+    [
+     -12.8213,
+     11.6531
+    ],
+    [
+     -13.0231,
+     11.6565
+    ],
+    [
+     -13.2201,
+     11.7005
+    ],
+    [
+     -13.4042,
+     11.7832
+    ],
+    [
+     -13.5679,
+     11.9013
+    ],
+    [
+     -13.7045,
+     12.0499
+    ],
+    [
+     -13.8084,
+     12.223
+    ],
+    [
+     -13.8752,
+     12.4134
+    ],
+    [
+     -13.9025,
+     12.6134
+    ],
+    [
+     -13.8889,
+     12.8148
+    ],
+    [
+     -13.8349,
+     13.0093
+    ],
+    [
+     -13.743,
+     13.189
+    ]
+   ],
+   "courtyard_area_mm2": 3.105,
+   "dnp": false,
+   "board_only": true,
+   "note": "",
+   "repack_v03_pose": {
+    "ref": "TP3",
+    "d": 4.5,
+    "t": 17.5,
+    "rot": 0,
+    "side": "top"
+   },
+   "height_check": {
+    "allowed_mm": 0.98,
+    "limiting": "GNSS_cluster",
+    "under": [
+     {
+      "under": "GNSS_cluster",
+      "overlap_mm2": 3.113,
+      "allowed_mm": 0.98
+     }
+    ],
+    "pass": true
+   }
+  },
+  {
+   "ref": "TP4",
+   "footprint": "TestPoint:TestPoint_Pad_D1.0mm",
+   "side": "top",
+   "d": 4.5,
+   "t": 21.5,
+   "x": -16.3695,
+   "y": 14.6471,
+   "board_mm": {
+    "x_k": 83.6305,
+    "y_k": 85.3529,
+    "rot_k": 60.0,
+    "layer": "F.Cu",
+    "placed_drawer_frame_board": {
+     "x_k": 104.5,
+     "y_k": 78.5,
+     "rot_k": 0.0
+    }
+   },
+   "rotation_deg_dt_frame": 0.0,
+   "rotation_deg_xy_frame": 60.0,
+   "height_mm": 0.0,
+   "z_range": [
+    3.93,
+    3.93
+   ],
+   "courtyard_dt": [
+    [
+     4.75,
+     22.4657
+    ],
+    [
+     4.9393,
+     22.3956
+    ],
+    [
+     5.1106,
+     22.2888
+    ],
+    [
+     5.2569,
+     22.1498
+    ],
+    [
+     5.3722,
+     21.9841
+    ],
+    [
+     5.4518,
+     21.7986
+    ],
+    [
+     5.4924,
+     21.6009
+    ],
+    [
+     5.495,
+     21.5
+    ],
+    [
+     5.4924,
+     21.3991
+    ],
+    [
+     5.4518,
+     21.2014
+    ],
+    [
+     5.3722,
+     21.0159
+    ],
+    [
+     5.2569,
+     20.8502
+    ],
+    [
+     5.1106,
+     20.7112
+    ],
+    [
+     4.9393,
+     20.6044
+    ],
+    [
+     4.75,
+     20.5343
+    ],
+    [
+     4.5505,
+     20.5037
+    ],
+    [
+     4.3489,
+     20.514
+    ],
+    [
+     4.1535,
+     20.5645
+    ],
+    [
+     3.9723,
+     20.6534
+    ],
+    [
+     3.8127,
+     20.777
+    ],
+    [
+     3.6812,
+     20.9301
+    ],
+    [
+     3.5833,
+     21.1066
+    ],
+    [
+     3.5229,
+     21.2992
+    ],
+    [
+     3.5024,
+     21.5
+    ],
+    [
+     3.5229,
+     21.7008
+    ],
+    [
+     3.5833,
+     21.8934
+    ],
+    [
+     3.6812,
+     22.0699
+    ],
+    [
+     3.8127,
+     22.223
+    ],
+    [
+     3.9723,
+     22.3466
+    ],
+    [
+     4.1535,
+     22.4355
+    ],
+    [
+     4.3489,
+     22.486
+    ],
+    [
+     4.5505,
+     22.4963
+    ]
+   ],
+   "courtyard_xy": [
+    [
+     -17.0809,
+     15.3465
+    ],
+    [
+     -16.9255,
+     15.4754
+    ],
+    [
+     -16.7474,
+     15.5703
+    ],
+    [
+     -16.5538,
+     15.6275
+    ],
+    [
+     -16.3527,
+     15.6445
+    ],
+    [
+     -16.1522,
+     15.6207
+    ],
+    [
+     -15.9607,
+     15.557
+    ],
+    [
+     -15.872,
+     15.5088
+    ],
+    [
+     -15.786,
+     15.4561
+    ],
+    [
+     -15.6351,
+     15.3221
+    ],
+    [
+     -15.5142,
+     15.1604
+    ],
+    [
+     -15.4284,
+     14.9777
+    ],
+    [
+     -15.3811,
+     14.7815
+    ],
+    [
+     -15.3743,
+     14.5798
+    ],
+    [
+     -15.4082,
+     14.3808
+    ],
+    [
+     -15.4815,
+     14.1927
+    ],
+    [
+     -15.5912,
+     14.0233
+    ],
+    [
+     -15.7326,
+     13.8793
+    ],
+    [
+     -15.9002,
+     13.7668
+    ],
+    [
+     -16.0871,
+     13.6904
+    ],
+    [
+     -16.2854,
+     13.6531
+    ],
+    [
+     -16.4872,
+     13.6565
+    ],
+    [
+     -16.6842,
+     13.7005
+    ],
+    [
+     -16.8683,
+     13.7832
+    ],
+    [
+     -17.032,
+     13.9013
+    ],
+    [
+     -17.1686,
+     14.0499
+    ],
+    [
+     -17.2725,
+     14.223
+    ],
+    [
+     -17.3393,
+     14.4134
+    ],
+    [
+     -17.3666,
+     14.6134
+    ],
+    [
+     -17.353,
+     14.8148
+    ],
+    [
+     -17.299,
+     15.0093
+    ],
+    [
+     -17.2071,
+     15.189
+    ]
+   ],
+   "courtyard_area_mm2": 3.105,
+   "dnp": false,
+   "board_only": true,
+   "note": "",
+   "repack_v03_pose": {
+    "ref": "TP4",
+    "d": 4.5,
+    "t": 21.5,
+    "rot": 0,
+    "side": "top"
+   },
+   "height_check": {
+    "allowed_mm": 0.98,
+    "limiting": "GNSS_cluster",
+    "under": [
+     {
+      "under": "GNSS_cluster",
+      "overlap_mm2": 3.113,
+      "allowed_mm": 0.98
+     }
+    ],
+    "pass": true
+   }
+  },
+  {
+   "ref": "TP7",
+   "footprint": "TestPoint:TestPoint_Pad_D1.0mm",
+   "side": "top",
+   "d": 6.5,
+   "t": 17.5,
+   "x": -11.9054,
+   "y": 14.3792,
+   "board_mm": {
+    "x_k": 88.0946,
+    "y_k": 85.6208,
+    "rot_k": 60.0,
+    "layer": "F.Cu",
+    "placed_drawer_frame_board": {
+     "x_k": 106.5,
+     "y_k": 82.5,
+     "rot_k": 0.0
+    }
+   },
+   "rotation_deg_dt_frame": 0.0,
+   "rotation_deg_xy_frame": 60.0,
+   "height_mm": 0.0,
+   "z_range": [
+    3.93,
+    3.93
+   ],
+   "courtyard_dt": [
+    [
+     6.75,
+     18.4657
+    ],
+    [
+     6.9393,
+     18.3956
+    ],
+    [
+     7.1106,
+     18.2888
+    ],
+    [
+     7.2569,
+     18.1498
+    ],
+    [
+     7.3722,
+     17.9841
+    ],
+    [
+     7.4518,
+     17.7986
+    ],
+    [
+     7.4924,
+     17.6009
+    ],
+    [
+     7.495,
+     17.5
+    ],
+    [
+     7.4924,
+     17.3991
+    ],
+    [
+     7.4518,
+     17.2014
+    ],
+    [
+     7.3722,
+     17.0159
+    ],
+    [
+     7.2569,
+     16.8502
+    ],
+    [
+     7.1106,
+     16.7112
+    ],
+    [
+     6.9393,
+     16.6044
+    ],
+    [
+     6.75,
+     16.5343
+    ],
+    [
+     6.5505,
+     16.5037
+    ],
+    [
+     6.3489,
+     16.514
+    ],
+    [
+     6.1535,
+     16.5645
+    ],
+    [
+     5.9723,
+     16.6534
+    ],
+    [
+     5.8127,
+     16.777
+    ],
+    [
+     5.6812,
+     16.9301
+    ],
+    [
+     5.5833,
+     17.1066
+    ],
+    [
+     5.5229,
+     17.2992
+    ],
+    [
+     5.5024,
+     17.5
+    ],
+    [
+     5.5229,
+     17.7008
+    ],
+    [
+     5.5833,
+     17.8934
+    ],
+    [
+     5.6812,
+     18.0699
+    ],
+    [
+     5.8127,
+     18.223
+    ],
+    [
+     5.9723,
+     18.3466
+    ],
+    [
+     6.1535,
+     18.4355
+    ],
+    [
+     6.3489,
+     18.486
+    ],
+    [
+     6.5505,
+     18.4963
+    ]
+   ],
+   "courtyard_xy": [
+    [
+     -12.6168,
+     15.0785
+    ],
+    [
+     -12.4614,
+     15.2074
+    ],
+    [
+     -12.2833,
+     15.3024
+    ],
+    [
+     -12.0897,
+     15.3596
+    ],
+    [
+     -11.8886,
+     15.3766
+    ],
+    [
+     -11.6881,
+     15.3527
+    ],
+    [
+     -11.4966,
+     15.2891
+    ],
+    [
+     -11.4079,
+     15.2409
+    ],
+    [
+     -11.3219,
+     15.1882
+    ],
+    [
+     -11.1709,
+     15.0541
+    ],
+    [
+     -11.0501,
+     14.8925
+    ],
+    [
+     -10.9643,
+     14.7098
+    ],
+    [
+     -10.917,
+     14.5136
+    ],
+    [
+     -10.9102,
+     14.3118
+    ],
+    [
+     -10.9441,
+     14.1128
+    ],
+    [
+     -11.0174,
+     13.9247
+    ],
+    [
+     -11.1271,
+     13.7553
+    ],
+    [
+     -11.2685,
+     13.6113
+    ],
+    [
+     -11.4361,
+     13.4989
+    ],
+    [
+     -11.623,
+     13.4224
+    ],
+    [
+     -11.8213,
+     13.3851
+    ],
+    [
+     -12.0231,
+     13.3886
+    ],
+    [
+     -12.2201,
+     13.4326
+    ],
+    [
+     -12.4042,
+     13.5152
+    ],
+    [
+     -12.5679,
+     13.6334
+    ],
+    [
+     -12.7045,
+     13.782
+    ],
+    [
+     -12.8084,
+     13.955
+    ],
+    [
+     -12.8752,
+     14.1454
+    ],
+    [
+     -12.9025,
+     14.3455
+    ],
+    [
+     -12.8889,
+     14.5468
+    ],
+    [
+     -12.8349,
+     14.7413
+    ],
+    [
+     -12.743,
+     14.921
+    ]
+   ],
+   "courtyard_area_mm2": 3.105,
+   "dnp": false,
+   "board_only": true,
+   "note": "",
+   "repack_v03_pose": {
+    "ref": "TP7",
+    "d": 6.5,
+    "t": 17.5,
+    "rot": 0,
+    "side": "top"
+   },
+   "height_check": {
+    "allowed_mm": 0.98,
+    "limiting": "GNSS_cluster",
+    "under": [
+     {
+      "under": "GNSS_cluster",
+      "overlap_mm2": 3.113,
+      "allowed_mm": 0.98
+     }
+    ],
+    "pass": true
+   }
+  },
+  {
+   "ref": "TP8",
+   "footprint": "TestPoint:TestPoint_Pad_D1.0mm",
+   "side": "top",
+   "d": 6.5,
+   "t": 21.5,
+   "x": -15.3695,
+   "y": 16.3792,
+   "board_mm": {
+    "x_k": 84.6305,
+    "y_k": 83.6208,
+    "rot_k": 60.0,
+    "layer": "F.Cu",
+    "placed_drawer_frame_board": {
+     "x_k": 106.5,
+     "y_k": 78.5,
+     "rot_k": 0.0
+    }
+   },
+   "rotation_deg_dt_frame": 0.0,
+   "rotation_deg_xy_frame": 60.0,
+   "height_mm": 0.0,
+   "z_range": [
+    3.93,
+    3.93
+   ],
+   "courtyard_dt": [
+    [
+     6.75,
+     22.4657
+    ],
+    [
+     6.9393,
+     22.3956
+    ],
+    [
+     7.1106,
+     22.2888
+    ],
+    [
+     7.2569,
+     22.1498
+    ],
+    [
+     7.3722,
+     21.9841
+    ],
+    [
+     7.4518,
+     21.7986
+    ],
+    [
+     7.4924,
+     21.6009
+    ],
+    [
+     7.495,
+     21.5
+    ],
+    [
+     7.4924,
+     21.3991
+    ],
+    [
+     7.4518,
+     21.2014
+    ],
+    [
+     7.3722,
+     21.0159
+    ],
+    [
+     7.2569,
+     20.8502
+    ],
+    [
+     7.1106,
+     20.7112
+    ],
+    [
+     6.9393,
+     20.6044
+    ],
+    [
+     6.75,
+     20.5343
+    ],
+    [
+     6.5505,
+     20.5037
+    ],
+    [
+     6.3489,
+     20.514
+    ],
+    [
+     6.1535,
+     20.5645
+    ],
+    [
+     5.9723,
+     20.6534
+    ],
+    [
+     5.8127,
+     20.777
+    ],
+    [
+     5.6812,
+     20.9301
+    ],
+    [
+     5.5833,
+     21.1066
+    ],
+    [
+     5.5229,
+     21.2992
+    ],
+    [
+     5.5024,
+     21.5
+    ],
+    [
+     5.5229,
+     21.7008
+    ],
+    [
+     5.5833,
+     21.8934
+    ],
+    [
+     5.6812,
+     22.0699
+    ],
+    [
+     5.8127,
+     22.223
+    ],
+    [
+     5.9723,
+     22.3466
+    ],
+    [
+     6.1535,
+     22.4355
+    ],
+    [
+     6.3489,
+     22.486
+    ],
+    [
+     6.5505,
+     22.4963
+    ]
+   ],
+   "courtyard_xy": [
+    [
+     -16.0809,
+     17.0785
+    ],
+    [
+     -15.9255,
+     17.2074
+    ],
+    [
+     -15.7474,
+     17.3024
+    ],
+    [
+     -15.5538,
+     17.3596
+    ],
+    [
+     -15.3527,
+     17.3766
+    ],
+    [
+     -15.1522,
+     17.3527
+    ],
+    [
+     -14.9607,
+     17.2891
+    ],
+    [
+     -14.872,
+     17.2409
+    ],
+    [
+     -14.786,
+     17.1882
+    ],
+    [
+     -14.6351,
+     17.0541
+    ],
+    [
+     -14.5142,
+     16.8925
+    ],
+    [
+     -14.4284,
+     16.7098
+    ],
+    [
+     -14.3811,
+     16.5136
+    ],
+    [
+     -14.3743,
+     16.3118
+    ],
+    [
+     -14.4082,
+     16.1128
+    ],
+    [
+     -14.4815,
+     15.9247
+    ],
+    [
+     -14.5912,
+     15.7553
+    ],
+    [
+     -14.7326,
+     15.6113
+    ],
+    [
+     -14.9002,
+     15.4989
+    ],
+    [
+     -15.0871,
+     15.4224
+    ],
+    [
+     -15.2854,
+     15.3851
+    ],
+    [
+     -15.4872,
+     15.3886
+    ],
+    [
+     -15.6842,
+     15.4326
+    ],
+    [
+     -15.8683,
+     15.5152
+    ],
+    [
+     -16.032,
+     15.6334
+    ],
+    [
+     -16.1686,
+     15.782
+    ],
+    [
+     -16.2725,
+     15.955
+    ],
+    [
+     -16.3393,
+     16.1454
+    ],
+    [
+     -16.3666,
+     16.3455
+    ],
+    [
+     -16.353,
+     16.5468
+    ],
+    [
+     -16.299,
+     16.7413
+    ],
+    [
+     -16.2071,
+     16.921
+    ]
+   ],
+   "courtyard_area_mm2": 3.105,
+   "dnp": false,
+   "board_only": true,
+   "note": "",
+   "repack_v03_pose": {
+    "ref": "TP8",
+    "d": 6.5,
+    "t": 21.5,
+    "rot": 0,
+    "side": "top"
+   },
+   "height_check": {
+    "allowed_mm": 0.98,
+    "limiting": "GNSS_cluster",
+    "under": [
+     {
+      "under": "GNSS_cluster",
+      "overlap_mm2": 3.113,
+      "allowed_mm": 0.98
+     }
+    ],
+    "pass": true
+   }
+  },
+  {
+   "ref": "TP9",
+   "footprint": "TestPoint:TestPoint_Pad_D1.0mm",
+   "side": "top",
+   "d": 8.5,
+   "t": 21.5,
+   "x": -14.3695,
+   "y": 18.1112,
+   "board_mm": {
+    "x_k": 85.6305,
+    "y_k": 81.8888,
+    "rot_k": 60.0,
+    "layer": "F.Cu",
+    "placed_drawer_frame_board": {
+     "x_k": 108.5,
+     "y_k": 78.5,
+     "rot_k": 0.0
+    }
+   },
+   "rotation_deg_dt_frame": 0.0,
+   "rotation_deg_xy_frame": 60.0,
+   "height_mm": 0.0,
+   "z_range": [
+    3.93,
+    3.93
+   ],
+   "courtyard_dt": [
+    [
+     8.75,
+     22.4657
+    ],
+    [
+     8.9393,
+     22.3956
+    ],
+    [
+     9.1106,
+     22.2888
+    ],
+    [
+     9.2569,
+     22.1498
+    ],
+    [
+     9.3722,
+     21.9841
+    ],
+    [
+     9.4518,
+     21.7986
+    ],
+    [
+     9.4924,
+     21.6009
+    ],
+    [
+     9.495,
+     21.5
+    ],
+    [
+     9.4924,
+     21.3991
+    ],
+    [
+     9.4518,
+     21.2014
+    ],
+    [
+     9.3722,
+     21.0159
+    ],
+    [
+     9.2569,
+     20.8502
+    ],
+    [
+     9.1106,
+     20.7112
+    ],
+    [
+     8.9393,
+     20.6044
+    ],
+    [
+     8.75,
+     20.5343
+    ],
+    [
+     8.5505,
+     20.5037
+    ],
+    [
+     8.3489,
+     20.514
+    ],
+    [
+     8.1535,
+     20.5645
+    ],
+    [
+     7.9723,
+     20.6534
+    ],
+    [
+     7.8127,
+     20.777
+    ],
+    [
+     7.6812,
+     20.9301
+    ],
+    [
+     7.5833,
+     21.1066
+    ],
+    [
+     7.5229,
+     21.2992
+    ],
+    [
+     7.5024,
+     21.5
+    ],
+    [
+     7.5229,
+     21.7008
+    ],
+    [
+     7.5833,
+     21.8934
+    ],
+    [
+     7.6812,
+     22.0699
+    ],
+    [
+     7.8127,
+     22.223
+    ],
+    [
+     7.9723,
+     22.3466
+    ],
+    [
+     8.1535,
+     22.4355
+    ],
+    [
+     8.3489,
+     22.486
+    ],
+    [
+     8.5505,
+     22.4963
+    ]
+   ],
+   "courtyard_xy": [
+    [
+     -15.0809,
+     18.8106
+    ],
+    [
+     -14.9255,
+     18.9395
+    ],
+    [
+     -14.7474,
+     19.0344
+    ],
+    [
+     -14.5538,
+     19.0916
+    ],
+    [
+     -14.3527,
+     19.1086
+    ],
+    [
+     -14.1522,
+     19.0848
+    ],
+    [
+     -13.9607,
+     19.0211
+    ],
+    [
+     -13.872,
+     18.9729
+    ],
+    [
+     -13.786,
+     18.9202
+    ],
+    [
+     -13.6351,
+     18.7862
+    ],
+    [
+     -13.5142,
+     18.6245
+    ],
+    [
+     -13.4284,
+     18.4418
+    ],
+    [
+     -13.3811,
+     18.2456
+    ],
+    [
+     -13.3743,
+     18.0439
+    ],
+    [
+     -13.4082,
+     17.8449
+    ],
+    [
+     -13.4815,
+     17.6568
+    ],
+    [
+     -13.5912,
+     17.4874
+    ],
+    [
+     -13.7326,
+     17.3434
+    ],
+    [
+     -13.9002,
+     17.2309
+    ],
+    [
+     -14.0871,
+     17.1545
+    ],
+    [
+     -14.2854,
+     17.1172
+    ],
+    [
+     -14.4872,
+     17.1206
+    ],
+    [
+     -14.6842,
+     17.1646
+    ],
+    [
+     -14.8683,
+     17.2473
+    ],
+    [
+     -15.032,
+     17.3654
+    ],
+    [
+     -15.1686,
+     17.514
+    ],
+    [
+     -15.2725,
+     17.6871
+    ],
+    [
+     -15.3393,
+     17.8775
+    ],
+    [
+     -15.3666,
+     18.0775
+    ],
+    [
+     -15.353,
+     18.2789
+    ],
+    [
+     -15.299,
+     18.4734
+    ],
+    [
+     -15.2071,
+     18.6531
+    ]
+   ],
+   "courtyard_area_mm2": 3.105,
+   "dnp": false,
+   "board_only": true,
+   "note": "new r10: PWR_GATE_SVC probe 2.0 mm centre-centre from TP8 GND (service ON = short to GND)",
+   "repack_v03_pose": null,
+   "height_check": {
+    "allowed_mm": 0.98,
+    "limiting": "GNSS_cluster",
+    "under": [
+     {
+      "under": "GNSS_cluster",
+      "overlap_mm2": 3.113,
+      "allowed_mm": 0.98
+     }
+    ],
+    "pass": true
+   }
+  },
+  {
+   "ref": "TP10",
+   "footprint": "TestPoint:TestPoint_Pad_D1.0mm",
+   "side": "top",
+   "d": -7.5,
+   "t": 27.55,
+   "x": -27.609,
+   "y": 7.2798,
+   "board_mm": {
+    "x_k": 72.391,
+    "y_k": 92.7202,
+    "rot_k": 60.0,
+    "layer": "F.Cu",
+    "placed_drawer_frame_board": {
+     "x_k": 92.5,
+     "y_k": 72.45,
+     "rot_k": 0.0
+    }
+   },
+   "rotation_deg_dt_frame": 0.0,
+   "rotation_deg_xy_frame": 60.0,
+   "height_mm": 0.0,
+   "z_range": [
+    3.93,
+    3.93
+   ],
+   "courtyard_dt": [
+    [
+     -7.25,
+     28.5157
+    ],
+    [
+     -7.0607,
+     28.4456
+    ],
+    [
+     -6.8894,
+     28.3388
+    ],
+    [
+     -6.7431,
+     28.1998
+    ],
+    [
+     -6.6278,
+     28.0341
+    ],
+    [
+     -6.5482,
+     27.8486
+    ],
+    [
+     -6.5076,
+     27.6509
+    ],
+    [
+     -6.505,
+     27.55
+    ],
+    [
+     -6.5076,
+     27.4491
+    ],
+    [
+     -6.5482,
+     27.2514
+    ],
+    [
+     -6.6278,
+     27.0659
+    ],
+    [
+     -6.7431,
+     26.9002
+    ],
+    [
+     -6.8894,
+     26.7612
+    ],
+    [
+     -7.0607,
+     26.6544
+    ],
+    [
+     -7.25,
+     26.5843
+    ],
+    [
+     -7.4495,
+     26.5537
+    ],
+    [
+     -7.6511,
+     26.564
+    ],
+    [
+     -7.8465,
+     26.6145
+    ],
+    [
+     -8.0277,
+     26.7034
+    ],
+    [
+     -8.1873,
+     26.827
+    ],
+    [
+     -8.3188,
+     26.9801
+    ],
+    [
+     -8.4167,
+     27.1566
+    ],
+    [
+     -8.4771,
+     27.3492
+    ],
+    [
+     -8.4976,
+     27.55
+    ],
+    [
+     -8.4771,
+     27.7508
+    ],
+    [
+     -8.4167,
+     27.9434
+    ],
+    [
+     -8.3188,
+     28.1199
+    ],
+    [
+     -8.1873,
+     28.273
+    ],
+    [
+     -8.0277,
+     28.3966
+    ],
+    [
+     -7.8465,
+     28.4855
+    ],
+    [
+     -7.6511,
+     28.536
+    ],
+    [
+     -7.4495,
+     28.5463
+    ]
+   ],
+   "courtyard_xy": [
+    [
+     -28.3203,
+     7.9792
+    ],
+    [
+     -28.165,
+     8.1081
+    ],
+    [
+     -27.9868,
+     8.203
+    ],
+    [
+     -27.7933,
+     8.2602
+    ],
+    [
+     -27.5921,
+     8.2772
+    ],
+    [
+     -27.3917,
+     8.2534
+    ],
+    [
+     -27.2002,
+     8.1897
+    ],
+    [
+     -27.1115,
+     8.1415
+    ],
+    [
+     -27.0254,
+     8.0888
+    ],
+    [
+     -26.8745,
+     7.9548
+    ],
+    [
+     -26.7537,
+     7.7931
+    ],
+    [
+     -26.6678,
+     7.6104
+    ],
+    [
+     -26.6206,
+     7.4142
+    ],
+    [
+     -26.6137,
+     7.2125
+    ],
+    [
+     -26.6477,
+     7.0135
+    ],
+    [
+     -26.7209,
+     6.8254
+    ],
+    [
+     -26.8306,
+     6.656
+    ],
+    [
+     -26.9721,
+     6.512
+    ],
+    [
+     -27.1397,
+     6.3995
+    ],
+    [
+     -27.3265,
+     6.3231
+    ],
+    [
+     -27.5249,
+     6.2858
+    ],
+    [
+     -27.7267,
+     6.2892
+    ],
+    [
+     -27.9237,
+     6.3332
+    ],
+    [
+     -28.1078,
+     6.4159
+    ],
+    [
+     -28.2714,
+     6.534
+    ],
+    [
+     -28.408,
+     6.6826
+    ],
+    [
+     -28.5119,
+     6.8557
+    ],
+    [
+     -28.5788,
+     7.0461
+    ],
+    [
+     -28.606,
+     7.2461
+    ],
+    [
+     -28.5924,
+     7.4475
+    ],
+    [
+     -28.5385,
+     7.642
+    ],
+    [
+     -28.4466,
+     7.8217
+    ]
+   ],
+   "courtyard_area_mm2": 3.105,
+   "dnp": false,
+   "board_only": true,
+   "note": "new r10: VLED out probe. second [D]: moved from (-9.05, 25.3) off J4's north exit onto the VLED 0.8 F.Cu segment at (-7.5, 27.55) above J4's courtyard (top side, Lid-reachable); courtyard t 26.50..28.60 clears J4 (t <= 26.44) and R10 (d <= -8.62)",
+   "repack_v03_pose": null,
+   "height_check": {
+    "allowed_mm": 3.48,
+    "limiting": "light underside substrate (worst-low 7.68)",
+    "under": [],
+    "pass": true
+   }
+  },
+  {
+   "ref": "U1",
+   "footprint": "echoes_fab:ESP32-S3-WROOM-1U_ThermalVias_FAB",
+   "side": "bottom",
+   "d": -0.15,
+   "t": 21.7,
+   "x": -18.8678,
+   "y": 10.7201,
+   "board_mm": {
+    "x_k": 81.1322,
+    "y_k": 89.2799,
+    "rot_k": 240.0,
+    "layer": "B.Cu",
+    "placed_drawer_frame_board": {
+     "x_k": 99.85,
+     "y_k": 78.3,
+     "rot_k": 180.0
+    }
+   },
+   "rotation_deg_dt_frame": 0.0,
+   "rotation_deg_xy_frame": 60.0,
+   "height_mm": 3.35,
+   "z_range": [
+    -1.02,
+    2.33
+   ],
+   "courtyard_dt": [
+    [
+     9.595,
+     31.545
+    ],
+    [
+     9.595,
+     11.405
+    ],
+    [
+     -9.895,
+     11.405
+    ],
+    [
+     -9.895,
+     31.545
+    ]
+   ],
+   "courtyard_xy": [
+    [
+     -22.5213,
+     24.082
+    ],
+    [
+     -5.0795,
+     14.012
+    ],
+    [
+     -14.8245,
+     -2.8668
+    ],
+    [
+     -32.2663,
+     7.2032
+    ]
+   ],
+   "courtyard_area_mm2": 392.529,
+   "dnp": false,
+   "board_only": false,
+   "note": "",
+   "repack_v03_pose": {
+    "ref": "U1",
+    "d": -0.15,
+    "t": 21.7,
+    "rot": 0,
+    "side": "bottom"
+   }
+  },
+  {
+   "ref": "U2",
+   "footprint": "Package_SO:SOIC-8-1EP_3.9x4.9mm_P1.27mm_EP2.41x3.3mm",
+   "side": "bottom",
+   "d": 16.5,
+   "t": 23.25,
+   "x": -11.8851,
+   "y": 25.9144,
+   "board_mm": {
+    "x_k": 88.1149,
+    "y_k": 74.0856,
+    "rot_k": 240.0,
+    "layer": "B.Cu",
+    "placed_drawer_frame_board": {
+     "x_k": 116.5,
+     "y_k": 76.75,
+     "rot_k": 180.0
+    }
+   },
+   "rotation_deg_dt_frame": 0.0,
+   "rotation_deg_xy_frame": 60.0,
+   "height_mm": 1.75,
+   "z_range": [
+    0.58,
+    2.33
+   ],
+   "courtyard_dt": [
+    [
+     18.695,
+     25.945
+    ],
+    [
+     18.695,
+     25.705
+    ],
+    [
+     20.195,
+     25.705
+    ],
+    [
+     20.195,
+     20.795
+    ],
+    [
+     18.695,
+     20.795
+    ],
+    [
+     18.695,
+     20.555
+    ],
+    [
+     14.305,
+     20.555
+    ],
+    [
+     14.305,
+     20.795
+    ],
+    [
+     12.805,
+     20.795
+    ],
+    [
+     12.805,
+     25.705
+    ],
+    [
+     14.305,
+     25.705
+    ],
+    [
+     14.305,
+     25.945
+    ]
+   ],
+   "courtyard_xy": [
+    [
+     -13.1215,
+     29.1628
+    ],
+    [
+     -12.9137,
+     29.0428
+    ],
+    [
+     -12.1637,
+     30.3419
+    ],
+    [
+     -7.9115,
+     27.8869
+    ],
+    [
+     -8.6615,
+     26.5878
+    ],
+    [
+     -8.4537,
+     26.4678
+    ],
+    [
+     -10.6487,
+     22.666
+    ],
+    [
+     -10.8565,
+     22.786
+    ],
+    [
+     -11.6065,
+     21.487
+    ],
+    [
+     -15.8587,
+     23.942
+    ],
+    [
+     -15.1087,
+     25.241
+    ],
+    [
+     -15.3165,
+     25.361
+    ]
+   ],
+   "courtyard_area_mm2": 38.392,
+   "dnp": false,
+   "board_only": false,
+   "note": "",
+   "repack_v03_pose": {
+    "ref": "U2",
+    "d": 16.5,
+    "t": 23.25,
+    "rot": 0,
+    "side": "bottom"
+   }
+  },
+  {
+   "ref": "U3",
+   "footprint": "Package_TO_SOT_SMD:SOT-23-5",
+   "side": "top",
+   "d": 14.0,
+   "t": 27.6,
+   "x": -16.9023,
+   "y": 25.9244,
+   "board_mm": {
+    "x_k": 83.0977,
+    "y_k": 74.0756,
+    "rot_k": 60.0,
+    "layer": "F.Cu",
+    "placed_drawer_frame_board": {
+     "x_k": 114.0,
+     "y_k": 72.4,
+     "rot_k": 0.0
+    }
+   },
+   "rotation_deg_dt_frame": 0.0,
+   "rotation_deg_xy_frame": 60.0,
+   "height_mm": 1.45,
+   "z_range": [
+    3.93,
+    5.38
+   ],
+   "courtyard_dt": [
+    [
+     15.045,
+     29.295
+    ],
+    [
+     15.045,
+     29.095
+    ],
+    [
+     16.045,
+     29.095
+    ],
+    [
+     16.045,
+     27.995
+    ],
+    [
+     15.045,
+     27.995
+    ],
+    [
+     15.045,
+     27.205
+    ],
+    [
+     16.045,
+     27.205
+    ],
+    [
+     16.045,
+     26.105
+    ],
+    [
+     15.045,
+     26.105
+    ],
+    [
+     15.045,
+     25.905
+    ],
+    [
+     12.955,
+     25.905
+    ],
+    [
+     12.955,
+     26.105
+    ],
+    [
+     11.955,
+     26.105
+    ],
+    [
+     11.955,
+     29.095
+    ],
+    [
+     12.955,
+     29.095
+    ],
+    [
+     12.955,
+     29.295
+    ]
+   ],
+   "courtyard_xy": [
+    [
+     -17.8477,
+     27.6769
+    ],
+    [
+     -17.6745,
+     27.5769
+    ],
+    [
+     -17.1745,
+     28.4429
+    ],
+    [
+     -16.2219,
+     27.8929
+    ],
+    [
+     -16.7219,
+     27.0269
+    ],
+    [
+     -16.0377,
+     26.6319
+    ],
+    [
+     -15.5377,
+     27.4979
+    ],
+    [
+     -14.5851,
+     26.9479
+    ],
+    [
+     -15.0851,
+     26.0819
+    ],
+    [
+     -14.9119,
+     25.9819
+    ],
+    [
+     -15.9569,
+     24.1719
+    ],
+    [
+     -16.1301,
+     24.2719
+    ],
+    [
+     -16.6301,
+     23.4058
+    ],
+    [
+     -19.2195,
+     24.9008
+    ],
+    [
+     -18.7195,
+     25.7669
+    ],
+    [
+     -18.8927,
+     25.8669
+    ]
+   ],
+   "courtyard_area_mm2": 12.275,
+   "dnp": false,
+   "board_only": false,
+   "note": "",
+   "repack_v03_pose": {
+    "ref": "U3",
+    "d": 14.0,
+    "t": 27.6,
+    "rot": 0,
+    "side": "top"
+   },
+   "height_check": {
+    "allowed_mm": 3.48,
+    "limiting": "light underside substrate (worst-low 7.68)",
+    "under": [],
+    "pass": true
+   }
+  },
+  {
+   "ref": "U6",
+   "footprint": "Package_LGA:LGA-12_2x2mm_P0.5mm",
+   "side": "top",
+   "d": 24.5,
+   "t": 19.0,
+   "x": -4.2045,
+   "y": 30.7176,
+   "board_mm": {
+    "x_k": 95.7955,
+    "y_k": 69.2824,
+    "rot_k": 60.0,
+    "layer": "F.Cu",
+    "placed_drawer_frame_board": {
+     "x_k": 124.5,
+     "y_k": 81.0,
+     "rot_k": 0.0
+    }
+   },
+   "rotation_deg_dt_frame": 0.0,
+   "rotation_deg_xy_frame": 60.0,
+   "height_mm": 0.7,
+   "z_range": [
+    3.93,
+    4.63
+   ],
+   "courtyard_dt": [
+    [
+     25.745,
+     20.245
+    ],
+    [
+     25.745,
+     17.755
+    ],
+    [
+     23.255,
+     17.755
+    ],
+    [
+     23.255,
+     20.245
+    ]
+   ],
+   "courtyard_xy": [
+    [
+     -4.6602,
+     32.4183
+    ],
+    [
+     -2.5038,
+     31.1733
+    ],
+    [
+     -3.7488,
+     29.0169
+    ],
+    [
+     -5.9052,
+     30.2619
+    ]
+   ],
+   "courtyard_area_mm2": 6.2,
+   "dnp": true,
+   "board_only": false,
+   "note": "DNP compass fallback (study-4 spot taken by U3 / C7 in v03): right wing, far from Q1 / Q5 / U10 / J2",
+   "repack_v03_pose": null,
+   "height_check": {
+    "allowed_mm": 3.48,
+    "limiting": "light underside substrate (worst-low 7.68)",
+    "under": [],
+    "pass": true
+   }
+  },
+  {
+   "ref": "U8",
+   "footprint": "echoes_fab:NXP_XQFN-8_SOT902-3_1.6x1.6mm_P0.5mm",
+   "side": "bottom",
+   "d": -22.6,
+   "t": 19.7,
+   "x": -28.3607,
+   "y": -9.7222,
+   "board_mm": {
+    "x_k": 71.6393,
+    "y_k": 109.7222,
+    "rot_k": 240.0,
+    "layer": "B.Cu",
+    "placed_drawer_frame_board": {
+     "x_k": 77.4,
+     "y_k": 80.3,
+     "rot_k": 180.0
+    }
+   },
+   "rotation_deg_dt_frame": 0.0,
+   "rotation_deg_xy_frame": 60.0,
+   "height_mm": 0.5,
+   "z_range": [
+    1.83,
+    2.33
+   ],
+   "courtyard_dt": [
+    [
+     -21.405,
+     20.895
+    ],
+    [
+     -21.405,
+     18.505
+    ],
+    [
+     -23.795,
+     18.505
+    ],
+    [
+     -23.795,
+     20.895
+    ]
+   ],
+   "courtyard_xy": [
+    [
+     -28.7981,
+     -8.0898
+    ],
+    [
+     -26.7283,
+     -9.2848
+    ],
+    [
+     -27.9233,
+     -11.3546
+    ],
+    [
+     -29.9931,
+     -10.1596
+    ]
+   ],
+   "courtyard_area_mm2": 5.712,
+   "dnp": false,
+   "board_only": false,
+   "note": "",
+   "repack_v03_pose": {
+    "ref": "U8",
+    "d": -22.6,
+    "t": 19.7,
+    "rot": 0,
+    "side": "bottom"
+   }
+  },
+  {
+   "ref": "U9",
+   "footprint": "Package_TO_SOT_SMD:SOT-23-6",
+   "side": "top",
+   "d": 12.3,
+   "t": 18.6,
+   "x": -9.9581,
+   "y": 19.9521,
+   "board_mm": {
+    "x_k": 90.0419,
+    "y_k": 80.0479,
+    "rot_k": 150.0,
+    "layer": "F.Cu",
+    "placed_drawer_frame_board": {
+     "x_k": 112.3,
+     "y_k": 81.4,
+     "rot_k": 90.0
+    }
+   },
+   "rotation_deg_dt_frame": 90.0,
+   "rotation_deg_xy_frame": 150.0,
+   "height_mm": 1.45,
+   "z_range": [
+    3.93,
+    5.38
+   ],
+   "courtyard_dt": [
+    [
+     13.795,
+     20.645
+    ],
+    [
+     13.795,
+     19.645
+    ],
+    [
+     13.995,
+     19.645
+    ],
+    [
+     13.995,
+     17.555
+    ],
+    [
+     13.795,
+     17.555
+    ],
+    [
+     13.795,
+     16.555
+    ],
+    [
+     10.805,
+     16.555
+    ],
+    [
+     10.805,
+     17.555
+    ],
+    [
+     10.605,
+     17.555
+    ],
+    [
+     10.605,
+     19.645
+    ],
+    [
+     10.805,
+     19.645
+    ],
+    [
+     10.805,
+     20.645
+    ]
+   ],
+   "courtyard_xy": [
+    [
+     -10.9816,
+     22.2693
+    ],
+    [
+     -10.1156,
+     21.7693
+    ],
+    [
+     -10.0156,
+     21.9425
+    ],
+    [
+     -8.2056,
+     20.8975
+    ],
+    [
+     -8.3056,
+     20.7243
+    ],
+    [
+     -7.4396,
+     20.2243
+    ],
+    [
+     -8.9346,
+     17.6349
+    ],
+    [
+     -9.8006,
+     18.1349
+    ],
+    [
+     -9.9006,
+     17.9617
+    ],
+    [
+     -11.7106,
+     19.0067
+    ],
+    [
+     -11.6106,
+     19.1799
+    ],
+    [
+     -12.4766,
+     19.6799
+    ]
+   ],
+   "courtyard_area_mm2": 13.065,
+   "dnp": false,
+   "board_only": false,
+   "note": "moved from (-8.8, 29.6): the USB pins 13 / 14 sit on the module's +d edge; outside the light GNSS cluster (allowed 0.98 < 1.45) and the WROOM +d escape corridor; under the provisional bank C183 / C184 (option-1) spots | board revision routing completion : (13.7, 21.6, 90) -> (12.3, 18.6, 90): re-placed between J1 and U1 in the +d corridor so USB_DP / USB_DN run through it as a coupled F.Cu pair (pins 6->1 and 4->3 flow-through); courtyard d >= 10.61 stays east of the binding light GNSS cluster height zone (d <= 10.55; a first try at (11.25, 22.8) violated it); under the provisional bank C183 spot (advisory only, as before)",
+   "repack_v03_pose": {
+    "ref": "U9",
+    "d": -8.8,
+    "t": 29.6,
+    "rot": 0,
+    "side": "top"
+   },
+   "height_check": {
+    "allowed_mm": 3.48,
+    "limiting": "light underside substrate (worst-low 7.68)",
+    "under": [
+     {
+      "under": "bank C183 (provisional, advisory)",
+      "overlap_mm2": 11.49,
+      "allowed_mm": 1.38
+     }
+    ],
+    "pass": true
+   }
+  },
+  {
+   "ref": "U10",
+   "footprint": "Package_TO_SOT_SMD:SOT-23-6",
+   "side": "top",
+   "d": -13.2,
+   "t": 27.3,
+   "x": -30.2425,
+   "y": 2.2185,
+   "board_mm": {
+    "x_k": 69.7575,
+    "y_k": 97.7815,
+    "rot_k": 60.0,
+    "layer": "F.Cu",
+    "placed_drawer_frame_board": {
+     "x_k": 86.8,
+     "y_k": 72.7,
+     "rot_k": 0.0
+    }
+   },
+   "rotation_deg_dt_frame": 0.0,
+   "rotation_deg_xy_frame": 60.0,
+   "height_mm": 1.45,
+   "z_range": [
+    3.93,
+    5.38
+   ],
+   "courtyard_dt": [
+    [
+     -12.155,
+     28.995
+    ],
+    [
+     -12.155,
+     28.795
+    ],
+    [
+     -11.155,
+     28.795
+    ],
+    [
+     -11.155,
+     25.805
+    ],
+    [
+     -12.155,
+     25.805
+    ],
+    [
+     -12.155,
+     25.605
+    ],
+    [
+     -14.245,
+     25.605
+    ],
+    [
+     -14.245,
+     25.805
+    ],
+    [
+     -15.245,
+     25.805
+    ],
+    [
+     -15.245,
+     28.795
+    ],
+    [
+     -14.245,
+     28.795
+    ],
+    [
+     -14.245,
+     28.995
+    ]
+   ],
+   "courtyard_xy": [
+    [
+     -31.1879,
+     3.971
+    ],
+    [
+     -31.0147,
+     3.871
+    ],
+    [
+     -30.5147,
+     4.737
+    ],
+    [
+     -27.9253,
+     3.242
+    ],
+    [
+     -28.4253,
+     2.376
+    ],
+    [
+     -28.2521,
+     2.276
+    ],
+    [
+     -29.2971,
+     0.466
+    ],
+    [
+     -29.4703,
+     0.566
+    ],
+    [
+     -29.9703,
+     -0.3001
+    ],
+    [
+     -32.5597,
+     1.1949
+    ],
+    [
+     -32.0597,
+     2.061
+    ],
+    [
+     -32.2329,
+     2.161
+    ]
+   ],
+   "courtyard_area_mm2": 13.065,
+   "dnp": false,
+   "board_only": false,
+   "note": "",
+   "repack_v03_pose": {
+    "ref": "U10",
+    "d": -13.2,
+    "t": 27.3,
+    "rot": 0,
+    "side": "top"
+   },
+   "height_check": {
+    "allowed_mm": 3.48,
+    "limiting": "light underside substrate (worst-low 7.68)",
+    "under": [],
+    "pass": true
+   }
+  }
+ ],
+ "count": {
+  "top": 46,
+  "bottom": 26
+ }
+}

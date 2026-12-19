@@ -1,0 +1,423 @@
+{
+  "schema_id": "echoes.pcb.limits",
+  "schema_version": "2.1.0",
+  "artifact_kind": "template",
+  "design_id": "DemoBoard",
+  "cad_family": "cad/DemoFamily",
+  "identity": {
+    "limits_id": "demo_r1_51f37ca727f1",
+    "cad_run_id": "demo_r1",
+    "family_git_commit": "0000000000000000000000000000000000000000",
+    "family_tree_dirty": false,
+    "param_overrides": {},
+    "param_overrides_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+    "modules": [
+      {
+        "path": "cad/DemoFamily/01_components/demo_layout.py",
+        "sha256": "ff22e8e421a35eb8ca1730e59edd9c1f128c65803d706700c67ff23a68204ae6"
+      }
+    ],
+    "modules_tree_sha256": "825dcf06b7747f1b7ec57fcf70d8caab55cc1cf0b429cce042b5e5c4f56f996a",
+    "exporter": null,
+    "schema_sha256": "c94b066493b72ba27e0b9546a4d0b9032a0e87e9762dfcf8b12bb61fd97bc46f",
+    "pcb_side_inputs_sha256": null,
+    "exported_at": null,
+    "source_snapshot": null,
+    "input_id": "51f37ca727f1f34e324dffd0a9ddede746804abf477bec9e56d60611a5fecfb8",
+    "describes_sha256": "ea43151e5a57c2ce5e8b75bd547b9e55bc81b3957bd146842037b91a38eec12c",
+    "transforms_sha256": "8f3984a04e194d368169e2af77b5c0a4d95ff8c7a8042310b8798f52896921c9"
+  },
+  "describes": {
+    "claim": "illustrative_only",
+    "source_function": "GENERIC TEMPLATE (artifact_kind=template; DemoBoard, synthetic family; family_git_commit is all zeros; module hash is of a literal string; schema hash is real; exporter null). Shows every section of the contract; never an operational limits input. The ExampleBoard worked example is design-owned: ExampleBoardPCB/00_intent/cad_link.md section 7"
+  },
+  "frames": {
+    "cad": {
+      "id": "demo_cad",
+      "origin": "enclosure pocket centre at the floor, Z 0",
+      "x": "right",
+      "y": "up (toward the cable slot)",
+      "z": "toward the roof",
+      "handedness": "right",
+      "angle_convention": "CCW positive about +Z, 0 along +X, as seen looking toward -Z",
+      "length_unit": "mm",
+      "angle_unit": "deg",
+      "board_top_is": "+z"
+    }
+  },
+  "transforms": {
+    "kicad": {
+      "origin_offset_mm": [
+        100.0,
+        100.0
+      ],
+      "x": "x_kicad = x_cad + origin_offset_mm[0]",
+      "y": "y_kicad = -y_cad + origin_offset_mm[1]",
+      "rotation_top": "rot_kicad = rot_cad (KiCad displays the board from +Z with Y down; CCW on screen == CCW in CAD)",
+      "rotation_bottom": "rot_kicad = (-rot_cad) mod 360, footprint flipped to B.* (KiCad's bottom-side rotation is measured mirrored)",
+      "side_map": {
+        "top": "F",
+        "bottom": "B"
+      },
+      "note": "aux origin set to (100,100) in the .kicad_pcb so pos/drill exports with --use-drill-file-origin are CAD-framed"
+    },
+    "step": {
+      "export_command": "kicad-cli pcb export step --user-origin=100x100mm --subst-models --no-dnp --no-unspecified -o board.step DemoBoard.kicad_pcb  (flags to be confirmed at G0)",
+      "xy": "x_step = x_cad ; y_step = y_cad (KiCad STEP export is right-handed with Y up; the user origin removes origin_offset_mm)",
+      "z": "z_cad = z_step + (cad_constraints.board.z_top - measured_step_z_of_board_top_mm)",
+      "z_offset_source": "measured at G0 by `pcbsys step-cal` (kicad-cli pcb export step --no-components --include-tracks --include-pads; OpenCASCADE reader): STEP z of the top outer-copper pad face = measured_step_z_of_board_top_mm (KiCad 9.0.8: t - 0.05); never assumed",
+      "measured_step_z_of_board_top_mm": null
+    },
+    "calibration": {
+      "status": "unverified",
+      "report_path": null,
+      "report_sha256": null,
+      "toolchain_lock_sha256": null
+    }
+  },
+  "cad_constraints": {
+    "board": {
+      "z_bottom": 2.0,
+      "z_top": 3.0,
+      "thickness_mm": 1.0,
+      "thickness_options_mm": [
+        1.0,
+        1.2
+      ],
+      "layer_count": 4,
+      "fabrication_profile_id": "fab_4l_std_1oz_v1"
+    },
+    "z_levels": {
+      "floor": 0.0,
+      "standoff_top": 2.0,
+      "roof_underside": 8.0
+    },
+    "outline": {
+      "polygon": [
+        [
+          -10.0,
+          -10.0
+        ],
+        [
+          10.0,
+          -10.0
+        ],
+        [
+          10.0,
+          10.0
+        ],
+        [
+          -10.0,
+          10.0
+        ]
+      ],
+      "tessellation_chord_mm": 0.05,
+      "derived_from": [
+        "demo_layout.pocket 21 x 21 minus clearances.board_edge_to_wall_mm 0.5 per side"
+      ]
+    },
+    "cutouts": [
+      {
+        "id": "cable_slot",
+        "polygon": [
+          [
+            -2.0,
+            6.0
+          ],
+          [
+            2.0,
+            6.0
+          ],
+          [
+            2.0,
+            8.0
+          ],
+          [
+            -2.0,
+            8.0
+          ]
+        ],
+        "reason": "cable passes through the board plane",
+        "derived_from": [
+          "demo_layout.cable_envelope (already includes its clearance)"
+        ]
+      }
+    ],
+    "holes": [
+      {
+        "id": "HOLE_1",
+        "xy": [
+          -7.5,
+          -7.5
+        ],
+        "drill_mm": 2.4,
+        "keepout_dia_mm": 5.0,
+        "kind": "capture",
+        "plated": false
+      },
+      {
+        "id": "HOLE_2",
+        "xy": [
+          7.5,
+          -7.5
+        ],
+        "drill_mm": 2.4,
+        "keepout_dia_mm": 5.0,
+        "kind": "capture",
+        "plated": false
+      }
+    ],
+    "keepouts": [
+      {
+        "id": "antenna_zone",
+        "polygon": [
+          [
+            4.0,
+            2.0
+          ],
+          [
+            10.0,
+            2.0
+          ],
+          [
+            10.0,
+            10.0
+          ],
+          [
+            4.0,
+            10.0
+          ]
+        ],
+        "layers": [
+          "F.Cu",
+          "In1.Cu",
+          "In2.Cu",
+          "B.Cu"
+        ],
+        "forbids": [
+          "copper",
+          "tracks",
+          "vias",
+          "pours",
+          "components_bottom"
+        ],
+        "reason": "demo_layout.antenna_zone: no copper on any layer under the module antenna"
+      }
+    ],
+    "height_envelopes": [
+      {
+        "id": "roof",
+        "polygon": [
+          [
+            -10.0,
+            -10.0
+          ],
+          [
+            10.0,
+            -10.0
+          ],
+          [
+            10.0,
+            10.0
+          ],
+          [
+            -10.0,
+            10.0
+          ]
+        ],
+        "side": "top",
+        "z_limit_abs": 7.75,
+        "available_height_mm": 4.75,
+        "includes_clearance_mm": 0.25
+      },
+      {
+        "id": "floor",
+        "polygon": [
+          [
+            -10.0,
+            -10.0
+          ],
+          [
+            10.0,
+            -10.0
+          ],
+          [
+            10.0,
+            10.0
+          ],
+          [
+            -10.0,
+            10.0
+          ]
+        ],
+        "side": "bottom",
+        "z_limit_abs": 0.25,
+        "available_height_mm": 1.75,
+        "includes_clearance_mm": 0.25
+      }
+    ],
+    "overhang_allowances": [
+      {
+        "id": "conn_nose",
+        "polygon": [
+          [
+            -4.0,
+            -11.0
+          ],
+          [
+            4.0,
+            -11.0
+          ],
+          [
+            4.0,
+            -9.9
+          ],
+          [
+            -4.0,
+            -9.9
+          ]
+        ],
+        "side": "top",
+        "max_beyond_outline_mm": 1.0,
+        "allowed_roles": [
+          "CONN_J1"
+        ]
+      }
+    ],
+    "anchors": [
+      {
+        "role": "CONN_J1",
+        "kind": "connector",
+        "constraint": {
+          "type": "ray",
+          "angle_deg": 270,
+          "radius_mm": 10.2,
+          "rot_deg": 0,
+          "z_axis": 4.6
+        },
+        "tol_xy_mm": 0.15,
+        "tol_deg": 1.0,
+        "tol_z_mm": 0.15,
+        "datum": "connector shell front centre"
+      },
+      {
+        "role": "HOLE_1",
+        "kind": "hole",
+        "constraint": {
+          "type": "point",
+          "xy": [
+            -7.5,
+            -7.5
+          ],
+          "rot_deg": 0
+        },
+        "tol_xy_mm": 0.1,
+        "tol_deg": 0.0,
+        "tol_z_mm": 0.0,
+        "datum": "hole centre"
+      },
+      {
+        "role": "HOLE_2",
+        "kind": "hole",
+        "constraint": {
+          "type": "point",
+          "xy": [
+            7.5,
+            -7.5
+          ],
+          "rot_deg": 0
+        },
+        "tol_xy_mm": 0.1,
+        "tol_deg": 0.0,
+        "tol_z_mm": 0.0,
+        "datum": "hole centre"
+      }
+    ],
+    "clearances": {
+      "board_edge_to_wall_mm": 0.5,
+      "part_to_ceiling_mm": 0.25,
+      "part_to_lid_mm": 0.25,
+      "copper_to_edge_mm": 0.3,
+      "metal_part_to_antenna_mm": 5.0
+    },
+    "tolerances": {
+      "print_process_mm": 0.2,
+      "board_outline_fab_mm": 0.2,
+      "assembly_placement_mm": 0.1,
+      "assembly_rotation_deg": 2.0,
+      "stackup_thickness_mm": 0.1
+    },
+    "collision_participants": [
+      {
+        "name": "demo_enclosure_base",
+        "kind": "printed_part",
+        "required": true
+      },
+      {
+        "name": "demo_enclosure_lid",
+        "kind": "printed_part",
+        "required": true
+      },
+      {
+        "name": "cable + plug",
+        "kind": "cable",
+        "required": true
+      },
+      {
+        "name": "M2 screw x2",
+        "kind": "screw",
+        "required": true
+      }
+    ]
+  },
+  "manufacturer_facts": [
+    {
+      "role": "CONN_J1",
+      "mpn": "DEMO-CONN-1",
+      "manufacturer": "Example Mfr",
+      "supplier_pn": "C000000",
+      "body_mm": {
+        "w": 8.0,
+        "d": 6.0,
+        "h": 3.2
+      },
+      "datum_offsets_mm": {
+        "mating_axis_z_above_board": 1.6,
+        "shell_front_from_footprint_origin": 0.0
+      },
+      "source": "https://example.com/demo-conn-1-drawing.pdf",
+      "verified_by": "unverified",
+      "verified_at": "2026-09-22"
+    }
+  ],
+  "pcb_choices": [
+    {
+      "id": "assembly_side",
+      "decision_id": "D-demo-1",
+      "key": "assembly_side",
+      "value": "top",
+      "rationale": "single-side SMT; no key under cad_constraints is named here (V9)"
+    },
+    {
+      "id": "finish",
+      "decision_id": "D-demo-2",
+      "key": "surface_finish",
+      "value": "ENIG",
+      "rationale": "flat pads for fine-pitch parts"
+    }
+  ],
+  "proposed_cad_changes": [
+    {
+      "id": "K1",
+      "status": "proposed",
+      "summary": "raise roof_underside by 0.5 mm over the connector",
+      "numbers": {
+        "roof_underside": 8.5
+      },
+      "blocks_gates": [
+        "G4"
+      ],
+      "raised_at": "2026-09-22"
+    }
+  ]
+}

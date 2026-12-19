@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why Echoes: an open kernel for physical design</title>
+<meta name="description" content="Why Echoes exists and why it is licensed the way it is: physical design as text, agents whose work is proven, and a shared kernel that stays open.">
+<link rel="stylesheet" href="assets/fonts/fonts.css">
+<style>
+/* Same drafting-sheet language as the overview: one reading column, numbered sheets,
+   mono for anything a machine prints, orange reserved for "mock / not proven". */
+:root {
+  --paper: #f3f4f1;
+  --panel: #ffffff;
+  --ink: #171b26;
+  --muted: #5b6272;
+  --rule: #d5d8d2;
+  --resin: #1c2f8f;
+  --resin-soft: #e4e8f7;
+  --mock: #c2540a;
+  --mock-soft: #fbe9d8;
+  --ok: #1d6b45;
+  --ok-soft: #dff1e6;
+  --slate: #2b3242;
+  --display: "Archivo", "Arial Narrow", system-ui, sans-serif;
+  --body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #12151d; --panel: #1a1f2b; --ink: #e9ebf0; --muted: #9aa2b3; --rule: #2e3545;
+    --resin: #8fa4ff; --resin-soft: #1f2748; --mock: #f0934a; --mock-soft: #3a2413;
+    --ok: #6fd3a0; --ok-soft: #16301f; --slate: #232938;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #12151d; --panel: #1a1f2b; --ink: #e9ebf0; --muted: #9aa2b3; --rule: #2e3545;
+  --resin: #8fa4ff; --resin-soft: #1f2748; --mock: #f0934a; --mock-soft: #3a2413;
+  --ok: #6fd3a0; --ok-soft: #16301f; --slate: #232938;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 400 17px/1.6 var(--body); }
+a { color: var(--resin); text-underline-offset: 3px; }
+a:focus-visible { outline: 2px solid var(--resin); outline-offset: 3px; border-radius: 2px; }
+code, .mono { font-family: var(--mono); font-size: .88em; }
+p code, li code, td code, .expect code, .contract code { overflow-wrap: anywhere; }
+.wrap { max-width: 760px; margin: 0 auto; padding: 0 20px; }
+
+header.top { border-bottom: 1px solid var(--rule); }
+header.top .wrap { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding-top: 14px; padding-bottom: 12px; flex-wrap: wrap; }
+.brand { font: 800 15px/1 var(--display); font-stretch: 125%; letter-spacing: .14em; text-transform: uppercase; color: var(--ink); text-decoration: none; }
+nav { display: flex; flex-wrap: wrap; gap: 10px 16px; font: 500 13px/1 var(--mono); }
+nav a { text-decoration: none; color: var(--muted); padding-bottom: 3px; }
+nav a[aria-current] { color: var(--ink); border-bottom: 2px solid var(--resin); }
+
+.hero { padding: 44px 0 26px; }
+.hero h1 { font: 800 clamp(38px, 10.5vw, 72px)/.95 var(--display); font-stretch: 68%; letter-spacing: -.01em; margin: 0 0 18px; text-wrap: balance; }
+.hero h1 em { font-style: normal; color: var(--resin); }
+.hero p.lede { font-size: 19px; max-width: 34em; margin: 0 0 18px; }
+
+figure { margin: 22px 0; }
+figcaption { font-size: 13px; color: var(--muted); margin-top: 8px; }
+
+section { padding: 34px 0; border-top: 1px solid var(--rule); }
+.sheet { font: 400 12px/1 var(--mono); color: var(--muted); letter-spacing: .06em; margin-bottom: 10px; }
+h2 { font: 750 clamp(27px, 6.6vw, 38px)/1.05 var(--display); font-stretch: 78%; margin: 0 0 14px; text-wrap: balance; }
+h3 { font: 650 19px/1.25 var(--display); font-stretch: 90%; margin: 22px 0 6px; }
+p { margin: 0 0 14px; max-width: 65ch; }
+ul { padding-left: 20px; margin: 0 0 14px; max-width: 65ch; }
+li { margin-bottom: 6px; }
+.small { font-size: 14px; color: var(--muted); }
+
+.tenets { list-style: none; padding: 0; margin: 22px 0 0; display: grid; gap: 10px; max-width: none; counter-reset: t; }
+.tenets li { counter-increment: t; display: grid; grid-template-columns: 34px 1fr; gap: 12px; align-items: baseline; background: var(--panel); border: 1px solid var(--rule); border-radius: 8px; padding: 12px 14px; margin: 0; }
+.tenets li::before { content: counter(t); font: 800 22px/1 var(--display); font-stretch: 75%; color: var(--resin); }
+.tenets b { font-family: var(--display); font-size: 17px; }
+
+.halves { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 12px; margin: 18px 0; }
+.card { background: var(--panel); border: 1px solid var(--rule); border-radius: 8px; padding: 16px; min-width: 0; }
+.card h3 { margin-top: 0; }
+.card p, .card ul { font-size: 15px; }
+.card > :last-child { margin-bottom: 0; }
+.contract { background: var(--resin-soft); border: 1px solid var(--resin); border-radius: 8px; padding: 14px 16px; margin: 0 0 14px; font-size: 15px; }
+.contract b { font-family: var(--display); }
+.verify { font: 500 13px/1.5 var(--mono); background: var(--slate); color: #dfe6f5; border-radius: 6px; padding: 12px 14px; overflow-wrap: anywhere; margin: 0 0 14px; }
+.verify b { color: #7fe0a8; font-weight: 500; }
+.verify span { color: #8e99b3; }
+
+.tablewrap { overflow-x: auto; margin: 16px 0; border: 1px solid var(--rule); border-radius: 8px; background: var(--panel); }
+table { border-collapse: collapse; width: 100%; font-size: 14.5px; min-width: 460px; }
+th, td { text-align: left; padding: 9px 12px; border-bottom: 1px solid var(--rule); vertical-align: top; }
+th { font: 500 11.5px/1.2 var(--mono); color: var(--muted); letter-spacing: .05em; text-transform: uppercase; }
+tr:last-child td { border-bottom: 0; }
+td.n { font-family: var(--mono); white-space: nowrap; }
+
+.diagram { margin: 22px auto; max-width: 560px; }
+.diagram svg { width: 100%; height: auto; display: block; }
+.diagram .core { fill: var(--resin-soft); stroke: var(--resin); stroke-width: 1.6; }
+.diagram .bx { fill: var(--panel); stroke: var(--rule); stroke-width: 1.2; }
+.diagram .own { fill: var(--ok-soft); stroke: var(--ok); stroke-width: 1.4; }
+.diagram .t { fill: var(--ink); font: 600 13px var(--body); }
+.diagram .s { fill: var(--muted); font: 400 11px var(--mono); }
+.diagram .ok { fill: var(--ok); font: 500 11px var(--mono); }
+.diagram .lb { fill: var(--resin); font: 500 11px var(--mono); }
+.diagram .ar { stroke: var(--muted); stroke-width: 1.4; fill: none; }
+.diagram .ab { stroke: var(--resin); stroke-width: 1.6; fill: none; }
+.diagram .arh { fill: var(--muted); }
+.diagram .abh { fill: var(--resin); }
+
+footer { border-top: 1px solid var(--rule); padding: 26px 0 50px; font-size: 13.5px; color: var(--muted); }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="index.html">Echoes</a>
+    <nav aria-label="Site"><a href="index.html">Overview</a><a href="intro.html">Intro</a><a href="start.html">Get started</a><a href="why.html" aria-current="page">Why</a><a href="roadmap.html">Roadmap</a><a href="inventory/index.html">Inventory</a></nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+<div class="hero">
+  <h1>A kernel for making things, <em>kept open</em>.</h1>
+  <p class="lede">We want a way to design physical things that anyone can read, check and improve, and that nobody can take away from the people who built it. This page says what we believe, and why the licences are what they are.</p>
+  <ol class="tenets">
+    <li><div><b>Design is text.</b> Anyone can read it, diff it, review it and rebuild it.</div></li>
+    <li><div><b>Proven, not trusted.</b> An agent's work counts when a check ran and said so.</div></li>
+    <li><div><b>The kernel stays open.</b> Changes to it come back to everyone.</div></li>
+    <li><div><b>What you make is yours.</b> The licences cover Echoes, not your output.</div></li>
+  </ol>
+</div>
+
+<section id="text">
+  <div class="sheet">SHEET 01 · DESIGN AS TEXT</div>
+  <h2>A part should be readable</h2>
+  <p>A physical design usually ends up as a file that only one program can open, with the reasons for each dimension lost along the way. When someone asks why a wall is 2 mm, nobody remembers which number was measured on a real part and which was a guess.</p>
+  <p>In Echoes a design is plain text. The geometry is Python. The parameters are a schema with defaults and ranges. Beside them sits an intent: what the object must do, why, and where every important number came from, measured, chosen or estimated. That makes a design something you can:</p>
+  <ul>
+    <li><b>read</b>, without the program that drew it;</li>
+    <li><b>diff</b>, line by line, and see exactly what changed between two versions;</li>
+    <li><b>review</b>, the way code is reviewed, with the reasons in front of you;</li>
+    <li><b>rebuild</b>, from the same text, and get the same geometry and the same checks.</li>
+  </ul>
+  <p>Text is also what lets many people work on one thing without stepping on each other. That is the point of the whole project.</p>
+</section>
+
+<section id="proven">
+  <div class="sheet">SHEET 02 · PROVEN, NOT TRUSTED</div>
+  <h2>Agents build. Checks decide.</h2>
+  <p>AI agents can write geometry fast, and fast is not the same as right. A cut can land in empty space and still report success. A confident summary can describe a check that never ran. So in Echoes an agent is a builder whose work has to be proven, not a voice to be believed.</p>
+  <div class="verify" role="img" aria-label="Example verify output line">VERIFY:{<span>"pass":</span> <b>true</b>, <span>"errors":</span> []}</div>
+  <ul>
+    <li>Every build ends in a check that runs inside the CAD program and prints one line a machine can read.</li>
+    <li>A check probes the feature that changed <b>and</b> its neighbours, because a mistake often lands next door.</li>
+    <li>Only what ran is reported. Saying what could not be tested is fine; hiding it is not.</li>
+    <li>A passing check is not approval. It builds, it passes, a person reviewed it, it was made, it works in use: each is a separate claim.</li>
+    <li>People keep the decisions that matter. A measured number changes only with a new measurement, and in the board pipeline ordering is always a person's step, never automated.</li>
+  </ul>
+  <p>These rules apply to people and agents alike. We hold our own pages to them too: every status on this site says what was actually run.</p>
+</section>
+
+<section id="open">
+  <div class="sheet">SHEET 03 · A KERNEL THAT STAYS OPEN</div>
+  <h2>Changes come back</h2>
+  <figure class="diagram">
+    <svg viewBox="0 0 360 250" role="img" aria-labelledby="kTitle kDesc" xmlns="http://www.w3.org/2000/svg">
+      <title id="kTitle">How the open kernel works</title>
+      <desc id="kDesc">The Echoes sources sit in the middle and are open. Anyone can take them to use, change and build. Anyone who shares a changed version shares it under the same licence, so improvements flow back. The designs you create with Echoes sit outside the kernel and are yours.</desc>
+      <defs>
+        <marker id="am" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="arh" d="M0,0 L10,5 L0,10 z"/></marker>
+        <marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="abh" d="M0,0 L10,5 L0,10 z"/></marker>
+      </defs>
+      <circle class="core" cx="92" cy="110" r="78"/>
+      <text class="t" x="92" y="100" text-anchor="middle">Echoes sources</text>
+      <text class="s" x="92" y="118" text-anchor="middle">code · designs · docs</text>
+      <text class="lb" x="92" y="136" text-anchor="middle">open, share-alike</text>
+
+      <rect class="bx" x="232" y="72" width="122" height="76" rx="8"/>
+      <text class="t" x="293" y="104" text-anchor="middle">Anyone</text>
+      <text class="s" x="293" y="122" text-anchor="middle">person or agent</text>
+
+      <path class="ar" d="M168,86 C190,72 206,72 228,86" marker-end="url(#am)"/>
+      <text class="s" x="198" y="62" text-anchor="middle">use · change</text>
+      <path class="ab" d="M228,134 C206,150 190,150 170,136" marker-end="url(#ab)"/>
+      <text class="lb" x="198" y="170" text-anchor="middle">shared changes</text>
+      <text class="lb" x="198" y="184" text-anchor="middle">come back</text>
+
+      <path class="ar" d="M293,148 L293,192" marker-end="url(#am)"/>
+      <rect class="own" x="222" y="194" width="134" height="50" rx="8"/>
+      <text class="t" x="289" y="215" text-anchor="middle">Your designs</text>
+      <text class="ok" x="289" y="233" text-anchor="middle">yours</text>
+    </svg>
+    <figcaption>The kernel is shared and stays open. What you build with it is not part of the kernel.</figcaption>
+  </figure>
+  <p>We want people to share their changes to this open-source kernel, so that together we build something for everyone. A better probe, a clearer guide, a driver fix, a family that teaches a new technique: each one should make the kernel better for the next person, not for one owner.</p>
+  <p>That only works if the kernel cannot be taken private. With a permissive licence, anyone could take the shared work, improve it in private and sell the improvement back as a closed product, and the people who built the original would get nothing back. We chose share-alike licences so that cannot happen: if you share a changed Echoes, you share it on the same terms you received it.</p>
+  <div class="contract"><b>A deliberate choice.</b> We are not trying to make Echoes easy to close. Anyone may use it, build with it, sell what they make, and run it as a service. What no one may do is take the kernel itself, change it, and lock that change away from the people it came from.</div>
+</section>
+
+<section id="yours">
+  <div class="sheet">SHEET 04 · WHAT YOU MAKE IS YOURS</div>
+  <h2>Your output is not ours</h2>
+  <p><b>Designs, boards and other output you create with Echoes are yours.</b> The licences cover the Echoes sources, not your output. A box, a lamp, a bracket you design with the driver belongs to you, and you choose how to share it, or whether to share it at all. The driver's <b>My designs</b> list exists so your own design folders never have to enter this repository.</p>
+  <p>Share-alike applies to Echoes itself: the driver, the command line, the tools, the example designs and the docs. If you change one of those and share the result, the result carries the same licence.</p>
+</section>
+
+<section id="licences">
+  <div class="sheet">SHEET 05 · THE LICENCES IN PLAIN WORDS</div>
+  <h2>Three share-alike licences, by kind of file</h2>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>Part</th><th>Licence</th><th>In plain words</th></tr></thead>
+      <tbody>
+        <tr><td>Code: the driver, command line, tools, tests, setup, the PCB engine</td><td class="n">AGPL-3.0-or-later</td><td>Use, change and share the code. If you share it, or run a changed version as a network service, offer its full source under the same licence.</td></tr>
+        <tr><td>Designs: the example families and the board folders</td><td class="n">CERN-OHL-S-2.0</td><td>Build, change, make and sell hardware from the designs. If you share a design, or products made from it, changed or not, provide its source under the same licence.</td></tr>
+        <tr><td>Docs and pictures: these pages, the agent guides, templates</td><td class="n">CC BY-SA 4.0</td><td>Share and adapt them. Credit the Echoes authors and share adaptations under the same licence.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="halves">
+    <div class="card">
+      <h3>Why AGPL for the code</h3>
+      <p>Software can be changed and offered over a network without ever being handed out as a file. The AGPL closes that gap: a changed Echoes run as a service still owes its users the source.</p>
+    </div>
+    <div class="card">
+      <h3>Why CERN-OHL-S for the designs</h3>
+      <p>Hardware is shared as design files and as the things made from them. This licence was written for that: making and selling is allowed, and changed designs stay open.</p>
+    </div>
+  </div>
+  <p>Exactly which path carries which licence, and the notices for third-party parts, are in <a href="https://github.com/glosbot/echoes/blob/main/LICENSING.md">LICENSING.md</a>. The summaries here are plain-words guides; the licence texts are what apply. Contributions are accepted under the same licence as the files they change.</p>
+</section>
+
+<section id="ask">
+  <div class="sheet">SHEET 06 · WHAT WE ASK</div>
+  <h2>Build it with us</h2>
+  <ul>
+    <li><b>Send your improvements back.</b> A fix you keep helps one machine; a fix you share helps everyone who comes after.</li>
+    <li><b>Prove what you claim.</b> Paste the <code>VERIFY:</code> line. Say what you could not test.</li>
+    <li><b>Keep the reasons with the numbers.</b> Update the intent in the same change as the code.</li>
+    <li><b>Respect the work of others.</b> Never destroy what you did not create, in a document or in the repository.</li>
+  </ul>
+  <p><a href="intro.html">What Echoes is →</a> · <a href="start.html">Get started →</a> · <a href="start.html#contribute">How to contribute →</a></p>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">Echoes code is AGPL-3.0-or-later, designs CERN-OHL-S-2.0, docs and pictures CC-BY-SA-4.0 (paths in <a href="https://github.com/glosbot/echoes/blob/main/LICENSING.md">LICENSING.md</a>). Fusion 360 and KiCad are products of their owners and are not part of this project.</div>
+</footer>
+
+</body>
+</html>

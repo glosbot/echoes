@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Echoes Driver</title>
+<link rel="stylesheet" href="palette.css">
+</head>
+<body>
+
+<div class="bar">
+  <svg class="mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M12 2.5 20.5 7v10L12 21.5 3.5 17V7z"/><path d="M3.5 7 12 11.5 20.5 7M12 11.5v10"/></svg>
+  <div class="title">Echoes Driver<small id="version">&nbsp;</small></div>
+  <span id="pill" class="pill"><i class="dot"></i><span id="pillText">Connecting</span></span>
+</div>
+
+<div class="picker">
+  <label class="eyebrow" for="model">Design</label>
+  <div class="pick-row">
+    <select id="model"></select>
+    <button id="openLibrary" class="btn" type="button" title="Add or remove your own design folders">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M1.5 4.5v8h13v-6.5h-6l-1.5-1.5z"/><path d="M11 8v3M9.5 9.5h3" stroke-linecap="round"/></svg>
+      My designs
+    </button>
+  </div>
+  <div id="sub" class="sub"></div>
+  <input id="filter" class="search" type="search" placeholder="Filter parameters" autocomplete="off" hidden>
+</div>
+
+<main id="form">
+  <div class="empty"><b>Waiting for Fusion</b>The design list appears once the driver answers.</div>
+</main>
+
+<footer>
+  <div id="progress" class="progress"><i></i></div>
+  <div id="status">&nbsp;</div>
+  <div class="actions">
+    <button id="generate" class="btn primary" type="button" disabled>Generate</button>
+    <button id="reset" class="btn" type="button" title="Put every parameter back to its default" disabled>Reset</button>
+    <button id="snap" class="btn icon" type="button" title="Save a picture of the current view">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M1.5 5h3l1-1.5h5l1 1.5h3v7.5h-13z"/><circle cx="8" cy="8.5" r="2.3"/></svg>
+    </button>
+    <button id="clear" class="btn icon danger" type="button" title="Clear this design's Echoes window (never your own documents)">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 4.5h11M6 4.5V3h4v1.5M4 4.5l.7 8.5h6.6l.7-8.5"/></svg>
+    </button>
+  </div>
+</footer>
+
+<section id="library" class="sheet" hidden>
+  <div class="bar">
+    <div class="title">My designs<small>Folders of your own designs</small></div>
+    <button id="closeLibrary" class="btn" type="button">Done</button>
+  </div>
+  <div class="sheet-body">
+    <p class="note"><b>Stays on this computer.</b> The folders and design names you add here are saved in the driver's settings file on this machine. They are never written into the repository.</p>
+    <button id="browse" class="btn primary" type="button">Add a folder&hellip;</button>
+    <div id="scan"></div>
+    <div class="section">In your list</div>
+    <div id="libs"></div>
+  </div>
+</section>
+
+<script>
+// All traffic goes through Fusion's html bridge (adsk.fusionSendData / sendInfoToHTML);
+// this page never talks to the driver's server directly.
+var state = { models: [], libraries: [], shadowed: [], schema: null, busy: false, allowExec: true };
+var $ = function (id) { return document.getElementById(id); };
+
+function bridgeReady() { return !!(window.adsk && adsk.fusionSendData); }
+function send(action, data) {
+  if (bridgeReady()) { adsk.fusionSendData(action, JSON.stringify(data || {})); return true; }
+  setPill('error', 'Not in Fusion');
+  setStatus('This page only works inside the Echoes Driver palette in Fusion.', 'err');
+  return false;
+}
+function el(tag, props, children) {
+  var e = document.createElement(tag);
+  Object.keys(props || {}).forEach(function (k) { e[k] = props[k]; });
+  (children || []).forEach(function (c) { if (c) { e.appendChild(typeof c === 'string' ? document.createTextNode(c) : c); } });
+  return e;
+}
+function setStatus(text, cls) { var s = $('status'); s.textContent = text || ' '; s.className = cls || ''; }
+function setPill(kind, text) { $('pill').className = 'pill ' + kind; $('pillText').textContent = text; }
+function isBuild() { var m = current(); return !!(m && m.kind === 'build'); }
+function setBusy(busy, pct) {
+  state.busy = busy;
+  var build = isBuild();
+  $('generate').disabled = busy || (build ? !state.allowExec : !state.schema);
+  $('generate').textContent = busy ? 'Building…' : (build ? 'Build' : 'Generate');
+  var bar = $('progress');
+  bar.className = 'progress' + (busy && (pct === null || pct === undefined) ? ' indet' : '');
+  bar.firstElementChild.style.width = busy && pct !== null && pct !== undefined ? Math.max(2, Math.min(100, pct)) + '%' : '';
+  if (busy) { setPill('busy', 'Building'); } else { setPill('ready', 'Ready'); }
+}
+// Job types as people read them in the status line.
+var JOB_LABELS = { scratch_generate: 'Build', scratch_build: 'Build', generate: 'Build', scratch_clear: 'Clear', clear: 'Clear',
+                   export_render: 'Picture', focus: 'Focus view', exec: 'Script', document: 'Document' };
+function pretty(id) { return String(id).replace(/_/g, ' ').replace(/\b[a-z]/g, function (c) { return c.toUpperCase(); }); }
+function splitLabel(text) {
+  // Long labels carry their explanation after a dash or in brackets: show that part as a hint.
+  text = String(text || '');
+  var m = text.match(/^(.{3,60}?)\s+(?:—|–|-)\s+(.+)$/) || text.match(/^(.{3,60}?)\s*\(([^()]+)\)\s*$/);
+  return m && text.length > 44 ? { name: m[1], hint: m[2] } : { name: text, hint: '' };
+}
+
+// ---------------------------------------------------------------- design list
+function renderModels() {
+  var sel = $('model'), keep = sel.value || remembered();
+  sel.textContent = '';
+  var groups = { builtin: el('optgroup', { label: 'Included examples' }), library: el('optgroup', { label: 'My designs' }) };
+  state.models.forEach(function (m) {
+    (groups[m.source] || groups.builtin).appendChild(el('option', { value: m.id, textContent: pretty(m.id) }));
+  });
+  ['builtin', 'library'].forEach(function (k) { if (groups[k].children.length) { sel.appendChild(groups[k]); } });
+  if (!state.models.length) {
+    $('form').textContent = '';
+    $('form').appendChild(el('div', { className: 'empty' }, [el('b', { textContent: 'No designs to build here' }), 'This panel lists the designs it can build. Add a folder of your own with My designs.']));
+    state.schema = null; setBusy(false); return;
+  }
+  if (keep && state.models.some(function (m) { return m.id === keep; })) { sel.value = keep; }
+  loadSchema();
+}
+function current() { var id = $('model').value; return state.models.filter(function (m) { return m.id === id; })[0]; }
+function remembered() { try { return window.localStorage.getItem('echoes.model'); } catch (e) { return null; } }
+function loadSchema() {
+  var m = current(); if (!m) { return; }
+  try { window.localStorage.setItem('echoes.model', m.id); } catch (e) { /* storage is optional */ }
+  var sub = $('sub'); sub.textContent = '';
+  sub.appendChild(el('span', { className: 'tag', textContent: m.source === 'library' ? 'Mine' : 'Example' }));
+  sub.appendChild(document.createTextNode(m.id + '  ·  ' + m.family));
+  state.schema = null; $('generate').disabled = true; $('reset').disabled = true;
+  $('reset').hidden = $('clear').hidden = m.kind === 'build';
+  if (m.kind === 'build') { renderBuild(m); return; }
+  setStatus('Loading parameters…');
+  send('get_schema', { model_id: m.id });
+}
+// A fixed design: no sliders, one Build button that runs the family's own build and checks.
+function renderBuild(m) {
+  var form = $('form'); form.textContent = ''; $('filter').hidden = true;
+  form.appendChild(el('p', { className: 'note' }, [el('b', { textContent: 'One-click build. ' }), m.note || '']));
+  form.appendChild(el('p', { className: 'note' }, ['It builds in its own Echoes window and never touches your documents. Fusion stays busy until it finishes.']));
+  if (!state.allowExec) {
+    form.appendChild(el('p', { className: 'note warn' }, [el('b', { textContent: 'Build is switched off. ' }),
+      'It runs the family\'s own build code, so it needs exec: run python cli/echoes.py install --exec, then restart Fusion.']));
+  }
+  setBusy(state.busy);
+  if (!state.busy) { setStatus(pretty(m.id) + ': press Build to build it and run its checks.'); }
+}
+function buildResult(r) {
+  var s = r.summary || {}, lines = [s.message || 'Build finished.'];
+  (s.errors || []).forEach(function (e) { lines.push('• ' + e); });
+  return lines.join('\n');
+}
+
+// ---------------------------------------------------------------- parameter form
+function control(p) {
+  var input, wrap = null;
+  if (p.type === 'bool' || p.type === 'checkbox' || p.type === 'layer_enable') {
+    input = el('input', { type: 'checkbox', checked: !!p.default });
+    input.dataset.type = 'bool';
+    wrap = el('label', { className: 'switch' }, [input, el('span')]);
+  } else if (p.type === 'select') {
+    input = el('select');
+    (p.options || []).forEach(function (o) {
+      var v = (o && typeof o === 'object') ? o.value : o, t = (o && typeof o === 'object') ? (o.label || o.value) : o;
+      input.appendChild(el('option', { value: String(v), textContent: String(t) }));
+    });
+    input.value = String(p.default);
+    input.dataset.type = typeof p.default === 'number' ? 'float' : 'string';
+  } else if (p.type === 'int' || p.type === 'float') {
+    input = el('input', { type: 'number', value: p.default });
+    if (p.min !== undefined) { input.min = p.min; }
+    if (p.max !== undefined) { input.max = p.max; }
+    input.step = p.step !== undefined ? p.step : (p.type === 'int' ? 1 : 'any');
+    input.dataset.type = p.type;
+  } else {
+    input = el('input', { type: 'text', value: p.default === undefined || p.default === null ? '' : p.default });
+    input.dataset.type = 'string';
+  }
+  input.dataset.key = p.key;
+  if (p.readonly) { input.disabled = true; }
+  input.dataset.def = JSON.stringify(p.default === undefined ? null : p.default);
+  return { input: input, node: wrap || input };
+}
+function valueOf(i) {
+  var t = i.dataset.type;
+  if (t === 'bool') { return i.checked; }
+  if (t === 'int') { return parseInt(i.value, 10); }
+  if (t === 'float') { return parseFloat(i.value); }
+  return i.value;
+}
+function markChanged(i) {
+  var row = i.closest('.row');
+  if (row) { row.classList.toggle('changed', JSON.stringify(valueOf(i)) !== i.dataset.def); }
+}
+function paramRow(p) {
+  var c = control(p), lab = splitLabel(p.label || p.name || p.key), hint = p.tip || p.help || lab.hint;
+  var name = el('div', { className: 'name' }, [el('b', { textContent: lab.name }),
+    p.unit ? el('span', { className: 'unit', textContent: '  ' + p.unit }) : null,
+    hint ? el('span', { className: 'hint', textContent: hint }) : null]);
+  var isBool = c.input.dataset.type === 'bool', isText = c.input.type === 'text';
+  var row = el('div', { className: 'row' + (isBool ? ' check' : isText ? ' wide' : '') }, [name, c.node]);
+  row.dataset.search = ((p.label || p.name || '') + ' ' + p.key).toLowerCase();
+  if (p.readonly) { row.classList.add('readonly'); row.title = 'Read-only: worked out from the other parameters'; }
+  if (!p.readonly && (p.type === 'int' || p.type === 'float') && p.min !== undefined && p.max !== undefined && p.max > p.min) {
+    var range = el('input', { type: 'range', className: 'slider', min: p.min, max: p.max, value: p.default });
+    range.step = p.step !== undefined ? p.step : (p.type === 'int' ? 1 : (p.max - p.min) / 200);
+    range.addEventListener('input', function () { c.input.value = range.value; markChanged(c.input); });
+    c.input.addEventListener('input', function () { range.value = c.input.value; });
+    row.appendChild(range);
+  }
+  c.input.addEventListener('input', function () { markChanged(c.input); });
+  c.input.addEventListener('change', function () { markChanged(c.input); });
+  return row;
+}
+function renderSchema(s) {
+  state.schema = s;
+  var form = $('form'); form.textContent = '';
+  var total = 0;
+  (s.components || []).forEach(function (comp, index) {
+    var enableKey = comp.param_key_enable || ('enable_' + comp.id);
+    var params = (comp.params || []).filter(function (p) { return p.type === 'header' || p.type === 'card_group' || p.key; });
+    var keyed = params.filter(function (p) { return p.key; }).length;
+    total += keyed;
+    var en = el('input', { type: 'checkbox', checked: comp.enabled_by_default !== false });
+    en.dataset.key = enableKey; en.dataset.type = 'bool'; en.dataset.def = JSON.stringify(comp.enabled_by_default !== false);
+    var sw = el('label', { className: 'switch', title: 'Include this part' }, [en, el('span')]);
+    sw.addEventListener('click', function (ev) { ev.stopPropagation(); });
+    var holder = el('span');
+    holder.innerHTML = '<svg class="chev" viewBox="0 0 12 12"><path d="M4 2l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    var chev = holder.firstChild;
+    var head = el('header', {}, [chev, el('h2', { textContent: comp.name || pretty(comp.id) }),
+      el('span', { className: 'count', textContent: keyed ? String(keyed) : '' }), sw]);
+    var body = el('div', { className: 'body' });
+    params.forEach(function (p) {
+      if (p.type === 'header' || p.type === 'card_group') {
+        var head2 = splitLabel(p.label || p.name || '');
+        body.appendChild(el('div', { className: 'group', textContent: head2.name }));
+        if (head2.hint) { body.appendChild(el('div', { className: 'group-hint', textContent: head2.hint })); }
+        return;
+      }
+      if (p.type === 'layer_enable') {
+        var c = control(p), lab = splitLabel(p.label || p.name || p.key);
+        var layer = el('div', { className: 'layer row' }, [el('b', {}, [lab.name, (p.tip || lab.hint) ? el('span', { className: 'hint', textContent: p.tip || lab.hint }) : null]), c.node]);
+        layer.dataset.search = ((p.label || p.name || '') + ' ' + p.key).toLowerCase();
+        body.appendChild(layer); return;
+      }
+      body.appendChild(paramRow(p));
+    });
+    if (!keyed) { body.appendChild(el('div', { className: 'row wide' }, [el('div', { className: 'name' }, [el('span', { className: 'hint', textContent: 'No parameters.' })])])); }
+    var card = el('section', { className: 'card' + (index === 0 || (s.components || []).length < 4 ? ' open' : '') }, [head, body]);
+    head.addEventListener('click', function () { card.classList.toggle('open'); });
+    en.addEventListener('change', function () { card.classList.toggle('off', !en.checked); });
+    card.classList.toggle('off', !en.checked);
+    form.appendChild(card);
+  });
+  $('filter').hidden = total < 12; $('filter').value = '';
+  $('reset').disabled = false;
+  setBusy(state.busy);
+  setStatus((s.model_name || pretty($('model').value)) + ': ' + total + ' parameter' + (total === 1 ? '' : 's') + '.');
+}
+function applyFilter() {
+  var q = $('filter').value.trim().toLowerCase();
+  document.querySelectorAll('#form .card').forEach(function (card) {
+    var any = false;
+    card.querySelectorAll('[data-search]').forEach(function (row) {
+      var hit = !q || row.dataset.search.indexOf(q) >= 0;
+      row.hidden = !hit; any = any || hit;
+    });
+    card.querySelectorAll('.group, .group-hint').forEach(function (g) { g.hidden = !!q; });
+    card.hidden = !!q && !any;
+    if (q && any) { card.classList.add('open'); }
+  });
+}
+function collect() {
+  var out = { model_id: $('model').value };
+  document.querySelectorAll('#form [data-key]').forEach(function (i) { out[i.dataset.key] = valueOf(i); });
+  return out;
+}
+function resetForm() { if (state.schema) { renderSchema(state.schema); } }
+
+// ---------------------------------------------------------------- design library
+function renderLibraries() {
+  var box = $('libs'); box.textContent = '';
+  if (!state.libraries.length) {
+    box.appendChild(el('div', { className: 'empty' }, [el('b', { textContent: 'Nothing added yet' }), 'Only the included examples are shown. Add a folder to pick your own designs from it.']));
+    return;
+  }
+  state.libraries.forEach(function (lib) {
+    var remove = el('button', { className: 'btn danger', type: 'button', textContent: 'Remove' });
+    remove.addEventListener('click', function () { send('library_save', { root: lib.root, families: [] }); });
+    var chips = el('div', { className: 'chips' }, lib.families.map(function (n) { return el('span', { className: 'chip', textContent: n }); }));
+    box.appendChild(el('div', { className: 'lib' }, [
+      el('div', { className: 'head' }, [el('div', {}, [el('b', { textContent: lib.families.length + ' design folder' + (lib.families.length === 1 ? '' : 's') }), el('span', { className: 'path', textContent: lib.root })]), remove]),
+      chips]));
+  });
+  if (state.shadowed.length) {
+    box.appendChild(el('p', { className: 'note' }, [el('b', { textContent: 'Hidden duplicates. ' }),
+      state.shadowed.map(function (m) { return m.id + ' (' + m.family + ')'; }).join(', ') + ' use a model name that another design already has, so they are not shown.']));
+  }
+}
+function renderScan(scan) {
+  var box = $('scan'); box.textContent = '';
+  if (!scan) { return; }
+  var card = el('div', { className: 'lib' });
+  card.appendChild(el('div', { className: 'head' }, [el('div', {}, [el('b', { textContent: scan.families.length ? 'Choose what to add' : 'No designs in this folder' }), el('span', { className: 'path', textContent: scan.root })])]));
+  if (!scan.families.length) {
+    card.appendChild(el('p', { className: 'path', textContent: 'A design folder holds 02_models with a file ending in _model.py. Pick the folder that contains your design folders.' }));
+    box.appendChild(card); return;
+  }
+  var list = el('div', { className: 'pickers' }), boxes = [];
+  scan.families.forEach(function (f) {
+    var cb = el('input', { type: 'checkbox', checked: !!f.added }); cb.dataset.name = f.name; boxes.push(cb);
+    var text = el('span', {}, [el('b', { textContent: f.name }), el('small', { textContent: f.models.join(', ') })]);
+    if (f.command_line_only && f.command_line_only.length) { text.appendChild(el('small', { textContent: 'Built from the command line, not listed here: ' + f.command_line_only.join(', ') })); }
+    if (f.conflicts && f.conflicts.length) { text.appendChild(el('small', { className: 'warn', textContent: 'Already shown under the same name: ' + f.conflicts.join(', ') + '. Those will stay hidden.' })); }
+    list.appendChild(el('label', { className: 'pick' }, [cb, text]));
+  });
+  card.appendChild(list);
+  var count = el('span', { className: 'spacer' });
+  var refresh = function () { count.textContent = boxes.filter(function (b) { return b.checked; }).length + ' of ' + boxes.length + ' selected'; };
+  boxes.forEach(function (b) { b.addEventListener('change', refresh); });
+  var all = el('button', { className: 'btn quiet', type: 'button', textContent: 'All' });
+  all.addEventListener('click', function () { var on = boxes.some(function (b) { return !b.checked; }); boxes.forEach(function (b) { b.checked = on; }); refresh(); });
+  var cancel = el('button', { className: 'btn', type: 'button', textContent: 'Cancel' });
+  cancel.addEventListener('click', function () { renderScan(null); });
+  var save = el('button', { className: 'btn primary', type: 'button', textContent: 'Save to my list' });
+  save.addEventListener('click', function () {
+    send('library_save', { root: scan.root, families: boxes.filter(function (b) { return b.checked; }).map(function (b) { return b.dataset.name; }) });
+    renderScan(null);
+  });
+  card.appendChild(el('div', { className: 'foot' }, [all, count, cancel, save]));
+  refresh();
+  box.appendChild(card);
+}
+
+// ---------------------------------------------------------------- messages from Fusion
+window.fusionJavaScriptHandler = {
+  handle: function (action, data) {
+    var d = {};
+    try { d = JSON.parse(data); } catch (e) { setStatus('Bad message from Fusion: ' + e, 'err'); return 'ok'; }
+    if (action === 'models_list') {
+      state.models = d.models || []; state.libraries = d.libraries || []; state.shadowed = d.shadowed || [];
+      if (d.info) { $('version').textContent = 'v' + d.info.version + '  ·  port ' + d.info.port; state.allowExec = d.info.allow_exec !== false; }
+      setPill('ready', 'Ready');
+      renderModels(); renderLibraries();
+    } else if (action === 'schema') {
+      if (d.status === 'done') { renderSchema(d.result.schema); }
+      else { setStatus('Could not load the parameters:\n' + d.error, 'err'); setPill('error', 'Error'); }
+    } else if (action === 'job_result') {
+      setBusy(false);                                     // the pill is back on Ready unless this job failed
+      var what = JOB_LABELS[d.type] || d.type, r = d.result || {};
+      if (d.status !== 'done') { setStatus(what + ' failed:\n' + d.error, 'err'); setPill('error', 'Error'); }
+      else if (d.type === 'export_render' && r.path) { setStatus('Picture saved:\n' + r.path, 'ok'); }
+      else if (d.type === 'scratch_clear' && r.cleared === false) { setStatus(r.message); }
+      else if (d.type === 'scratch_build') { setStatus(buildResult(r), (r.summary || {}).state === 'pass' ? 'ok' : 'err'); if ((r.summary || {}).state !== 'pass') { setPill('error', 'Checks failed'); } }
+      else if (d.type === 'scratch_generate' && r.document) { setStatus('Build finished in the Echoes window "' + r.document + '". Your own documents were not touched.', 'ok'); }
+      else if (d.type === 'scratch_clear' && r.document) { setStatus('Cleared the Echoes window "' + r.document + '".', 'ok'); }
+      else { setStatus({ generate: 'Build finished.', clear: 'Design cleared.', exec: 'Script finished.' }[d.type] || (what + ' finished.'), 'ok'); }
+    } else if (action === 'job_progress') {
+      setBusy(true, d.pct);
+      setStatus('Building, ' + Math.round(d.seconds) + ' s' + (d.pct === null || d.pct === undefined ? '' : ', ' + Math.round(d.pct) + '%') + '\n' + (d.msg || '') +
+                '\nFusion stays busy until this finishes. Please do not switch documents.');
+    } else if (action === 'library_scan') {
+      renderScan(d);
+    } else if (action === 'notice') {
+      setStatus(d.message, d.ok ? 'ok' : 'err');
+    }
+    return 'ok';
+  }
+};
+
+$('model').addEventListener('change', loadSchema);
+$('filter').addEventListener('input', applyFilter);
+$('reset').addEventListener('click', resetForm);
+$('generate').addEventListener('click', function () {
+  if (state.busy) { return; }                                  // one build at a time
+  if (isBuild()) {
+    if (send('build', { model_id: $('model').value })) { setBusy(true); setStatus('Build started. This takes several minutes.\nFusion stays busy until it finishes.'); }
+    return;
+  }
+  if (send('generate', collect())) { setBusy(true); setStatus('Build started…'); }
+});
+$('clear').addEventListener('click', function () { if (send('clear', { model_id: $('model').value })) { setStatus('Clearing…'); } });
+$('snap').addEventListener('click', function () { if (send('render', {})) { setStatus('Saving a picture of the view…'); } });
+$('openLibrary').addEventListener('click', function () { $('library').hidden = false; });
+$('closeLibrary').addEventListener('click', function () { $('library').hidden = true; renderScan(null); });
+$('browse').addEventListener('click', function () { send('library_browse', {}); });
+// Fusion injects its bridge a moment after the page loads: wait for it (up to 15 s)
+// before asking for the design list, and only then report that the bridge is missing.
+var bridgeTries = 0;
+function connect() {
+  if (bridgeReady() || bridgeTries >= 150) { send('get_models', {}); return; }
+  bridgeTries += 1;
+  setTimeout(connect, 100);
+}
+window.addEventListener('load', connect);
+</script>
+</body>
+</html>

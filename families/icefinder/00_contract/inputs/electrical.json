@@ -1,0 +1,559 @@
+{
+ "schema": "echoes.icefinder.interface_electrical/0.3-draft",
+ "date": "",
+ "status": "PROPOSAL for contract 0.3 - not approved, not implemented",
+ "evidence_class": "datasheet reading + arithmetic + simple numerical model; no measurement, no SPICE, no layout",
+ "connector": {
+  "brain": {
+   "ref": "J4",
+   "part": {
+    "mpn": "529910208",
+    "manufacturer": "MOLEX",
+    "package": "SMD,P=0.5mm"
+   }
+  },
+  "light": {
+   "ref": "J102",
+   "part": {
+    "mpn": "539160208",
+    "manufacturer": "MOLEX",
+    "package": "SMD,P=0.5mm"
+   }
+  },
+  "hot_pluggable": false,
+  "physical_mapping_notes": [
+   "Logical numbering is NOT footprint numbering. Map Molex 52991-0208 and 53916-0208 circuit numbers and the face-to-face mirroring from the two Molex drawings before freeze (not done in this study).",
+   "Recommendation [D]: put a GND contact at each of the four row ends, one 3V3 near each end, and VLED next to its GND; keep MIC_CLK and LED_DATA each beside a GND and away from TOUCH; PWR_GATE away from VLED.",
+   "SlimStack has no staggered (first-mate) contacts: the connector is NOT hot-pluggable; mate and unmate only with the pack disconnected and USB removed, connector supported."
+  ]
+ },
+ "gpio_map": {
+  "GPIO6": "LED_DATA (contact 5)",
+  "GPIO7": "VLED_EN (brain only, R13 100 k pull-down)",
+  "GPIO9": "VLED_SENSE ADC1_CH8 (brain only, new; spare in board revision)",
+  "GPIO14": "U10 FAULT open drain, internal pull-up (brain only; spare in board revision)",
+  "GPIO10": "MODE_N (18)",
+  "GPIO15": "I2C_SDA (8)",
+  "GPIO16": "I2C_SCL (7)",
+  "GPIO17": "GNSS_RX = ESP TX (11)",
+  "GPIO18": "GNSS_TX = ESP RX (12)",
+  "GPIO13": "IMU_INT1 (13)",
+  "GPIO4": "MIC_CLK (15)",
+  "GPIO5": "MIC_DATA (16)",
+  "GPIO2": "TOUCH (17)",
+  "PWR_GATE": "battery-domain passive switch line (19), not a GPIO",
+  "GPIO1": "VSYS_SENSE (brain)",
+  "GPIO8": "VBUS_SENSE (brain)",
+  "GPIO11": "CHG_INHIBIT (brain)",
+  "GPIO12": "NFC_FD (brain)"
+ },
+ "contacts": [
+  {
+   "logical": 1,
+   "net": "GND",
+   "direction": "return",
+   "domain": "GND",
+   "note": "VLED return beside contact 2",
+   "duplicated": true,
+   "max_current": {
+    "continuous_total_A": 0.294,
+    "single_remaining_contact_A": 0.294,
+    "note": "VLED return + light 3V3 return; 4 contacts"
+   },
+   "rating": "0.5 A per contact (Molex 529910000-PS), 60 mOhm initial / 70 mOhm after 30 cycles"
+  },
+  {
+   "logical": 2,
+   "net": "VLED_LIMITED",
+   "direction": "brain U10 OUT -> light bank",
+   "domain": "VLED 0..VSYS (<= 4.2 V)",
+   "note": "duplicated with 4",
+   "duplicated": true,
+   "max_current": {
+    "continuous_total_A": 0.192,
+    "per_contact_if_shared_A": 0.096,
+    "single_remaining_contact_A": 0.192,
+    "transient_EST_A": 0.52,
+    "transient_duration": "<= ~2 us per PWM pulse edge (EST, TPS2553 tIOS 2 us typ, no max)"
+   },
+   "rating": "0.5 A per contact (Molex 529910000-PS), 60 mOhm initial / 70 mOhm after 30 cycles"
+  },
+  {
+   "logical": 3,
+   "net": "GND",
+   "direction": "return",
+   "domain": "GND",
+   "note": "second VLED return",
+   "duplicated": true,
+   "max_current": {
+    "continuous_total_A": 0.294,
+    "single_remaining_contact_A": 0.294,
+    "note": "VLED return + light 3V3 return; 4 contacts"
+   },
+   "rating": "0.5 A per contact (Molex 529910000-PS), 60 mOhm initial / 70 mOhm after 30 cycles"
+  },
+  {
+   "logical": 4,
+   "net": "VLED_LIMITED",
+   "direction": "brain U10 OUT -> light bank",
+   "domain": "VLED 0..VSYS (<= 4.2 V)",
+   "note": "duplicate of 2",
+   "duplicated": true,
+   "max_current": {
+    "continuous_total_A": 0.192,
+    "per_contact_if_shared_A": 0.096,
+    "single_remaining_contact_A": 0.192,
+    "transient_EST_A": 0.52,
+    "transient_duration": "<= ~2 us per PWM pulse edge (EST, TPS2553 tIOS 2 us typ, no max)"
+   },
+   "rating": "0.5 A per contact (Molex 529910000-PS), 60 mOhm initial / 70 mOhm after 30 cycles"
+  },
+  {
+   "logical": 5,
+   "net": "LED_DATA",
+   "direction": "ESP32 GPIO6 -> R14 33R (brain) -> U104 A (light)",
+   "domain": "3V3 logic",
+   "note": "silk GPIO6",
+   "duplicated": false,
+   "max_current": {
+    "continuous_A": 0.004,
+    "source": "CALC/EST signal level"
+   },
+   "rating": "0.5 A per contact (Molex 529910000-PS), 60 mOhm initial / 70 mOhm after 30 cycles"
+  },
+  {
+   "logical": 6,
+   "net": "GND",
+   "direction": "return",
+   "domain": "GND",
+   "note": "data return beside 5",
+   "duplicated": true,
+   "max_current": {
+    "continuous_total_A": 0.294,
+    "single_remaining_contact_A": 0.294,
+    "note": "VLED return + light 3V3 return; 4 contacts"
+   },
+   "rating": "0.5 A per contact (Molex 529910000-PS), 60 mOhm initial / 70 mOhm after 30 cycles"
+  },
+  {
+   "logical": 7,
+   "net": "I2C_SCL",
+   "direction": "ESP32 GPIO16 -> U102/U103 (light), U8 (brain)",
+   "domain": "3V3 logic, open-drain",
+   "note": "",
+   "duplicated": false,
+   "max_current": {
+    "continuous_A": 0.0007,
+    "source": "CALC/EST signal level"
+   },
+   "rating": "0.5 A per contact (Molex 529910000-PS), 60 mOhm initial / 70 mOhm after 30 cycles"
+  },
+  {
+   "logical": 8,
+   "net": "I2C_SDA",
+   "direction": "ESP32 GPIO15 <-> U102/U103 (light), U8 (brain)",
+   "domain": "3V3 logic, open-drain",
+   "note": "",
+   "duplicated": false,
+   "max_current": {
+    "continuous_A": 0.0007,
+    "source": "CALC/EST signal level"
+   },
+   "rating": "0.5 A per contact (Molex 529910000-PS), 60 mOhm initial / 70 mOhm after 30 cycles"
+  },
+  {
+   "logical": 9,
+   "net": "3V3_SWITCHED",
+   "direction": "brain U3 -> light logic",
+   "domain": "3V3 (0 when OFF)",
+   "note": "duplicated with 14",
+   "duplicated": true,
+   "max_current": {
+    "continuous_total_A": 0.102,
+    "single_remaining_contact_A": 0.102,
+    "note": "GNSS start-up inrush up to 100 mA (DS, duration unspecified) dominates"
+   },
+   "rating": "0.5 A per contact (Molex 529910000-PS), 60 mOhm initial / 70 mOhm after 30 cycles"
+  },
+  {
+   "logical": 10,
+   "net": "GND",
+   "direction": "return",
+   "domain": "GND",
+   "note": "logic return",
+   "duplicated": true,
+   "max_current": {
+    "continuous_total_A": 0.294,
+    "single_remaining_contact_A": 0.294,
+    "note": "VLED return + light 3V3 return; 4 contacts"
+   },
+   "rating": "0.5 A per contact (Molex 529910000-PS), 60 mOhm initial / 70 mOhm after 30 cycles"
+  },
+  {
+   "logical": 11,
+   "net": "GNSS_RX",
+   "direction": "ESP32 GPIO17 (UART1 TX) -> R28 1k (brain, proposed) -> U101 RXD",
+   "domain": "3V3 logic",
+   "note": "",
+   "duplicated": false,
+   "max_current": {
+    "continuous_A": 0.003,
+    "source": "CALC/EST signal level"
+   },
+   "rating": "0.5 A per contact (Molex 529910000-PS), 60 mOhm initial / 70 mOhm after 30 cycles"
+  },
+  {
+   "logical": 12,
+   "net": "GNSS_TX",
+   "direction": "U101 TXD -> ESP32 GPIO18 (UART1 RX)",
+   "domain": "3V3 logic",
+   "note": "firmware pull-up on GPIO18",
+   "duplicated": false,
+   "max_current": {
+    "continuous_A": 0.001,
+    "source": "CALC/EST signal level"
+   },
+   "rating": "0.5 A per contact (Molex 529910000-PS), 60 mOhm initial / 70 mOhm after 30 cycles"
+  },
+  {
+   "logical": 13,
+   "net": "IMU_INT1",
+   "direction": "U102 INT1 -> ESP32 GPIO13",
+   "domain": "3V3 logic",
+   "note": "firmware pull-down on GPIO13",
+   "duplicated": false,
+   "max_current": {
+    "continuous_A": 0.001,
+    "source": "CALC/EST signal level"
+   },
+   "rating": "0.5 A per contact (Molex 529910000-PS), 60 mOhm initial / 70 mOhm after 30 cycles"
+  },
+  {
+   "logical": 14,
+   "net": "3V3_SWITCHED",
+   "direction": "brain U3 -> light logic",
+   "domain": "3V3 (0 when OFF)",
+   "note": "duplicate of 9",
+   "duplicated": true,
+   "max_current": {
+    "continuous_total_A": 0.102,
+    "single_remaining_contact_A": 0.102,
+    "note": "GNSS start-up inrush up to 100 mA (DS, duration unspecified) dominates"
+   },
+   "rating": "0.5 A per contact (Molex 529910000-PS), 60 mOhm initial / 70 mOhm after 30 cycles"
+  },
+  {
+   "logical": 15,
+   "net": "MIC_CLK",
+   "direction": "ESP32 GPIO4 -> R29 330R (brain, proposed) -> U105 CLK",
+   "domain": "3V3 logic, 1-3.3 MHz PDM clock",
+   "note": "keep away from TOUCH",
+   "duplicated": false,
+   "max_current": {
+    "continuous_A": 0.005,
+    "source": "CALC/EST signal level"
+   },
+   "rating": "0.5 A per contact (Molex 529910000-PS), 60 mOhm initial / 70 mOhm after 30 cycles"
+  },
+  {
+   "logical": 16,
+   "net": "MIC_DATA",
+   "direction": "U105 DATA -> ESP32 GPIO5",
+   "domain": "3V3 logic",
+   "note": "",
+   "duplicated": false,
+   "max_current": {
+    "continuous_A": 0.001,
+    "source": "CALC/EST signal level"
+   },
+   "rating": "0.5 A per contact (Molex 529910000-PS), 60 mOhm initial / 70 mOhm after 30 cycles"
+  },
+  {
+   "logical": 17,
+   "net": "TOUCH",
+   "direction": "light electrode E101 -> R15 1k (brain) -> ESP32 GPIO2 (TOUCH2)",
+   "domain": "analog capacitive sense",
+   "note": "quiet route",
+   "duplicated": false,
+   "max_current": {
+    "continuous_A": 0.0001,
+    "source": "CALC/EST signal level"
+   },
+   "rating": "0.5 A per contact (Molex 529910000-PS), 60 mOhm initial / 70 mOhm after 30 cycles"
+  },
+  {
+   "logical": 18,
+   "net": "MODE_N",
+   "direction": "SW101 (light) to GND; R4 10k pull-up to 3V3 (brain) -> GPIO10",
+   "domain": "3V3 logic",
+   "note": "",
+   "duplicated": false,
+   "max_current": {
+    "continuous_A": 0.00033,
+    "source": "CALC/EST signal level"
+   },
+   "rating": "0.5 A per contact (Molex 529910000-PS), 60 mOhm initial / 70 mOhm after 30 cycles"
+  },
+  {
+   "logical": 19,
+   "net": "PWR_GATE",
+   "direction": "SW102 slide (light) to GND; R9 + C22 (brain) to VBAT; Q1 gate",
+   "domain": "BATTERY domain 0..4.2 V, NOT an ESP32 GPIO, live while OFF",
+   "note": "open contact = system OFF",
+   "duplicated": false,
+   "max_current": {
+    "continuous_A": 0.00042,
+    "source": "CALC/EST signal level"
+   },
+   "rating": "0.5 A per contact (Molex 529910000-PS), 60 mOhm initial / 70 mOhm after 30 cycles"
+  },
+  {
+   "logical": 20,
+   "net": "RESERVED",
+   "direction": "no connect (NFC_FD only if U8 ever moves)",
+   "domain": "n/a",
+   "note": "",
+   "duplicated": false,
+   "max_current": {
+    "continuous_A": 0.0,
+    "source": "CALC/EST signal level"
+   },
+   "rating": "0.5 A per contact (Molex 529910000-PS), 60 mOhm initial / 70 mOhm after 30 cycles"
+  }
+ ],
+ "duplicated_contacts": {
+  "VLED_LIMITED x2 (2, 4)": "halves the contact share of the 192 mA limiter bound and the drop; single-contact case 192 mA = 38 % of 0.5 A rating, 27 mV loop drop (70 mOhm x 2 contacts in path); duplicate is redundancy, NOT guaranteed equal sharing",
+  "GND x4 (1, 3, 6, 10)": "VLED returns beside each VLED contact (loop area / compass field), a data return beside LED_DATA, a logic return; single-contact case 0.30 A = 59 % of rating",
+  "3V3_SWITCHED x2 (9, 14)": "redundancy against the partial-power state: one open 3V3 contact with live I2C/UART/PDM lines back-powers the light board; place the two 3V3 contacts at opposite connector ends in the physical map"
+ },
+ "pullup_and_decoupling_ownership": {
+  "VLED_LIMITED": "source U10 TPS2553 (brain, after R23 RILIM, C23 input cap); bulk C181-C183 3 x T520B337M006ATE040 + C184 DNP reservation (light underside next to J102); per-pixel C101-C178 100 nF; U104 VCCB C187; sense divider R26/R27 + C24 on the brain to GPIO9",
+  "3V3_SWITCHED": "source U3 AP2112K (brain; C7 10 uF, C2 22 uF, C3 100 nF); light: C185 10 uF at J102, C191 (GNSS), C194/C195 (IMU), C196/C197 (compass), C186 (U104 VCCA), C198 (mic)",
+  "I2C_SDA / I2C_SCL": "ONE pull-up pair R19/R20 4.7 k on the brain; no pull-ups on the light board (fixture must add them when testing the light board alone)",
+  "MODE_N": "R4 10 k pull-up brain; SW101 on light",
+  "PWR_GATE": "R9 (10 k board revision; 47 k candidate per study) + C22 100 nF on the brain (VBAT referenced); SW102 on light",
+  "LED_DATA": "R14 33 R series at GPIO6 (brain); R101 100 k pull-down at U104 A (light); U104 SN74LVC1T45 VCCA=3V3, VCCB=VLED, DIR tied to VCCA",
+  "TOUCH": "R15 1 k series (brain); electrode E101 + spring (light)",
+  "GNSS_RX": "R28 1 k series at GPIO17 (brain, proposed back-feed limiter)",
+  "MIC_CLK": "R29 330 R series at GPIO4 (brain, proposed; T3902 clock edge <= 25 ns with ~15 pF)"
+ },
+ "power_states": [
+  {
+   "state": "OFF",
+   "condition": "slide OFF (PWR_GATE open), no USB",
+   "rails": {
+    "VBAT": "pack (Q5 on)",
+    "VSYS": 0,
+    "V3V3": 0,
+    "VLED": 0
+   },
+   "brain": {
+    "U1": "unpowered",
+    "U2": "VCC=0, BAT drain <= 2 uA (DS)",
+    "U3": "VIN=0",
+    "U8": "passive NFC only (RF field), I2C side unpowered",
+    "U9": "unpowered",
+    "U10": "VIN=0, OUT=0"
+   },
+   "light": {
+    "U101-U103": "unpowered",
+    "U104": "both VCC=0 (isolation)",
+    "U105": "unpowered",
+    "pixels": "unpowered"
+   },
+   "pack_current": "<= 5 uA EST (TP4056 <= 2 uA DS + Q6/Q7 leakage bounds)"
+  },
+  {
+   "state": "ON-logic-only",
+   "condition": "slide ON, VLED_EN (GPIO7) low or MCU in reset (R13 pull-down)",
+   "rails": {
+    "VBAT": "pack",
+    "VSYS": "VBAT - Q1 drop",
+    "V3V3": "3.3 V",
+    "VLED": "decaying to 0 after rail-off (no source)"
+   },
+   "brain": {
+    "U1": "running; GPIO6 driven low (firmware rule)",
+    "U2": "CE held low by Q4 (charge inhibited) unless GPIO11 low",
+    "U3": "regulating",
+    "U8": "I2C live",
+    "U10": "EN low, off (IIN_off <= 1 uA DS)"
+   },
+   "light": {
+    "U101": "powered (acquisition/tracking)",
+    "U102/U103": "powered",
+    "U104": "VCCA=3V3, VCCB->0: B port Hi-Z once VCCB < 1.65 V (VCC isolation)",
+    "U105": "powered if clocked",
+    "pixels": "VDD decaying; no data path while U104 isolated"
+   },
+   "pack_current": "see pack table modes without LEDs"
+  },
+  {
+   "state": "ON-with-VLED",
+   "condition": "slide ON, GPIO7 high, rail-ready reached",
+   "rails": {
+    "VSYS": "VBAT - Q1 drop",
+    "V3V3": "3.3 V",
+    "VLED": "VSYS - (Ron x I) with bank ripple"
+   },
+   "brain": {
+    "U10": "on; current limit 138.7-192.1 mA band; FAULT (GPIO14) valid only after rail-ready + 10 ms"
+   },
+   "light": {
+    "U104": "translating 3V3 -> VLED levels",
+    "pixels": "running; firmware average <= 0.9 x IOS_min = 125 mA incl. pixel IC current"
+   },
+   "pack_current": "<= 0.474 A EST with BLE <= 9 dBm (policy); LEDs must be OFF for Wi-Fi and BLE 20 dBm"
+  },
+  {
+   "state": "charging-OFF",
+   "condition": "USB present, slide OFF",
+   "rails": {
+    "VBUS": "5 V",
+    "VBAT": "charger CC/CV 4.2 V",
+    "VSYS": 0,
+    "V3V3": "0 (see injection note)",
+    "VLED": 0
+   },
+   "brain": {
+    "U2": "CE high via R7 (Q4 off because 3V3 = 0); charging <= 482 mA EST max; D1 via R6 from VBUS lit while CHRG low",
+    "U1": "unpowered; GPIO8 sees VBUS/2 through 500 k Thevenin -> <= 4 uA ESD injection (calc); 3V3 must stay below Q4 Vth (1.0 V min DS) - bench check",
+    "U8": "passive NFC",
+    "U10": "off"
+   },
+   "light": {
+    "all": "unpowered"
+   },
+   "pack_current": "charge <= 482 mA EST (TP4056 +-15 % at REV2.3 1200/R coefficient, R5 1 % + TCR + aging EST)"
+  },
+  {
+   "state": "charging-ON",
+   "condition": "USB present, slide ON",
+   "rails": {
+    "VBUS": "5 V",
+    "VBAT": "charger + pack",
+    "VSYS": "VBAT - Q1 drop"
+   },
+   "brain": {
+    "U2": "inhibited by Q4 (R8 to 3V3) unless firmware drives GPIO11 low; when enabled the system load hides C/10 termination (float held at 4.2 V)",
+    "U1": "running"
+   },
+   "light": {
+    "all": "as ON states"
+   },
+   "pack_current": "net = system load - charger current; worst discharge = the ON mode value (charger output not credited); worst charge <= 482 mA"
+  },
+  {
+   "state": "light board unplugged",
+   "condition": "J4/J102 not mated",
+   "brain": {
+    "Q1": "OFF (PWR_GATE open, R9) - brain cannot turn on without the service pad TP9",
+    "U2/D1": "charging and indicator work",
+    "U8": "passive NFC works with coil",
+    "U1 with TP9 shorted to GND": "boots, USB native flash/recovery; GPIO13 and GPIO18 need firmware pulls; I2C bus defined by R19/R20; sensors time out",
+    "U10": "may be enabled into an open output (no load) - harmless"
+   },
+   "light": {
+    "all": "unpowered; test only with the light-board fixture"
+   }
+  },
+  {
+   "state": "FAULT: partial mate / one or both 3V3 contacts open while signals connect",
+   "condition": "not a supported operating state",
+   "analysis": "see back_powering"
+  }
+ ],
+ "back_powering": {
+  "paths": [
+   {
+    "line": "I2C_SDA, I2C_SCL",
+    "source": "R19/R20 4.7 k to brain 3V3",
+    "current_mA_max": 0.6,
+    "victim": "LSM6DSV16X / LIS2MDL ESD diodes to VDD_IO (inputs limited to VDD_IO + 0.3 V, ST DS)"
+   },
+   {
+    "line": "MIC_CLK",
+    "source": "GPIO4 push-pull",
+    "current_mA_max": "drive-limited without R29; ~4 mA average with R29 330 R (calc, 50 % duty)",
+    "victim": "T3902 CLK clamp"
+   },
+   {
+    "line": "GNSS_RX (ESP TX idles high)",
+    "source": "GPIO17 push-pull",
+    "current_mA_max": "drive-limited without R28; <= 2.8 mA with R28 1 k",
+    "victim": "MAX-M10S RXD clamp"
+   },
+   {
+    "line": "LED_DATA",
+    "source": "GPIO6 via R14",
+    "current_mA_max": "<= 0.002 (U104 Ioff +-2 uA DS)",
+    "victim": "none (U104 isolates)"
+   },
+   {
+    "line": "MODE_N, PWR_GATE, TOUCH",
+    "source": "pull-ups/switch/electrode",
+    "current_mA_max": "no IC pin on the light side",
+    "victim": "none"
+   }
+  ],
+  "conclusion": "Both ST sensors are outside their absolute maximum input rating whenever SDA/SCL are high and the light 3V3 is open; the injection is current-limited (<= 0.6 mA per line by 4.7 k) but ST gives no injection rating, so it is NOT a qualified state. Required: non-hot-pluggable assembly rule, two 3V3 contacts at opposite connector ends, firmware presence check (IMU/compass I2C ACK and GNSS UART bytes) before enabling MIC_CLK/UART TX; proposed R28/R29 limit the two push-pull paths. No isolation buffers on I2C unless partial-power operation becomes a requirement."
+ },
+ "i2c_rise_time": {
+  "pullups": "R19/R20 4.7 k to 3V3 (brain)",
+  "capacitance_pF_EST": {
+   "esp32_pin_EST": 10,
+   "nt3h2111_EST": 10,
+   "lsm6dsv16x_EST": 5,
+   "lis2mdl_EST": 5,
+   "connector_contact_EST": 1,
+   "brain_trace_40mm_EST": 6,
+   "light_trace_60mm_EST": 9
+  },
+  "C_bus_pF": 45.99999999999999,
+  "C_bus_with_30pct_margin_pF": 59.8,
+  "tr_30_70_ns": {
+   "4.7k": 238,
+   "3.3k": 167,
+   "2.2k": 111
+  },
+  "limit": "Fast-mode 400 kHz: tr <= 300 ns (NXP UM10204); max bus C with 4.7 k = 75 pF",
+  "decision": "run 400 kHz with 4.7 k; if measured C > 75 pF change R19/R20 to 3.3 k (0.88 mA sink, within 3 mA)"
+ },
+ "rail_control": {
+  "enable": "GPIO7 high -> U10 EN; R13 keeps EN low through reset/boot",
+  "rail_ready": "VLED_SENSE (GPIO9) >= VSYS_SENSE (GPIO1) - 0.20 V, held for >= 5 ms, sampled no earlier than 10 ms after EN; timeout 100 ms (bank charge max 61 ms calc, 3 caps at IOS_min with EST pixel IC load) -> EN low, LED_RAIL_FAULT, retry after >= 1 s",
+  "fault_pin": "GPIO14 FAULT asserts during every normal bank charge (charge 10-61 ms > 5-10 ms deglitch, DS): ignore until rail-ready + 10 ms; afterwards FAULT low = overload/thermal -> EN low",
+  "rail_off": "black frame, GPIO6 low, GPIO7 low; pack-side VLED current ends within toff <= 3 ms (DS); then Wi-Fi / BLE 20 dBm may start. The light-board bank decays through pixels and R26/R27; U104 isolates data once VCCB < 1.65 V, so no wait for discharge is needed",
+  "data_backfeed": "U104 SN74LVC1T45 powered A=3V3/B=VLED with VCC isolation and Ioff +-2 uA (DS) + firmware GPIO6-low rule + R101 pull-down"
+ },
+ "bench_service_pad": {
+  "ref": "TP9 PWR_GATE_SVC",
+  "location": "brain top, beside TP8 GND, 1.0 mm pads 1.27-2.54 mm apart, silk \"SVC ON: short to GND\"",
+  "function": "shorting TP9 to TP8 = slide ON (grounds Q1 gate through the same path); use for brain-alone boot, native USB flash and tests",
+  "electrical": "battery domain (<= 4.2 V at R9), sink 0.42 mA (10 k) or 0.09 mA (47 k); never connect to a GPIO or 3.3 V logic"
+ },
+ "test_fixtures": {
+  "brain_alone": [
+   "2-quadrant current-limited battery simulator on J2 (source/sink 0-4.3 V, limit 0.1 A for polarity tests, 0.6 A for charge tests) with 0.2 ohm series to emulate cell + PCM (EST)",
+   "USB-C power with VBUS adjustable 4.75-5.5 V and an inline current meter; data for native USB",
+   "mating 53916-0208 breakout (or pogo plate) exposing VLED, 3V3, LED_DATA, I2C, UART, PDM, TOUCH, MODE_N, PWR_GATE; switch for PWR_GATE to GND; 10 k MODE button",
+   "VLED load: 3 x 330 uF bank + programmable pulsed load (2.8 A, 15-30 us at 1.6-2 kHz) to verify limiter, rail-ready and FAULT timing",
+   "no external supply may be injected into J4 3V3/VLED while the brain is unpowered"
+  ],
+  "light_alone": [
+   "mating 52991-0208 breakout supplying 3V3 (current-limited 150 mA) and VLED (current-limited 200 mA, e.g. a TPS2553 board at 165 k) with common ground",
+   "I2C pull-ups 4.7 k to the fixture 3V3 (the light board has none), MODE_N 10 k pull-up, PWR_GATE read through 10 k to 4.2 V",
+   "ESP32-S3 dev board as data/I2C/UART/PDM master at 3.3 V; scope on first and last pixel VDD",
+   "power sequence: 3V3 first, then VLED; data only after VLED is up; never mate to an unpowered brain while the fixture is live"
+  ],
+  "nfc": [
+   "passive NFC read with system OFF and with the light board unplugged, real rear coil + ferrite + pack + Lid"
+  ]
+ },
+ "open_items": [
+  "physical pin map and mirroring from Molex drawings",
+  "GPIO9/GPIO14 confirmation in the final pin audit",
+  "measure I2C bus capacitance on assembled boards",
+  "partial-mate behaviour test with the connector held tilted (unpowered mate only in production)"
+ ]
+}

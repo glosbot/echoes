@@ -1,0 +1,120 @@
+{
+ "schema_id": "echoes.pcb.pcb_side_inputs",
+ "schema_version": "1.1.0",
+ "design_id": "IceFinderPCB",
+ "provenance": "PCB-side authored inputs of the icefinder brain board for the contract adapter (pcbsys/adapters/icefinder.py, contract.board = brain). Outline, Z, keep-outs, height envelopes and the anchors' positions are CONTRACT facts read at export (families/icefinder/00_contract/mechanical_interface.json, version 0.4); this file carries only what the contract does not state: fabrication profile, layer count check, copper-to-edge, the outline tessellation chord, the overhang margin, per-role anchor rotations / tolerances, extra collision participants, the STEP / calibration transforms and the PCB-side sections. Anchor rotations are estimates (marked EST): they are not confirmed on a footprint. The fabrication profile is the example profile of this repository; replace it with your fab's (pcb/docs/your-own-fab-and-supplier.md).",
+ "cad_family": "families/icefinder",
+ "contract": {
+  "path": "00_contract/mechanical_interface.json",
+  "schema_path": "00_contract/mechanical_interface_v2.schema.json",
+  "sha256_path": "00_contract/mechanical_interface.sha256",
+  "expected_schema_id": "echoes.icefinder_v0.mechanical_interface/2",
+  "accepted_versions": [
+   "0.4"
+  ],
+  "board": "brain"
+ },
+ "param_overrides": {},
+ "export_parameters": {
+  "board": {
+   "fabrication_profile_id": "fab_4l_std_1oz_v1",
+   "layer_count": 4
+  },
+  "clearances": {
+   "metal_part_to_antenna_mm": 15.0,
+   "copper_to_edge_mm": 0.3
+  },
+  "tolerances": {
+   "assembly_placement_mm": 0.1,
+   "assembly_rotation_deg": 2.0
+  },
+  "overhang_margin_mm": 0.25,
+  "outline_tessellation_chord_mm": 0.01,
+  "holes": {},
+  "anchors": {
+   "USB_C": {
+    "kind": "connector",
+    "tol_xy_mm": 0.15,
+    "tol_deg": 1.0,
+    "tol_z_mm": 0.2,
+    "rot_deg": 240.0,
+    "datum": "receptacle mouth centre (contract edge_parts.usb_c mouth_R) with the mating axis along the 150 deg ray; rot_deg = 150 - 270 mod 360 (footprint opening toward CAD -Y at rot 0) [EST: confirm on the receptacle footprint]"
+   },
+   "CONN_J4": {
+    "kind": "connector",
+    "tol_xy_mm": 0.1,
+    "tol_deg": 1.0,
+    "tol_z_mm": 0.1,
+    "rot_deg": 150.0,
+    "datum": "board-to-board receptacle centre at interconnect.position dt; rot_deg = drawer d-axis 60 + rot_dt 90 [EST: footprint zero orientation not confirmed; the mate with J102 needs both boards at the same pose]"
+   },
+   "STANDOFF_H1": {
+    "kind": "other",
+    "tol_xy_mm": 0.1,
+    "tol_deg": 180.0,
+    "tol_z_mm": 0.13,
+    "rot_deg": 0.0,
+    "datum": "SMT standoff spigot hole centre (round part: rotation free)"
+   },
+   "STANDOFF_H2": {
+    "kind": "other",
+    "tol_xy_mm": 0.1,
+    "tol_deg": 180.0,
+    "tol_z_mm": 0.13,
+    "rot_deg": 0.0,
+    "datum": "SMT standoff spigot hole centre (round part: rotation free)"
+   },
+   "STANDOFF_H3": {
+    "kind": "other",
+    "tol_xy_mm": 0.1,
+    "tol_deg": 180.0,
+    "tol_z_mm": 0.13,
+    "rot_deg": 0.0,
+    "datum": "SMT standoff spigot hole centre (round part: rotation free)"
+   }
+  },
+  "collision_participants": [
+   {
+    "name": "USB-C plug sweep at 150 deg",
+    "kind": "plug",
+    "required": true
+   },
+   {
+    "name": "Wi-Fi coax 1.13 under the brain",
+    "kind": "cable",
+    "required": true
+   },
+   {
+    "name": "pack leads",
+    "kind": "cable",
+    "required": true
+   }
+  ]
+ },
+ "transforms": {
+  "step": {
+   "export_command": "kicad-cli pcb export step --include-tracks --include-pads --user-origin=100x100mm (Z datum calibrated by pcbsys step-cal)",
+   "xy": "x_step = x_cad ; y_step = y_cad (KiCad STEP export is right-handed with Y up; the user origin removes origin_offset_mm)",
+   "z": "z_cad = z_step + (cad_constraints.board.z_top - measured_step_z_of_board_top_mm)",
+   "z_offset_source": "measured at G0 by `pcbsys step-cal` (kicad-cli pcb export step --no-components --include-tracks --include-pads; OpenCASCADE reader): STEP z of the top outer-copper pad face = measured_step_z_of_board_top_mm (KiCad 9.0.8: t - 0.05); never assumed",
+   "measured_step_z_of_board_top_mm": null
+  },
+  "calibration": {
+   "status": "unverified",
+   "report_path": null,
+   "report_sha256": null,
+   "toolchain_lock_sha256": null
+  }
+ },
+ "manufacturer_facts": [],
+ "pcb_choices": [
+  {
+   "id": "assembly_side",
+   "decision_id": "IF-C0.3-brain",
+   "key": "assembly_side",
+   "value": "both",
+   "rationale": "contract 0.3 places parts on both faces of the brain board (inputs/brain_placed.json: top and bottom)"
+  }
+ ],
+ "proposed_cad_changes": []
+}

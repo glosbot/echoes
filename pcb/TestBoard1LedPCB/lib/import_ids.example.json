@@ -1,0 +1,6 @@
+{
+ "_readme": "Copy to import_ids.json and replace each value with your converter's supplier number for that part. Used only by fetch_lib.py.",
+ "USB_C_Receptacle_6P_PowerOnly": "<supplier number of a USB-C 6-pin power-only receptacle>",
+ "LED_WS2812C-2020-V1": "<supplier number of WS2812C-2020-V1>",
+ "SW_XKB_TS-1187A-B-A-B": "<supplier number of XKB TS-1187A-B-A-B>"
+}

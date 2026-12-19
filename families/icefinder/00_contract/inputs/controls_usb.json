@@ -1,0 +1,2645 @@
+{
+ "evidence_class": "geometry study on paper (offline STEP scans + manufacturer drawings + arithmetic); nothing fit-proven or printed",
+ "frame": "+Z toward the Face; angles CCW seen from the front, 90 deg = top loop; t = distance along the control ray, x = tangential (CCW positive)",
+ "fixed": {
+  "OD": 38.5,
+  "bore": 33.86,
+  "lid_inner_z": -4.1,
+  "lid_rear_z": -5.7,
+  "light_board_z": [
+   8.33,
+   9.13
+  ],
+  "brain_z": [
+   2.33,
+   3.93
+  ],
+  "light_core_R": 31.5,
+  "battery_top_z": 6.5,
+  "drawer_roof_z": 6.1
+ },
+ "parts": {
+  "EVQPUB02K": {
+   "maker": "Panasonic",
+   "family": "EVQPU (side-operated, 4.7x3.5x1.65)",
+   "force_N": 2.2,
+   "travel_mm": "0.3 +0.1/-0.2",
+   "life": "100k",
+   "rating": "10 uA 2 V .. 50 mA 12 V",
+   "push_strength_N": 30,
+   "body_x": 2.35,
+   "body_y": [
+    -1.75,
+    1.75
+   ],
+   "body_h": 1.65,
+   "act_w": 2.6,
+   "act_y": [
+    1.75,
+    2.75
+   ],
+   "act_z": [
+    0.1,
+    1.4
+   ],
+   "act_z_tag": "EST (plate 1.4 tall, drawing side view)",
+   "pads": [
+    [
+     1.85,
+     3.3,
+     -1.35,
+     -0.65
+    ],
+    [
+     1.85,
+     3.3,
+     0.65,
+     1.35
+    ]
+   ],
+   "copper_front": 1.35,
+   "holes": [],
+   "note": "J-bent, no boss. Same body as EVQPUL02K (1.6 N, boss pegs)."
+  },
+  "TS-1010B-B-A": {
+   "maker": "XKB Connection",
+   "family": "TS-1010B (side push, 3.7x2.3x2.65)",
+   "force_N": 1.6,
+   "travel_mm": "0.15",
+   "life": "not stated on drawing",
+   "rating": "50 mA 12 V",
+   "push_strength_N": null,
+   "body_x": 1.85,
+   "body_y": [
+    -1.15,
+    1.15
+   ],
+   "body_h": 2.65,
+   "act_w": 2.1,
+   "act_y": [
+    1.15,
+    2.35
+   ],
+   "act_z": [
+    1.2,
+    2.2
+   ],
+   "act_z_tag": "axis 1.70 dimensioned; width/height measured off the drawing (EST)",
+   "pads": [
+    [
+     1.525,
+     2.925,
+     -0.27,
+     0.8300000000000001
+    ],
+    [
+     0.81,
+     1.6400000000000001,
+     -2.2,
+     -1.15
+    ]
+   ],
+   "copper_front": 0.83,
+   "holes": [
+    [
+     2.225,
+     0.28,
+     0.4
+    ]
+   ],
+   "note": "PTH leg holes in the front pads; B = without positioning foot."
+  },
+  "SKRTLAE010": {
+   "maker": "ALPS",
+   "family": "SKRT (side push, 4.5x2.56x3.3)",
+   "force_N": 1.6,
+   "travel_mm": "0.2",
+   "life": "100k",
+   "rating": "10 uA 1 V .. 50 mA 12 V",
+   "push_strength_N": null,
+   "body_x": 2.25,
+   "body_y": [
+    -1.35,
+    1.21
+   ],
+   "body_h": 3.3,
+   "act_w": 2.0,
+   "act_y": [
+    1.21,
+    2.04
+   ],
+   "act_z": [
+    0.7,
+    2.7
+   ],
+   "act_z_tag": "axis 1.7, stem d2 (drawing)",
+   "pads": [
+    [
+     -1.6,
+     -0.85,
+     -1.8,
+     0.0
+    ],
+    [
+     0.85,
+     1.6,
+     -1.8,
+     0.0
+    ],
+    [
+     1.2,
+     2.5,
+     0.6,
+     1.5
+    ],
+    [
+     -2.5,
+     -1.2,
+     0.6,
+     1.5
+    ]
+   ],
+   "copper_front": 1.5,
+   "holes": [
+    [
+     2.125,
+     0.0,
+     0.45
+    ]
+   ],
+   "pads_mirror": false,
+   "note": "Guide-boss mounting pads (MP) sit at the actuator end: copper reaches y +1.50, only 0.54 behind the stem tip."
+  },
+  "SSSS810701": {
+   "maker": "ALPS",
+   "family": "SSSS8 (slide, 6.7x2.6x1.4, 1.5 travel)",
+   "force_N": 1.5,
+   "travel_mm": "1.5",
+   "life": "10k",
+   "rating": "50 uA 3 V .. 0.3 A 5 V",
+   "knob_strength_N": 10,
+   "body_x": 3.35,
+   "body_y": [
+    -1.3,
+    1.3
+   ],
+   "body_h": 1.4,
+   "act_w": 1.3,
+   "act_y": [
+    1.3,
+    2.8
+   ],
+   "act_z": [
+    0.1,
+    1.2
+   ],
+   "act_z_tag": "knob 1.1 thick, axis 0.65 above the mounting face (drawing)",
+   "pads": [
+    [
+     -2.6,
+     -1.9,
+     -2.5,
+     -1.0
+    ],
+    [
+     0.4,
+     1.1,
+     -2.5,
+     -1.0
+    ],
+    [
+     1.9,
+     2.6,
+     -2.5,
+     -1.0
+    ]
+   ],
+   "copper_front": -1.0,
+   "holes": [
+    [
+     1.5,
+     0.0,
+     0.45
+    ]
+   ],
+   "knob_pos": 0.75,
+   "pads_mirror": false,
+   "note": "Black knob (catalogue photo). Locating pegs d0.8 in 0.9 holes at y 0."
+  },
+  "MSK12C02G25-B": {
+   "maker": "HanElectricity",
+   "family": "MSK12C02GX (slide, 6.7x2.8x1.45, knob H 2.5)",
+   "force_N": "1.6 +0.5",
+   "travel_mm": "1.5..1.6 (EST)",
+   "life": "not stated",
+   "rating": "DC 12 V 0.1 A (minimum not stated)",
+   "body_x": 3.35,
+   "body_y": [
+    -1.4,
+    1.4
+   ],
+   "body_h": 1.45,
+   "act_w": 1.6,
+   "act_y": [
+    1.4,
+    3.9
+   ],
+   "act_z": [
+    0.15,
+    1.15
+   ],
+   "act_z_tag": "knob 1.0 thick (drawing); width 1.3..1.6 EST",
+   "pads": [
+    [
+     3.15,
+     4.15,
+     0.8,
+     1.5
+    ],
+    [
+     -4.15,
+     -3.15,
+     0.8,
+     1.5
+    ],
+    [
+     3.15,
+     4.15,
+     -1.5,
+     -0.8
+    ],
+    [
+     -4.15,
+     -3.15,
+     -1.5,
+     -0.8
+    ]
+   ],
+   "copper_front": 1.5,
+   "holes": [
+    [
+     1.5,
+     0.15,
+     0.4
+    ]
+   ],
+   "knob_pos": 0.8,
+   "pads_mirror": false,
+   "note": "Black knob (-B). G15/G20 = 1.5/2.0 knob variants."
+  }
+ },
+ "designs": {
+  "MODE": {
+   "theta": 194.5,
+   "recommended": "M1",
+   "candidates": {
+    "M1": {
+     "part": "EVQPUB02K",
+     "origin_R": 36.55,
+     "body_t": [
+      34.8,
+      38.3
+     ],
+     "tip_t": 39.3,
+     "tip_proud_of_OD": 0.8,
+     "body_front_vs_OD": -0.2,
+     "body_corner_R": 38.372,
+     "copper_front_t": 37.9,
+     "pcb_edge_t": 38.2,
+     "copper_to_edge": 0.3,
+     "body_z": [
+      6.68,
+      8.33
+     ],
+     "actuator_z": [
+      6.93,
+      8.23
+     ],
+     "actuator_axis_z": 7.58,
+     "style": "window: body face flush with the wall, knob out",
+     "tab_half": 3.6,
+     "tab_from_R": 31.5,
+     "window_half": 3.9,
+     "window_z": [
+      -4.1,
+      9.43
+     ],
+     "lid_block_top": 6.48,
+     "backstop": {
+      "t": [
+       33.95,
+       34.7
+      ],
+      "half": 2.2,
+      "z": [
+       6.48,
+       8.13
+      ],
+      "gap_to_body": 0.1
+     }
+    },
+    "M2": {
+     "part": "TS-1010B-B-A",
+     "origin_R": 37.15,
+     "body_t": [
+      36.0,
+      38.3
+     ],
+     "tip_t": 39.5,
+     "tip_proud_of_OD": 1.0,
+     "body_front_vs_OD": -0.2,
+     "body_corner_R": 38.345,
+     "copper_front_t": 37.98,
+     "pcb_edge_t": 38.2,
+     "copper_to_edge": 0.22,
+     "body_z": [
+      5.68,
+      8.33
+     ],
+     "actuator_z": [
+      6.13,
+      7.13
+     ],
+     "actuator_axis_z": 6.63,
+     "style": "window: body face flush, knob out",
+     "tab_half": 3.25,
+     "window_half": 3.55,
+     "window_z": [
+      -4.1,
+      9.43
+     ],
+     "lid_block_top": 5.48,
+     "backstop": {
+      "t": [
+       33.95,
+       35.9
+      ],
+      "half": 1.6,
+      "z": [
+       5.48,
+       8.13
+      ],
+      "gap_to_body": 0.1
+     }
+    },
+    "M3_trial": {
+     "part": "SKRTLAE010",
+     "origin_R": 35.2,
+     "body_t": [
+      33.85,
+      36.41
+     ],
+     "tip_t": 37.24,
+     "tip_proud_of_OD": -1.26,
+     "body_front_vs_OD": -2.09,
+     "body_corner_R": 36.479,
+     "copper_front_t": 36.7,
+     "pcb_edge_t": 37.0,
+     "copper_to_edge": 0.3,
+     "body_z": [
+      5.03,
+      8.33
+     ],
+     "actuator_z": [
+      5.63,
+      7.63
+     ],
+     "actuator_axis_z": 6.63,
+     "style": "trial (R35.2, 1.26 recessed)"
+    },
+    "M3_window": {
+     "part": "SKRTLAE010",
+     "origin_R": 36.4,
+     "body_t": [
+      35.05,
+      37.61
+     ],
+     "tip_t": 38.44,
+     "tip_proud_of_OD": -0.06,
+     "body_front_vs_OD": -0.89,
+     "body_corner_R": 37.677,
+     "copper_front_t": 37.9,
+     "pcb_edge_t": 38.2,
+     "copper_to_edge": 0.3,
+     "body_z": [
+      5.03,
+      8.33
+     ],
+     "actuator_z": [
+      5.63,
+      7.63
+     ],
+     "actuator_axis_z": 6.63,
+     "style": "SKRT pushed to the window limit (PCB edge 38.2)"
+    }
+   }
+  },
+  "POWER": {
+   "theta": 265.6,
+   "recommended": "P1",
+   "candidates": {
+    "P1": {
+     "part": "SSSS810701",
+     "origin_R": 36.9,
+     "body_t": [
+      35.6,
+      38.2
+     ],
+     "tip_t": 39.7,
+     "tip_proud_of_OD": 1.2,
+     "body_front_vs_OD": -0.3,
+     "body_corner_R": 38.347,
+     "copper_front_t": 35.9,
+     "pcb_edge_t": 38.1,
+     "copper_to_edge": 2.2,
+     "body_z": [
+      6.93,
+      8.33
+     ],
+     "actuator_z": [
+      7.13,
+      8.23
+     ],
+     "actuator_axis_z": 7.68,
+     "style": "window: body face flush, knob out",
+     "tab_half": 3.65,
+     "window_half": 3.95,
+     "window_z": [
+      -4.1,
+      9.43
+     ],
+     "lid_block_top": 6.73,
+     "backstop": {
+      "t": [
+       33.95,
+       35.5
+      ],
+      "half": 2.6,
+      "z": [
+       6.73,
+       8.0
+      ],
+      "gap_to_body": 0.1
+     },
+     "knob_sweep_half": 1.4
+    },
+    "P2": {
+     "part": "MSK12C02G25-B",
+     "origin_R": 35.6,
+     "body_t": [
+      34.2,
+      37.0
+     ],
+     "tip_t": 39.5,
+     "tip_proud_of_OD": 1.0,
+     "body_front_vs_OD": -1.5,
+     "body_corner_R": 37.151,
+     "copper_front_t": 37.1,
+     "pcb_edge_t": 37.35,
+     "copper_to_edge": 0.25,
+     "body_z": [
+      6.88,
+      8.33
+     ],
+     "actuator_z": [
+      7.18,
+      8.18
+     ],
+     "actuator_axis_z": 7.68,
+     "style": "skin + U-slot: PCB hidden, slot ends are the travel stops",
+     "skin_inner_t": 37.55,
+     "slot_half": 1.7,
+     "slot_crown_z": 8.43,
+     "skin_t_center": 0.95
+    },
+    "P3": {
+     "part": "SSSS810701",
+     "origin_R": 36.05,
+     "body_t": [
+      34.75,
+      37.35
+     ],
+     "tip_t": 38.85,
+     "tip_proud_of_OD": 0.35,
+     "body_front_vs_OD": -1.15,
+     "body_corner_R": 37.5,
+     "copper_front_t": 35.05,
+     "pcb_edge_t": 37.05,
+     "copper_to_edge": 2.0,
+     "body_z": [
+      6.93,
+      8.33
+     ],
+     "actuator_z": [
+      7.13,
+      8.23
+     ],
+     "actuator_axis_z": 7.68,
+     "style": "skin + U-slot with ALPS part (improved trial)",
+     "skin_inner_t": 37.55,
+     "slot_half": 1.5,
+     "skin_t_center": 0.95,
+     "slot_crown_z": 8.48
+    },
+    "P0_trial": {
+     "part": "SSSS810701",
+     "origin_R": 35.9,
+     "body_t": [
+      34.6,
+      37.2
+     ],
+     "tip_t": 38.7,
+     "tip_proud_of_OD": 0.2,
+     "body_front_vs_OD": -1.3,
+     "body_corner_R": 37.351,
+     "copper_front_t": 34.9,
+     "pcb_edge_t": 36.65,
+     "copper_to_edge": 1.75,
+     "body_z": [
+      6.93,
+      8.33
+     ],
+     "actuator_z": [
+      7.13,
+      8.23
+     ],
+     "actuator_axis_z": 7.68,
+     "style": "trial (R35.9, 0.20 proud)"
+    }
+   }
+  },
+  "USB": {
+   "theta": 150.0,
+   "recommended": "Ub",
+   "candidates": {
+    "U0": {
+     "label": "existing base recess, trial mouth R33.13",
+     "mouth_R": 33.13,
+     "axis_z": 5.61,
+     "receptacle_t": [
+      25.78,
+      33.13
+     ],
+     "courtyard_t": [
+      24.695,
+      33.635
+     ],
+     "receptacle_z": [
+      4.03,
+      7.19
+     ],
+     "overmold_face_min_t": 34.98,
+     "overmold_entry_depth": 3.52,
+     "recess_w": 12.8,
+     "recess_z": [
+      1.48,
+      9.6
+     ],
+     "grip_max_w": 11.8,
+     "grip_max_h": 6.98,
+     "plugs": {
+      "USB-IF max (contract usb_plug_EST)": {
+       "w_side_gross": 0.225,
+       "w_side_worst_print": 0.025,
+       "z_below": 0.88,
+       "z_above": 0.74,
+       "fits_0p3_rule": false
+      },
+      "Same Sky CBL-UC-UC (USB 2.0)": {
+       "w_side_gross": 0.2,
+       "w_side_worst_print": 0.0,
+       "z_below": 0.83,
+       "z_above": 0.69,
+       "fits_0p3_rule": false
+      },
+      "Same Sky CBL-UC-UC-1 (USB 3.2)": {
+       "w_side_gross": 0.2,
+       "w_side_worst_print": 0.0,
+       "z_below": 0.83,
+       "z_above": 0.69,
+       "fits_0p3_rule": false
+      }
+     },
+     "web_to_screw_pilot_134p6": 2.408
+    },
+    "Ua": {
+     "label": "(a) widen recess to 13.6, keep mouth R33.13",
+     "mouth_R": 33.13,
+     "axis_z": 5.61,
+     "receptacle_t": [
+      25.78,
+      33.13
+     ],
+     "courtyard_t": [
+      24.695,
+      33.635
+     ],
+     "receptacle_z": [
+      4.03,
+      7.19
+     ],
+     "overmold_face_min_t": 34.98,
+     "overmold_entry_depth": 3.52,
+     "recess_w": 13.6,
+     "recess_z": [
+      1.48,
+      9.6
+     ],
+     "grip_max_w": 12.6,
+     "grip_max_h": 6.98,
+     "plugs": {
+      "USB-IF max (contract usb_plug_EST)": {
+       "w_side_gross": 0.625,
+       "w_side_worst_print": 0.425,
+       "z_below": 0.88,
+       "z_above": 0.74,
+       "fits_0p3_rule": true
+      },
+      "Same Sky CBL-UC-UC (USB 2.0)": {
+       "w_side_gross": 0.6,
+       "w_side_worst_print": 0.4,
+       "z_below": 0.83,
+       "z_above": 0.69,
+       "fits_0p3_rule": true
+      },
+      "Same Sky CBL-UC-UC-1 (USB 3.2)": {
+       "w_side_gross": 0.6,
+       "w_side_worst_print": 0.4,
+       "z_below": 0.83,
+       "z_above": 0.69,
+       "fits_0p3_rule": true
+      }
+     },
+     "web_to_screw_pilot_134p6": 2.008
+    },
+    "Ub": {
+     "label": "(b) brain tab carries the receptacle out to R37.05; skin + plug-shell aperture",
+     "mouth_R": 37.05,
+     "axis_z": 5.61,
+     "receptacle_t": [
+      29.7,
+      37.05
+     ],
+     "courtyard_t": [
+      28.615,
+      37.555
+     ],
+     "receptacle_z": [
+      4.03,
+      7.19
+     ],
+     "overmold_face_min_t": 38.9,
+     "overmold_entry_depth": 0.0,
+     "skin_t": [
+      37.25,
+      38.5
+     ],
+     "skin_thickness_center": 1.25,
+     "pull_stop_gap": 0.2,
+     "aperture": {
+      "w": 9.35,
+      "h": 3.5,
+      "z": [
+       3.86,
+       7.36
+      ],
+      "rule": "plug shell 8.35 x 2.5 max + 0.3/side + 0.2 print/side"
+     },
+     "overmold_margin_vs_OD": 0.4,
+     "pocket": {
+      "half_wide": 6.8,
+      "wide_to_t": 35.8,
+      "half_narrow": 5.1,
+      "narrow_to_t": 37.25,
+      "z": [
+       -4.1,
+       7.6
+      ]
+     },
+     "brain_tab": {
+      "half_wide": 6.5,
+      "wide_to_t": 35.5,
+      "half_narrow": 4.8,
+      "edge_t": 37.05
+     },
+     "lid_shelf": {
+      "top_z": 2.13,
+      "t": [
+       33.9,
+       37.05
+      ],
+      "half": 6.65
+     },
+     "grip": "any overmold: its face stays >= 0.40 outside the OD at full mate (GCT 1.85 min)",
+     "skin_at_narrow_pocket_corner": 0.911,
+     "web_to_screw_pilot_134p6": 2.008
+    }
+   },
+   "receptacle": {
+    "body_w": 8.94,
+    "body_l": 7.35,
+    "tails_l": 7.7,
+    "body_h": 3.26,
+    "standoff": 0.1,
+    "mouth_y": 3.675,
+    "crtyd_y": [
+     -4.76,
+     4.18
+    ],
+    "crtyd_x": 6.7,
+    "s1_x": [
+     4.02,
+     6.2
+    ],
+    "s1_front_y": [
+     -0.175,
+     1.825
+    ],
+    "s1_rear_y": [
+     -4.105,
+     -2.105
+    ],
+    "mated_gap_min": 1.85,
+    "mating_force_N": "5..20",
+    "unmating_N": "6..20 after test"
+   },
+   "plugs": {
+    "USB-IF max (contract usb_plug_EST)": {
+     "w": 12.35,
+     "h": 6.5,
+     "shell_w": 8.35,
+     "shell_h": 2.5,
+     "src": "USB Type-C spec envelope as recorded in base_r26_import.json v_extra.usb_plug_EST"
+    },
+    "Same Sky CBL-UC-UC (USB 2.0)": {
+     "w": 12.399999999999999,
+     "h": 6.6000000000000005,
+     "nominal": [
+      12.2,
+      6.4
+     ],
+     "shell_len": 6.65,
+     "src": "downloads/SS_cbl-uc-uc.pdf, 12.2+-0.2 x 6.4+-0.2, shell 6.65+-0.2 (published)"
+    },
+    "Same Sky CBL-UC-UC-1 (USB 3.2)": {
+     "w": 12.399999999999999,
+     "h": 6.6000000000000005,
+     "nominal": [
+      12.2,
+      6.4
+     ],
+     "shell_len": 6.65,
+     "src": "downloads/SameSky_CBL-UC-UC.pdf (published)"
+    }
+   },
+   "pilot_local_xt": [
+    -9.608,
+    34.881
+   ]
+  }
+ },
+ "loads": {
+  "MODE_M1": {
+   "tab": "MODE tab (EVQPUB02K)",
+   "width_b": 7.2,
+   "cantilever_L": 6.7,
+   "t": 0.8,
+   "F": 10.0,
+   "I_mm4": 0.3072,
+   "radial_press_moment_Nmm": 11.5,
+   "radial_press_stress_MPa": 15.0,
+   "radial_press_tip_lift_mm": 0.042,
+   "zpush_tip_defl_mm": 0.163,
+   "zpush_root_stress_MPa": 87.2,
+   "no_backstop_pad_row_force_N": 3.75,
+   "note": "pad rows 2.0 apart (y +-1.0); with the Lid backstop rib 0.10 behind the body the press goes body -> rib -> Lid after <=0.10 + travel"
+  },
+  "POWER_P1": {
+   "tab": "POWER tab (SSSS810701)",
+   "width_b": 7.3,
+   "cantilever_L": 6.6,
+   "t": 0.8,
+   "F": 10.0,
+   "I_mm4": 0.3115,
+   "radial_press_moment_Nmm": 10.5,
+   "radial_press_stress_MPa": 13.5,
+   "radial_press_tip_lift_mm": 0.037,
+   "zpush_tip_defl_mm": 0.154,
+   "zpush_root_stress_MPa": 84.8,
+   "slide_10N_torsion_Nmm": 10.5,
+   "slide_10N_torsion_shear_MPa": 6.7,
+   "slide_10N_inplane_bending_MPa": 9.3
+  },
+  "FR4_reference": "FR4 flexural strength ~340-450 MPa (typical board data, EST); use <=100 MPa for repeated loading",
+  "USB_Ub": {
+   "insertion_N": "5..20 (GCT)",
+   "path": "plug -> receptacle -> 4 SMT shell tabs (4 x 2.18 x 2.0 mm) -> brain board in-plane -> nearest brain screw; pull: receptacle front -> skin (0.20 gap); lever: plug shell -> skin aperture (0.5/side)",
+   "shell_tab_shear_MPa_at_20N": 1.15
+  }
+ },
+ "existing": {
+  "USB": {
+   "theta": 150.0,
+   "wall_ray": {
+    "bore": 33.86,
+    "od": 38.5,
+    "thickness": 4.64,
+    "cone": "bore narrows 33.86 -> 32.41 between Z 10.8 and 11.9; lip R31.55 Z 13.4-15.85; bezel R30.75 above 15.9; front Z 17.08"
+   },
+   "openings": {
+    "34.3": [
+     {
+      "z0": -6.0,
+      "z1": -5.7,
+      "a": -13.44,
+      "b": 13.44,
+      "open_to_map_edge": true
+     },
+     {
+      "z0": 1.5,
+      "z1": 9.6,
+      "a": -7.12,
+      "b": 7.12,
+      "open_to_map_edge": false
+     }
+    ],
+    "36.5": [
+     {
+      "z0": -6.0,
+      "z1": -5.7,
+      "a": -13.44,
+      "b": 13.44,
+      "open_to_map_edge": true
+     },
+     {
+      "z0": 1.5,
+      "z1": 9.6,
+      "a": -6.72,
+      "b": 6.72,
+      "open_to_map_edge": false
+     }
+    ],
+    "38.3": [
+     {
+      "z0": -6.0,
+      "z1": -5.7,
+      "a": -13.44,
+      "b": 13.44,
+      "open_to_map_edge": true
+     },
+     {
+      "z0": 1.5,
+      "z1": 9.6,
+      "a": -6.45,
+      "b": 6.45,
+      "open_to_map_edge": false
+     }
+    ],
+    "shell_outer_max_by_z": [
+     [
+      -6.0,
+      null
+     ],
+     [
+      -5.5,
+      null
+     ],
+     [
+      -5.0,
+      null
+     ],
+     [
+      -4.5,
+      null
+     ],
+     [
+      -4.0,
+      38.5
+     ],
+     [
+      -3.5,
+      38.5
+     ],
+     [
+      -3.0,
+      38.5
+     ],
+     [
+      -2.5,
+      38.5
+     ],
+     [
+      -2.0,
+      38.5
+     ],
+     [
+      -1.5,
+      38.5
+     ],
+     [
+      -1.0,
+      38.5
+     ],
+     [
+      -0.5,
+      38.5
+     ],
+     [
+      -0.0,
+      38.5
+     ],
+     [
+      0.5,
+      38.5
+     ],
+     [
+      1.0,
+      38.5
+     ],
+     [
+      1.5,
+      38.5
+     ],
+     [
+      2.0,
+      38.5
+     ],
+     [
+      2.5,
+      38.5
+     ],
+     [
+      3.0,
+      38.5
+     ],
+     [
+      3.5,
+      38.5
+     ],
+     [
+      4.0,
+      38.5
+     ],
+     [
+      4.5,
+      38.5
+     ],
+     [
+      5.0,
+      38.5
+     ],
+     [
+      5.5,
+      38.5
+     ],
+     [
+      6.0,
+      38.5
+     ],
+     [
+      6.5,
+      38.5
+     ],
+     [
+      7.0,
+      38.5
+     ],
+     [
+      7.5,
+      38.5
+     ],
+     [
+      8.0,
+      38.5
+     ],
+     [
+      8.5,
+      38.5
+     ],
+     [
+      9.0,
+      38.5
+     ],
+     [
+      9.5,
+      38.5
+     ],
+     [
+      10.0,
+      38.5
+     ],
+     [
+      10.5,
+      38.5
+     ],
+     [
+      11.0,
+      38.5
+     ],
+     [
+      11.5,
+      38.5
+     ],
+     [
+      12.0,
+      38.5
+     ]
+    ]
+   },
+   "lid_at_ray": [
+    [
+     -6.0,
+     []
+    ],
+    [
+     -5.5,
+     [
+      [
+       15.0,
+       38.5
+      ]
+     ]
+    ],
+    [
+     -5.0,
+     [
+      [
+       15.0,
+       38.5
+      ]
+     ]
+    ],
+    [
+     -4.5,
+     [
+      [
+       15.0,
+       38.5
+      ]
+     ]
+    ],
+    [
+     -4.0,
+     [
+      [
+       15.0,
+       28.0
+      ],
+      [
+       32.51,
+       38.5
+      ]
+     ]
+    ],
+    [
+     -3.5,
+     [
+      [
+       15.0,
+       28.0
+      ],
+      [
+       32.51,
+       38.5
+      ]
+     ]
+    ],
+    [
+     -3.0,
+     [
+      [
+       15.0,
+       28.0
+      ],
+      [
+       32.51,
+       38.5
+      ]
+     ]
+    ],
+    [
+     -2.5,
+     [
+      [
+       15.0,
+       28.0
+      ],
+      [
+       32.71,
+       38.5
+      ]
+     ]
+    ],
+    [
+     -2.0,
+     [
+      [
+       15.0,
+       28.0
+      ],
+      [
+       32.71,
+       38.5
+      ]
+     ]
+    ],
+    [
+     -1.5,
+     [
+      [
+       15.0,
+       28.0
+      ],
+      [
+       32.71,
+       38.5
+      ]
+     ]
+    ],
+    [
+     -1.0,
+     [
+      [
+       15.0,
+       28.0
+      ],
+      [
+       32.71,
+       38.5
+      ]
+     ]
+    ],
+    [
+     -0.5,
+     [
+      [
+       15.0,
+       28.0
+      ],
+      [
+       32.71,
+       38.5
+      ]
+     ]
+    ],
+    [
+     -0.0,
+     [
+      [
+       15.0,
+       28.0
+      ],
+      [
+       32.71,
+       38.5
+      ]
+     ]
+    ],
+    [
+     0.5,
+     [
+      [
+       15.0,
+       28.0
+      ],
+      [
+       32.71,
+       38.5
+      ]
+     ]
+    ],
+    [
+     1.0,
+     [
+      [
+       15.0,
+       28.0
+      ],
+      [
+       32.71,
+       38.5
+      ]
+     ]
+    ],
+    [
+     1.5,
+     [
+      [
+       15.0,
+       28.0
+      ],
+      [
+       32.71,
+       33.91
+      ]
+     ]
+    ],
+    [
+     2.0,
+     [
+      [
+       15.0,
+       28.0
+      ],
+      [
+       32.71,
+       33.91
+      ]
+     ]
+    ],
+    [
+     2.5,
+     [
+      [
+       15.0,
+       28.0
+      ],
+      [
+       32.71,
+       33.91
+      ]
+     ]
+    ],
+    [
+     3.0,
+     [
+      [
+       32.71,
+       33.91
+      ]
+     ]
+    ],
+    [
+     3.5,
+     [
+      [
+       32.71,
+       33.91
+      ]
+     ]
+    ],
+    [
+     4.0,
+     []
+    ],
+    [
+     4.5,
+     []
+    ],
+    [
+     5.0,
+     []
+    ],
+    [
+     5.5,
+     []
+    ],
+    [
+     6.0,
+     []
+    ],
+    [
+     6.5,
+     []
+    ],
+    [
+     7.0,
+     []
+    ],
+    [
+     7.5,
+     []
+    ],
+    [
+     8.0,
+     []
+    ],
+    [
+     8.5,
+     []
+    ],
+    [
+     9.0,
+     []
+    ],
+    [
+     9.5,
+     []
+    ],
+    [
+     10.0,
+     []
+    ],
+    [
+     10.5,
+     []
+    ],
+    [
+     11.0,
+     []
+    ],
+    [
+     11.5,
+     []
+    ],
+    [
+     12.0,
+     []
+    ],
+    [
+     12.5,
+     []
+    ],
+    [
+     13.0,
+     []
+    ],
+    [
+     13.5,
+     []
+    ],
+    [
+     14.0,
+     []
+    ],
+    [
+     14.5,
+     []
+    ],
+    [
+     15.0,
+     []
+    ],
+    [
+     15.5,
+     []
+    ],
+    [
+     16.0,
+     []
+    ],
+    [
+     16.5,
+     []
+    ],
+    [
+     17.0,
+     []
+    ],
+    [
+     17.5,
+     []
+    ],
+    [
+     18.0,
+     []
+    ]
+   ]
+  },
+  "MODE": {
+   "theta": 194.5,
+   "wall_ray": {
+    "bore": 33.86,
+    "od": 38.5,
+    "thickness": 4.64,
+    "cone": "bore narrows 33.86 -> 32.41 between Z 10.8 and 11.9; lip R31.55 Z 13.4-15.85; bezel R30.75 above 15.9; front Z 17.08"
+   },
+   "openings": {
+    "34.3": [
+     {
+      "z0": -6.0,
+      "z1": -5.7,
+      "a": -13.44,
+      "b": 13.44,
+      "open_to_map_edge": true
+     },
+     {
+      "z0": -4.1,
+      "z1": -4.1,
+      "a": -13.44,
+      "b": 13.44,
+      "open_to_map_edge": true
+     },
+     {
+      "z0": -4.0,
+      "z1": 0.6,
+      "a": -2.69,
+      "b": 2.69,
+      "open_to_map_edge": false
+     },
+     {
+      "z0": 0.7,
+      "z1": 1.1,
+      "a": -2.42,
+      "b": 2.42,
+      "open_to_map_edge": false
+     },
+     {
+      "z0": 1.2,
+      "z1": 1.3,
+      "a": -2.15,
+      "b": 2.15,
+      "open_to_map_edge": false
+     },
+     {
+      "z0": 1.4,
+      "z1": 1.6,
+      "a": -1.88,
+      "b": 1.88,
+      "open_to_map_edge": false
+     },
+     {
+      "z0": 1.7,
+      "z1": 1.8,
+      "a": -1.48,
+      "b": 1.48,
+      "open_to_map_edge": false
+     },
+     {
+      "z0": 1.9,
+      "z1": 1.9,
+      "a": -1.21,
+      "b": 1.21,
+      "open_to_map_edge": false
+     },
+     {
+      "z0": 2.0,
+      "z1": 2.0,
+      "a": -0.94,
+      "b": 0.94,
+      "open_to_map_edge": false
+     },
+     {
+      "z0": 2.1,
+      "z1": 2.1,
+      "a": -0.54,
+      "b": 0.54,
+      "open_to_map_edge": false
+     }
+    ],
+    "36.5": [
+     {
+      "z0": -6.0,
+      "z1": -5.7,
+      "a": -13.44,
+      "b": 13.44,
+      "open_to_map_edge": true
+     },
+     {
+      "z0": -4.1,
+      "z1": -4.1,
+      "a": -13.44,
+      "b": 13.44,
+      "open_to_map_edge": true
+     },
+     {
+      "z0": -4.0,
+      "z1": 0.7,
+      "a": -3.36,
+      "b": 3.36,
+      "open_to_map_edge": false
+     },
+     {
+      "z0": 0.8,
+      "z1": 1.2,
+      "a": -3.09,
+      "b": 3.09,
+      "open_to_map_edge": false
+     },
+     {
+      "z0": 1.3,
+      "z1": 1.6,
+      "a": -2.82,
+      "b": 2.82,
+      "open_to_map_edge": false
+     },
+     {
+      "z0": 1.7,
+      "z1": 1.9,
+      "a": -2.55,
+      "b": 2.55,
+      "open_to_map_edge": false
+     },
+     {
+      "z0": 2.0,
+      "z1": 2.1,
+      "a": -2.28,
+      "b": 2.28,
+      "open_to_map_edge": false
+     },
+     {
+      "z0": 2.2,
+      "z1": 2.3,
+      "a": -2.02,
+      "b": 2.02,
+      "open_to_map_edge": false
+     },
+     {
+      "z0": 2.4,
+      "z1": 2.5,
+      "a": -1.75,
+      "b": 1.75,
+      "open_to_map_edge": false
+     },
+     {
+      "z0": 2.6,
+      "z1": 2.6,
+      "a": -1.34,
+      "b": 1.34,
+      "open_to_map_edge": false
+     },
+     {
+      "z0": 2.7,
+      "z1": 2.7,
+      "a": -1.08,
+      "b": 1.08,
+      "open_to_map_edge": false
+     },
+     {
+      "z0": 2.8,
+      "z1": 2.8,
+      "a": -0.81,
+      "b": 0.81,
+      "open_to_map_edge": false
+     },
+     {
+      "z0": 2.9,
+      "z1": 2.9,
+      "a": -0.0,
+      "b": -0.0,
+      "open_to_map_edge": false
+     }
+    ],
+    "38.3": [
+     {
+      "z0": -6.0,
+      "z1": -5.7,
+      "a": -13.44,
+      "b": 13.44,
+      "open_to_map_edge": true
+     },
+     {
+      "z0": -4.1,
+      "z1": -4.1,
+      "a": -13.44,
+      "b": 13.44,
+      "open_to_map_edge": true
+     },
+     {
+      "z0": -4.0,
+      "z1": 0.7,
+      "a": -3.23,
+      "b": 3.23,
+      "open_to_map_edge": false
+     },
+     {
+      "z0": 0.8,
+      "z1": 1.2,
+      "a": -2.96,
+      "b": 2.96,
+      "open_to_map_edge": false
+     },
+     {
+      "z0": 1.3,
+      "z1": 1.6,
+      "a": -2.69,
+      "b": 2.69,
+      "open_to_map_edge": false
+     },
+     {
+      "z0": 1.7,
+      "z1": 1.9,
+      "a": -2.42,
+      "b": 2.42,
+      "open_to_map_edge": false
+     },
+     {
+      "z0": 2.0,
+      "z1": 2.2,
+      "a": -2.15,
+      "b": 2.15,
+      "open_to_map_edge": false
+     },
+     {
+      "z0": 2.3,
+      "z1": 2.3,
+      "a": -1.88,
+      "b": 1.88,
+      "open_to_map_edge": false
+     },
+     {
+      "z0": 2.4,
+      "z1": 2.5,
+      "a": -1.61,
+      "b": 1.61,
+      "open_to_map_edge": false
+     },
+     {
+      "z0": 2.6,
+      "z1": 2.6,
+      "a": -1.34,
+      "b": 1.34,
+      "open_to_map_edge": false
+     },
+     {
+      "z0": 2.7,
+      "z1": 2.7,
+      "a": -1.08,
+      "b": 1.08,
+      "open_to_map_edge": false
+     },
+     {
+      "z0": 2.8,
+      "z1": 2.8,
+      "a": -0.67,
+      "b": 0.67,
+      "open_to_map_edge": false
+     },
+     {
+      "z0": 2.9,
+      "z1": 2.9,
+      "a": -0.0,
+      "b": -0.0,
+      "open_to_map_edge": false
+     }
+    ],
+    "shell_outer_max_by_z": [
+     [
+      -6.0,
+      null
+     ],
+     [
+      -5.5,
+      null
+     ],
+     [
+      -5.0,
+      null
+     ],
+     [
+      -4.5,
+      null
+     ],
+     [
+      -4.0,
+      41.029
+     ],
+     [
+      -3.5,
+      41.029
+     ],
+     [
+      -3.0,
+      41.029
+     ],
+     [
+      -2.5,
+      41.029
+     ],
+     [
+      -2.0,
+      41.029
+     ],
+     [
+      -1.5,
+      41.029
+     ],
+     [
+      -1.0,
+      41.029
+     ],
+     [
+      -0.5,
+      41.029
+     ],
+     [
+      -0.0,
+      41.029
+     ],
+     [
+      0.5,
+      41.029
+     ],
+     [
+      1.0,
+      41.029
+     ],
+     [
+      1.5,
+      41.029
+     ],
+     [
+      2.0,
+      41.029
+     ],
+     [
+      2.5,
+      41.004
+     ],
+     [
+      3.0,
+      40.967
+     ],
+     [
+      3.5,
+      40.925
+     ],
+     [
+      4.0,
+      40.877
+     ],
+     [
+      4.5,
+      40.735
+     ],
+     [
+      5.0,
+      40.235
+     ],
+     [
+      5.5,
+      39.735
+     ],
+     [
+      6.0,
+      39.235
+     ],
+     [
+      6.5,
+      38.735
+     ],
+     [
+      7.0,
+      38.5
+     ],
+     [
+      7.5,
+      38.5
+     ],
+     [
+      8.0,
+      38.5
+     ],
+     [
+      8.5,
+      38.5
+     ],
+     [
+      9.0,
+      38.5
+     ],
+     [
+      9.5,
+      38.5
+     ],
+     [
+      10.0,
+      38.5
+     ],
+     [
+      10.5,
+      38.5
+     ],
+     [
+      11.0,
+      38.5
+     ],
+     [
+      11.5,
+      38.5
+     ],
+     [
+      12.0,
+      38.5
+     ]
+    ]
+   },
+   "lid_at_ray": [
+    [
+     -6.0,
+     []
+    ],
+    [
+     -5.5,
+     [
+      [
+       15.0,
+       38.5
+      ]
+     ]
+    ],
+    [
+     -5.0,
+     [
+      [
+       15.0,
+       38.5
+      ]
+     ]
+    ],
+    [
+     -4.5,
+     [
+      [
+       15.0,
+       38.5
+      ]
+     ]
+    ],
+    [
+     -4.0,
+     [
+      [
+       23.235,
+       33.71
+      ]
+     ]
+    ],
+    [
+     -3.5,
+     [
+      [
+       23.735,
+       29.735
+      ]
+     ]
+    ],
+    [
+     -3.0,
+     [
+      [
+       24.235,
+       29.735
+      ]
+     ]
+    ],
+    [
+     -2.5,
+     [
+      [
+       24.735,
+       29.735
+      ]
+     ]
+    ],
+    [
+     -2.0,
+     [
+      [
+       25.235,
+       29.735
+      ]
+     ]
+    ],
+    [
+     -1.5,
+     [
+      [
+       25.735,
+       29.735
+      ]
+     ]
+    ],
+    [
+     -1.0,
+     [
+      [
+       26.235,
+       29.735
+      ]
+     ]
+    ],
+    [
+     -0.5,
+     [
+      [
+       26.735,
+       29.735
+      ]
+     ]
+    ],
+    [
+     -0.0,
+     [
+      [
+       27.235,
+       29.735
+      ]
+     ]
+    ],
+    [
+     0.5,
+     [
+      [
+       27.235,
+       29.735
+      ]
+     ]
+    ],
+    [
+     1.0,
+     [
+      [
+       27.235,
+       29.735
+      ]
+     ]
+    ],
+    [
+     1.5,
+     [
+      [
+       27.235,
+       29.735
+      ]
+     ]
+    ],
+    [
+     2.0,
+     [
+      [
+       27.235,
+       29.735
+      ]
+     ]
+    ],
+    [
+     2.5,
+     [
+      [
+       27.235,
+       29.735
+      ]
+     ]
+    ],
+    [
+     3.0,
+     [
+      [
+       27.235,
+       29.735
+      ]
+     ]
+    ],
+    [
+     3.5,
+     []
+    ],
+    [
+     4.0,
+     []
+    ],
+    [
+     4.5,
+     []
+    ],
+    [
+     5.0,
+     []
+    ],
+    [
+     5.5,
+     []
+    ],
+    [
+     6.0,
+     []
+    ],
+    [
+     6.5,
+     []
+    ],
+    [
+     7.0,
+     []
+    ],
+    [
+     7.5,
+     []
+    ],
+    [
+     8.0,
+     []
+    ],
+    [
+     8.5,
+     []
+    ],
+    [
+     9.0,
+     []
+    ],
+    [
+     9.5,
+     []
+    ],
+    [
+     10.0,
+     []
+    ],
+    [
+     10.5,
+     []
+    ],
+    [
+     11.0,
+     []
+    ],
+    [
+     11.5,
+     []
+    ],
+    [
+     12.0,
+     []
+    ],
+    [
+     12.5,
+     []
+    ],
+    [
+     13.0,
+     []
+    ],
+    [
+     13.5,
+     []
+    ],
+    [
+     14.0,
+     []
+    ],
+    [
+     14.5,
+     []
+    ],
+    [
+     15.0,
+     []
+    ],
+    [
+     15.5,
+     []
+    ],
+    [
+     16.0,
+     []
+    ],
+    [
+     16.5,
+     []
+    ],
+    [
+     17.0,
+     []
+    ],
+    [
+     17.5,
+     []
+    ],
+    [
+     18.0,
+     []
+    ]
+   ]
+  },
+  "POWER": {
+   "theta": 265.6,
+   "wall_ray": {
+    "bore": 33.86,
+    "od": 38.5,
+    "thickness": 4.64,
+    "cone": "bore narrows 33.86 -> 32.41 between Z 10.8 and 11.9; lip R31.55 Z 13.4-15.85; bezel R30.75 above 15.9; front Z 17.08"
+   },
+   "openings": {
+    "34.3": [
+     {
+      "z0": -6.0,
+      "z1": -5.7,
+      "a": -13.44,
+      "b": 13.44,
+      "open_to_map_edge": true
+     },
+     {
+      "z0": 1.4,
+      "z1": 5.5,
+      "a": -5.11,
+      "b": 5.11,
+      "open_to_map_edge": false
+     },
+     {
+      "z0": 5.6,
+      "z1": 5.6,
+      "a": -4.7,
+      "b": 4.7,
+      "open_to_map_edge": false
+     }
+    ],
+    "36.5": [
+     {
+      "z0": -6.0,
+      "z1": -5.7,
+      "a": -13.44,
+      "b": 13.44,
+      "open_to_map_edge": true
+     },
+     {
+      "z0": 1.4,
+      "z1": 5.5,
+      "a": -4.7,
+      "b": 4.7,
+      "open_to_map_edge": false
+     },
+     {
+      "z0": 5.6,
+      "z1": 5.6,
+      "a": -4.43,
+      "b": 4.43,
+      "open_to_map_edge": false
+     }
+    ],
+    "38.3": [
+     {
+      "z0": -6.0,
+      "z1": -5.7,
+      "a": -13.44,
+      "b": 13.44,
+      "open_to_map_edge": true
+     },
+     {
+      "z0": 1.4,
+      "z1": 5.5,
+      "a": -4.57,
+      "b": 4.57,
+      "open_to_map_edge": false
+     },
+     {
+      "z0": 5.6,
+      "z1": 5.6,
+      "a": -4.17,
+      "b": 4.17,
+      "open_to_map_edge": false
+     }
+    ],
+    "shell_outer_max_by_z": [
+     [
+      -6.0,
+      null
+     ],
+     [
+      -5.5,
+      null
+     ],
+     [
+      -5.0,
+      null
+     ],
+     [
+      -4.5,
+      null
+     ],
+     [
+      -4.0,
+      38.5
+     ],
+     [
+      -3.5,
+      38.5
+     ],
+     [
+      -3.0,
+      38.5
+     ],
+     [
+      -2.5,
+      38.5
+     ],
+     [
+      -2.0,
+      38.5
+     ],
+     [
+      -1.5,
+      38.5
+     ],
+     [
+      -1.0,
+      38.5
+     ],
+     [
+      -0.5,
+      38.5
+     ],
+     [
+      -0.0,
+      38.5
+     ],
+     [
+      0.5,
+      38.5
+     ],
+     [
+      1.0,
+      38.5
+     ],
+     [
+      1.5,
+      38.5
+     ],
+     [
+      2.0,
+      38.5
+     ],
+     [
+      2.5,
+      38.5
+     ],
+     [
+      3.0,
+      38.5
+     ],
+     [
+      3.5,
+      38.5
+     ],
+     [
+      4.0,
+      38.5
+     ],
+     [
+      4.5,
+      38.5
+     ],
+     [
+      5.0,
+      38.5
+     ],
+     [
+      5.5,
+      38.5
+     ],
+     [
+      6.0,
+      38.5
+     ],
+     [
+      6.5,
+      38.5
+     ],
+     [
+      7.0,
+      38.5
+     ],
+     [
+      7.5,
+      38.5
+     ],
+     [
+      8.0,
+      38.5
+     ],
+     [
+      8.5,
+      38.5
+     ],
+     [
+      9.0,
+      38.5
+     ],
+     [
+      9.5,
+      38.5
+     ],
+     [
+      10.0,
+      38.5
+     ],
+     [
+      10.5,
+      38.5
+     ],
+     [
+      11.0,
+      38.5
+     ],
+     [
+      11.5,
+      38.5
+     ],
+     [
+      12.0,
+      38.5
+     ]
+    ]
+   },
+   "lid_at_ray": [
+    [
+     -6.0,
+     []
+    ],
+    [
+     -5.5,
+     [
+      [
+       15.0,
+       38.5
+      ]
+     ]
+    ],
+    [
+     -5.0,
+     [
+      [
+       15.0,
+       38.5
+      ]
+     ]
+    ],
+    [
+     -4.5,
+     [
+      [
+       15.0,
+       38.5
+      ]
+     ]
+    ],
+    [
+     -4.0,
+     [
+      [
+       26.1,
+       38.5
+      ]
+     ]
+    ],
+    [
+     -3.5,
+     [
+      [
+       26.1,
+       38.5
+      ]
+     ]
+    ],
+    [
+     -3.0,
+     [
+      [
+       26.1,
+       38.5
+      ]
+     ]
+    ],
+    [
+     -2.5,
+     [
+      [
+       26.1,
+       38.5
+      ]
+     ]
+    ],
+    [
+     -2.0,
+     [
+      [
+       26.1,
+       38.5
+      ]
+     ]
+    ],
+    [
+     -1.5,
+     [
+      [
+       26.1,
+       38.5
+      ]
+     ]
+    ],
+    [
+     -1.0,
+     [
+      [
+       26.1,
+       38.5
+      ]
+     ]
+    ],
+    [
+     -0.5,
+     [
+      [
+       26.1,
+       38.5
+      ]
+     ]
+    ],
+    [
+     -0.0,
+     [
+      [
+       26.1,
+       38.5
+      ]
+     ]
+    ],
+    [
+     0.5,
+     [
+      [
+       26.1,
+       38.5
+      ]
+     ]
+    ],
+    [
+     1.0,
+     [
+      [
+       26.1,
+       38.5
+      ]
+     ]
+    ],
+    [
+     1.5,
+     [
+      [
+       29.8,
+       31.0
+      ]
+     ]
+    ],
+    [
+     2.0,
+     [
+      [
+       29.8,
+       31.0
+      ]
+     ]
+    ],
+    [
+     2.5,
+     [
+      [
+       29.8,
+       31.0
+      ]
+     ]
+    ],
+    [
+     3.0,
+     [
+      [
+       29.8,
+       31.0
+      ]
+     ]
+    ],
+    [
+     3.5,
+     [
+      [
+       29.8,
+       31.0
+      ]
+     ]
+    ],
+    [
+     4.0,
+     [
+      [
+       29.8,
+       31.0
+      ]
+     ]
+    ],
+    [
+     4.5,
+     [
+      [
+       29.8,
+       31.0
+      ]
+     ]
+    ],
+    [
+     5.0,
+     [
+      [
+       29.8,
+       30.94
+      ]
+     ]
+    ],
+    [
+     5.5,
+     []
+    ],
+    [
+     6.0,
+     []
+    ],
+    [
+     6.5,
+     []
+    ],
+    [
+     7.0,
+     []
+    ],
+    [
+     7.5,
+     []
+    ],
+    [
+     8.0,
+     []
+    ],
+    [
+     8.5,
+     []
+    ],
+    [
+     9.0,
+     []
+    ],
+    [
+     9.5,
+     []
+    ],
+    [
+     10.0,
+     []
+    ],
+    [
+     10.5,
+     []
+    ],
+    [
+     11.0,
+     []
+    ],
+    [
+     11.5,
+     []
+    ],
+    [
+     12.0,
+     []
+    ],
+    [
+     12.5,
+     []
+    ],
+    [
+     13.0,
+     []
+    ],
+    [
+     13.5,
+     []
+    ],
+    [
+     14.0,
+     []
+    ],
+    [
+     14.5,
+     []
+    ],
+    [
+     15.0,
+     []
+    ],
+    [
+     15.5,
+     []
+    ],
+    [
+     16.0,
+     []
+    ],
+    [
+     16.5,
+     []
+    ],
+    [
+     17.0,
+     []
+    ],
+    [
+     17.5,
+     []
+    ],
+    [
+     18.0,
+     []
+    ]
+   ]
+  }
+ }
+}

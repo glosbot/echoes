@@ -1,0 +1,6 @@
+{
+ "C1": {"assembled": false, "block": "power", "board_only": false, "class": "base", "dnp": true, "supplier_pn": "C52923", "mpn": "CL05A105KA5NQNC", "pins": {"1": "VBUS", "2": "GND"}, "value": "1uF"},
+ "R1": {"assembled": true, "block": "power", "board_only": false, "class": "base", "dnp": false, "supplier_pn": "C25744", "mpn": "0402WGF1002TCE", "pins": {"1": "VBUS", "2": "EN"}, "value": "10k 1%"},
+ "R2": {"assembled": true, "block": "mcu", "board_only": false, "class": "ext", "dnp": false, "supplier_pn": "C25900", "mpn": "0402WGF4701TCE", "pins": {"1": "EN", "2": "GND"}, "value": "4.7k"},
+ "U1": {"assembled": true, "block": "mcu", "board_only": false, "class": "ext", "dnp": false, "supplier_pn": "C9999", "mpn": "MCU2-X", "pins": {"1": "EN", "2": "GND", "3": "IO1", "4": ""}, "value": "MCU2"}
+}

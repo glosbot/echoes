@@ -1,0 +1,71 @@
+(kicad_sch
+	(version 20250114)
+	(generator "fixture")
+	(uuid "00000000-0000-0000-0000-000000000201")
+	(paper "A4")
+	(title_block
+		(title "Charger")
+		(rev "r1.0")
+	)
+	(lib_symbols)
+	(hierarchical_label "VBUS"
+		(shape input)
+		(at 25.4 50.8 180)
+		(uuid "00000000-0000-0000-0000-000000000211")
+	)
+	(hierarchical_label "EN"
+		(shape output)
+		(at 101.6 50.8 0)
+		(uuid "00000000-0000-0000-0000-000000000212")
+	)
+	(global_label "ISET"
+		(shape passive)
+		(at 76.2 63.5 0)
+		(uuid "00000000-0000-0000-0000-000000000213")
+	)
+	(symbol
+		(lib_id "Battery_Management:BQ25185")
+		(at 50.8 55.88 0)
+		(uuid "00000000-0000-0000-0000-000000000221")
+		(property "Reference" "U2"
+			(at 50.8 40 0)
+		)
+		(property "Value" "BQ25185"
+			(at 50.8 42 0)
+		)
+		(property "Footprint" "Package_SON:WSON-10"
+			(at 50.8 44 0)
+		)
+		(dnp no)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 76.2 68.58 0)
+		(uuid "00000000-0000-0000-0000-000000000222")
+		(property "Reference" "R3"
+			(at 78 68 0)
+		)
+		(property "Value" "1k"
+			(at 78 70 0)
+		)
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
+			(at 78 72 0)
+		)
+		(dnp no)
+	)
+	(symbol
+		(lib_id "Device:C")
+		(at 88.9 55.88 0)
+		(uuid "00000000-0000-0000-0000-000000000223")
+		(property "Reference" "C2"
+			(at 90 55 0)
+		)
+		(property "Value" "4.7uF"
+			(at 90 57 0)
+		)
+		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
+			(at 90 59 0)
+		)
+		(dnp no)
+	)
+)

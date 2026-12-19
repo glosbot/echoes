@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Using the filament library · Echoes</title>
+    <link rel="stylesheet" href="../assets/fonts/fonts.css" />
+    <style>
+      /* Same drafting-sheet language as the rest of the site, with the same self-hosted fonts. */
+      :root {
+        --paper: #f3f4f1;
+        --panel: #ffffff;
+        --ink: #171b26;
+        --muted: #5b6272;
+        --rule: #d5d8d2;
+        --resin: #1c2f8f;
+        --resin-soft: #e4e8f7;
+        --mock: #c2540a;
+        --mock-soft: #fbe9d8;
+        --ok: #1d6b45;
+        --ok-soft: #dff1e6;
+        --slate: #2b3242;
+        --display: "Archivo", "Arial Narrow", system-ui, sans-serif;
+        --body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+        --mono: "IBM Plex Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root:not([data-theme="light"]) {
+          --paper: #12151d; --panel: #1a1f2b; --ink: #e9ebf0; --muted: #9aa2b3; --rule: #2e3545;
+          --resin: #8fa4ff; --resin-soft: #1f2748; --mock: #f0934a; --mock-soft: #3a2413;
+          --ok: #6fd3a0; --ok-soft: #16301f; --slate: #232938;
+          color-scheme: dark;
+        }
+      }
+      :root[data-theme="dark"] {
+        --paper: #12151d; --panel: #1a1f2b; --ink: #e9ebf0; --muted: #9aa2b3; --rule: #2e3545;
+        --resin: #8fa4ff; --resin-soft: #1f2748; --mock: #f0934a; --mock-soft: #3a2413;
+        --ok: #6fd3a0; --ok-soft: #16301f; --slate: #232938;
+        color-scheme: dark;
+      }
+      * { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; }
+      body { margin: 0; background: var(--paper); color: var(--ink); font: 400 17px/1.6 var(--body); }
+      a { color: var(--resin); text-underline-offset: 3px; }
+      a:focus-visible, summary:focus-visible { outline: 2px solid var(--resin); outline-offset: 3px; border-radius: 2px; }
+      code { font-family: var(--mono); font-size: .88em; overflow-wrap: anywhere; }
+      .wrap { max-width: 760px; margin: 0 auto; padding: 0 20px; }
+      header.top { border-bottom: 1px solid var(--rule); }
+      header.top .wrap { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding-top: 14px; padding-bottom: 12px; flex-wrap: wrap; }
+      .brand { font: 800 15px/1 var(--display); font-stretch: 125%; letter-spacing: .14em; text-transform: uppercase; color: var(--ink); text-decoration: none; }
+      nav { display: flex; flex-wrap: wrap; gap: 10px 16px; font: 500 13px/1 var(--mono); }
+      nav a { text-decoration: none; color: var(--muted); padding-bottom: 3px; }
+      nav a[aria-current] { color: var(--ink); border-bottom: 2px solid var(--resin); }
+      .sheet { font: 400 12px/1 var(--mono); color: var(--muted); letter-spacing: .06em; margin: 40px 0 10px; }
+      .sheet a { font-weight: 500; }
+      h1 { font: 800 clamp(38px, 9vw, 68px)/.95 var(--display); font-stretch: 68%; margin: 0 0 14px; text-wrap: balance; }
+      main > p { color: var(--muted); font-size: 18px; max-width: 40em; margin: 0 0 22px; }
+      h2 { font: 650 19px/1.25 var(--display); font-stretch: 90%; margin: 6px 0 8px; }
+      p { margin: 0 0 14px; max-width: 65ch; }
+      section,
+      details { background: var(--panel); padding: 14px 16px 2px; border: 1px solid var(--rule); border-radius: 8px; margin: 12px 0; }
+      details { padding-bottom: 0; }
+      section p, details p, dd { font-size: 15.5px; }
+      summary { cursor: pointer; padding: 4px 0 14px; font: 650 19px/1.25 var(--display); font-stretch: 90%; }
+      dl { margin: 0 0 14px; }
+      dt { font-weight: 600; }
+      dd { margin: 0 0 12px; color: var(--muted); }
+      footer { border-top: 1px solid var(--rule); margin-top: 44px; padding: 24px 0 50px; font-size: 13.5px; color: var(--muted); }
+    </style>
+  </head>
+  <body>
+    <header class="top">
+      <div class="wrap">
+        <a class="brand" href="../index.html">Echoes</a>
+        <nav aria-label="Site">
+          <a href="../index.html">Overview</a><a href="../intro.html">Intro</a
+          ><a href="../start.html">Get started</a><a href="../why.html">Why</a
+          ><a href="../roadmap.html">Roadmap</a><a href="index.html" aria-current="true">Inventory</a>
+        </nav>
+      </div>
+    </header>
+    <main class="wrap">
+      <p class="sheet">INVENTORY · GUIDE · <a href="index.html">Filament library</a></p>
+      <h1>Keep track of your filament</h1>
+      <p>
+        Open the <a href="index.html">library</a> in a fresh browser profile. The shelf starts empty. The
+        standalone page works offline.
+      </p>
+      <section>
+        <h2>1 &nbsp; Add or restore</h2>
+        <p>
+          Choose <strong>Add filament</strong> to enter a colour, finish and material. Use separate
+          entries when grades or remaining weights differ. Open a spool to edit or delete it.
+        </p>
+        <p>
+          <strong>Import JSON</strong> checks a backup and asks before replacing the whole library.
+          Export your current library first. Import does not merge entries.
+        </p>
+      </section>
+      <section>
+        <h2>2 &nbsp; Find a match</h2>
+        <p>
+          Search by colour, brand or code. Filter by material or use. Select
+          <strong>to verify</strong> for missing names, unknown materials or uses, and possible extras.
+        </p>
+        <p>
+          Swatches and animated spools illustrate colour. They do not measure what is left. Keep
+          unweighed amounts blank. You can use the same colour more than once in a four-colour palette.
+        </p>
+      </section>
+      <section>
+        <h2>3 &nbsp; Keep a copy</h2>
+        <p>
+          Edits stay in this tab until you save a browser copy or a JSON backup. Nothing auto-saves.
+        </p>
+        <dl>
+          <dt>This tab</dt>
+          <dd>
+            Unsaved edits disappear on reload or close. <strong>Backup JSON</strong> requests a portable
+            copy. Check that the file downloaded and keep it privately outside the repository.
+          </dd>
+          <dt>Browser copy</dt>
+          <dd>
+            Choose <strong>Storage → Save browser copy</strong> on a trusted device. Save again after
+            edits. Other pages on the same origin can read browser storage. On a shared origin, for
+            example several project sites under one host, those pages share browser storage. Clearing
+            site data removes it. Browser storage for local files varies.
+          </dd>
+          <dt>Connected server</dt>
+          <dd>
+            Only an explicitly configured host enables this mode. The host saves changes. If a newer edit
+            conflicts with yours, copy your draft before reloading and reapplying it.
+          </dd>
+        </dl>
+      </section>
+      <details>
+        <summary>Version 1 backup format</summary>
+        <p>
+          UTF-8 JSON up to 1 MiB. The empty library is
+          <code>{"version":1,"items":[],"palette":[]}</code>. A palette is empty or a list of four
+          existing item IDs. Up to 1,000 entries are supported. Duplicate keys, missing fields and extra
+          fields are rejected.
+        </p>
+        <dl>
+          <dt>Identity</dt>
+          <dd>
+            Each <code>id</code> is unique, with a lowercase f and two to four digits.
+            <code>hex</code> uses # and six hexadecimal digits.
+          </dd>
+          <dt>Single-line strings</dt>
+          <dd>
+            <code>brand</code>, <code>variant</code>, <code>colour</code>, <code>code</code>,
+            <code>source</code> and <code>note</code> may be empty. Limit each to 2,000 characters. Keep
+            leading zeroes in codes.
+          </dd>
+          <dt>Classification</dt>
+          <dd>
+            <code>material</code> accepts PLA, PETG, TPU, ABS, ASA, Wood, PCTG, PVA or Unknown.
+            <code>use</code> accepts standard, preview, support or unknown.
+          </dd>
+          <dt>Stock</dt>
+          <dd>
+            <code>quantity</code> is a positive whole number. <code>possibleExtra</code> starts at zero
+            and stays outside the confirmed count. <code>nominalG</code> and <code>remainingG</code> are
+            nonnegative gram values or <code>null</code> for unknown.
+          </dd>
+        </dl>
+      </details>
+    </main>
+    <footer>
+      <div class="wrap">Swatches are approximate. <a href="index.html">Back to the filament library</a>.</div>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,27 @@
+{
+ "files_sha256": {
+  "bolt_a.step": "c2592c7c56a980447ea93ef0b6ba0461ef109dfccc47c6d9427c39da0fe46337",
+  "bolt_b.step": "f69efd40112ba5543d72da2e881c169a43c9939bf0a2a3371817b286ce3e171c",
+  "centre_led_bridge.step": "ff981c0392cf500242231a700838362c0dd967de29af07b91687612dc3368628",
+  "drawer_body.step": "fd059e2ea43a35b8ba417e642984f8de15499d108f26b8ae93c04ca360da184b",
+  "face.step": "d0b8f3aaa664cac892dc51212eecd27943e45fe428c5402d945b05a52207a9e8",
+  "led_sleeve.step": "70b0ec3ca7e348d457ec1079c80566e7ff71fd9633b413c2a01da1da8e1ceefe",
+  "lid.step": "2f58cb3688c4fa576a8a8f1cd48a290ff4f7ce11e95b0756ae9d140d40928000",
+  "seat_3.step": "c671a74bcb3c34c3e0461e8df5f5e59cb83ad686617e000e7a48b58df3c26a08",
+  "seat_diffuser_3.step": "0f04da8462072c9d9b24112ce07196797f4bc6ee086c8033d1fabba987efb543",
+  "shell.step": "a9f6b6ae9a0e4c359a16afd1868ed2dfd64aa0805228effbdd0cd943aa62d4ec"
+ },
+ "new": {
+  "drawer_body.step": {
+   "volume_mm3": [
+    2165.3963
+   ]
+  },
+  "shell.step": {
+   "volume_mm3": [
+    22559.1583
+   ]
+  }
+ },
+ "note": "Base STEP solids shipped with the family (geometry byte-for-byte as exported; header fields neutralised). files_sha256 is the identity checked by the importer before every use."
+}

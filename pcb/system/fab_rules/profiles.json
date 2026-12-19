@@ -1,0 +1,166 @@
+{
+  "schema_id": "echoes.pcb.fab_profiles",
+  "schema_version": "1.1.0",
+  "status": "EXAMPLE PROFILES - replace with your own fab's published capabilities before you design or order. The numbers below are one conservative 4-layer / 1 oz example set; they are not any particular fab's guarantee and nothing here was re-read from a capabilities page for this release.",
+  "how_to_use_your_fab": "pcb/docs/your-own-fab-and-supplier.md: copy a profile, give it your own id, fill design_values_mm at or above your fab's published minimums (keep its page snapshot in capabilities_source), write the matching <id>.kicad_dru, and name the id in your design's pcb_side_inputs.json export_parameters.board.fabrication_profile_id.",
+  "capabilities_source": {
+    "url": "https://fab.example/capabilities/pcb-capabilities",
+    "read_at": null,
+    "read_by": "capture your own snapshot (HTTP GET) and record it here",
+    "snapshot": null,
+    "snapshot_sha256": null,
+    "page_date": "none published on the page"
+  },
+  "profiles": [
+    {
+      "id": "fab_4l_std_1oz_v1",
+      "vendor": "example fab (replace with yours)",
+      "layer_count": 4,
+      "outer_copper_oz": 1,
+      "thickness_set_mm": [
+        0.8,
+        1.0,
+        1.2,
+        1.6,
+        2.0
+      ],
+      "thickness_provenance": {
+        "1.0/1.2/1.6/2.0": "the fab's capabilities page, 4-layer row '1.0/1.2/1.6/2.0 mm' (re-read it and record the snapshot)",
+        "0.8": "NOT confirmed for 4 layers on the fab's page (it lists 0.8 without a per-layer-count split); verify at quote and confirm the stack-up before ordering"
+      },
+      "finish": "ENIG",
+      "rule_file": "pcb/system/fab_rules/fab_4l_std_1oz_v1.kicad_dru",
+      "design_values_mm": {
+        "track": 0.15,
+        "clearance": 0.15,
+        "via_drill": 0.3,
+        "via_diameter": 0.7,
+        "annular_ring": 0.2,
+        "min_pth_drill": 0.3,
+        "min_npth_drill": 0.5,
+        "hole_to_hole": 0.5,
+        "via_to_track": 0.2,
+        "pad_to_track": 0.15,
+        "copper_to_edge": 0.3,
+        "plated_slot_min_width": 0.5,
+        "npth_slot_min_width": 1.0,
+        "silk_line": 0.15,
+        "silk_text_height": 1.0,
+        "silk_to_pad": 0.15,
+        "soldermask_bridge": 0.1
+      },
+      "vendor_minimums_mm": {
+        "_quoted_from": "EXAMPLE VALUES. Replace with what your own fab publishes on its capabilities page (re-read at G0)",
+        "track_spacing": "0.09 / 0.09 mm (3.5 / 3.5 mil)",
+        "pth_annular_ring": "recommended 0.20 mm or above; absolute minimum 0.15 mm",
+        "pad_to_track": "0.1 mm (0.09 mm multilayer minimum)",
+        "min_pth_drill": "0.15 mm",
+        "min_npth_drill": "0.50 mm",
+        "via_hole": "0.15 mm",
+        "via_diameter": "0.25 mm",
+        "via_hole_to_hole": "0.2 mm",
+        "pad_hole_to_hole_different_nets": "0.45 mm",
+        "via_to_track": "0.2 mm",
+        "routed_edge_copper": ">= 0.2 mm",
+        "plated_slot": "0.35 mm",
+        "non_plated_slot": "1.0 mm",
+        "silk_line": ">= 0.15 mm",
+        "silk_text_height": "40 mil (1.0 mm)",
+        "silk_to_pad": "0.15 mm",
+        "soldermask_bridge_1oz": "0.10 mm",
+        "bga_pad": "0.2 mm",
+        "thickness_4_layer": "1.0/1.2/1.6/2.0 mm",
+        "max_size_4_layer": "663 x 593 mm"
+      },
+      "notes": "Design values sit at or above every vendor minimum read from the capabilities page. 0.8 mm is in the thickness set but unconfirmed for 4 layers (thickness_provenance): verify at quote. The G0 STEP calibration (pcbsys step-cal) covers the set."
+    },
+    {
+      "id": "fab_4l_fine_1oz_v1",
+      "vendor": "example fab (replace with yours)",
+      "layer_count": 4,
+      "outer_copper_oz": 1,
+      "thickness_set_mm": [
+        0.8,
+        1.0,
+        1.2,
+        1.6,
+        2.0
+      ],
+      "thickness_provenance": {
+        "1.0/1.2/1.6/2.0": "the fab's capabilities page, 4-layer row '1.0/1.2/1.6/2.0 mm' (re-read it and record the snapshot)",
+        "0.8": "NOT confirmed for 4 layers on the fab's page (it lists 0.8 without a per-layer-count split); verify at quote and confirm the stack-up before ordering"
+      },
+      "finish": "ENIG",
+      "rule_file": "pcb/system/fab_rules/fab_4l_fine_1oz_v1.kicad_dru",
+      "design_values_mm": {
+        "track": 0.15,
+        "clearance": 0.15,
+        "via_drill": 0.3,
+        "via_diameter": 0.7,
+        "annular_ring": 0.2,
+        "min_pth_drill": 0.3,
+        "min_npth_drill": 0.5,
+        "hole_to_hole": 0.5,
+        "via_to_track": 0.2,
+        "pad_to_track": 0.15,
+        "copper_to_edge": 0.3,
+        "plated_slot_min_width": 0.5,
+        "npth_slot_min_width": 1.0,
+        "silk_line": 0.15,
+        "silk_text_height": 1.0,
+        "silk_to_pad": 0.15,
+        "soldermask_bridge": 0.1
+      },
+      "vendor_minimums_mm": {
+        "_quoted_from": "EXAMPLE VALUES. Replace with what your own fab publishes on its capabilities page (re-read at G0)",
+        "track_spacing": "0.09 / 0.09 mm (3.5 / 3.5 mil)",
+        "pth_annular_ring": "recommended 0.20 mm or above; absolute minimum 0.15 mm",
+        "pad_to_track": "0.1 mm (0.09 mm multilayer minimum)",
+        "min_pth_drill": "0.15 mm",
+        "min_npth_drill": "0.50 mm",
+        "via_hole": "0.15 mm",
+        "via_diameter": "0.25 mm",
+        "via_hole_to_hole": "0.2 mm",
+        "pad_hole_to_hole_different_nets": "0.45 mm",
+        "via_to_track": "0.2 mm",
+        "routed_edge_copper": ">= 0.2 mm",
+        "plated_slot": "0.35 mm",
+        "non_plated_slot": "1.0 mm",
+        "silk_line": ">= 0.15 mm",
+        "silk_text_height": "40 mil (1.0 mm)",
+        "silk_to_pad": "0.15 mm",
+        "soldermask_bridge_1oz": "0.10 mm",
+        "bga_pad": "0.2 mm",
+        "thickness_4_layer": "1.0/1.2/1.6/2.0 mm",
+        "max_size_4_layer": "663 x 593 mm"
+      },
+      "notes": "Fine-pitch variant of fab_4l_std_1oz_v1: identical design values, thickness set and vendor minimums, plus FP_ rule-area relaxations (fine_pitch_areas). A board selects it through its limits' fabrication_profile_id.",
+      "extends": "fab_4l_std_1oz_v1",
+      "fine_pitch_areas": {
+        "area_names": [
+          "FP_A1",
+          "FP_A2",
+          "FP_A3",
+          "FP_A4",
+          "FP_B1",
+          "FP_B2",
+          "FP_B3"
+        ],
+        "applies": "only to copper that intersects a rule area named in area_names (no keep-out flags); for two-item rules both items must intersect an FP_ area; everything else keeps design_values_mm (the std rules, unchanged, come first in the rule file; the FP rules come last so they win where they match)",
+        "design_values_mm": {
+          "track": 0.1,
+          "clearance": 0.1,
+          "via_drill": 0.2,
+          "via_diameter": 0.45,
+          "via_annular_ring": 0.125,
+          "via_to_track": 0.1,
+          "via_hole_to_copper": 0.2,
+          "via_hole_to_hole": 0.25
+        },
+        "not_relaxed": "pad-to-pad clearance (stays 0.15), edge clearance, silk, PTH / NPTH rules",
+        "source": "the fab's capabilities page, multilayer 1 oz: min track/space 0.09 / 0.09 mm; via hole to track 0.2 mm; inner-layer via hole to copper 0.2 mm; pad to track min 0.1 mm; via hole-to-hole 0.2 mm; via diameter 0.1 mm larger than the hole; 0.2 mm / 0.25 mm holes with via diameter under 0.45 mm cost more -> 0.45 / 0.20 is the finest via without the surcharge. Verify at quote.",
+        "added": "fine-pitch relaxations are additive; fab_4l_std_1oz_v1 is unchanged"
+      }
+    }
+  ]
+}

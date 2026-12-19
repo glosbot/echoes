@@ -1,0 +1,6 @@
+# Circuit/adapter venv (.tools/venvs/circuit, CPython 3.12.13). Top-level pins; the hashed lock is requirements-circuit.lock.txt
+skidl==2.3.0
+kicad-sch-api==0.5.6
+pymupdf==1.26.4
+jsonschema==4.26.0
+easyeda2kicad==1.0.1

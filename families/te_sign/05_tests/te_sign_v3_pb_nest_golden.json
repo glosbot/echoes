@@ -1,0 +1,85 @@
+{
+  "sheet_mm": [
+    1219.2,
+    2438.4
+  ],
+  "gap": 12.7,
+  "grid_mm": 5.0,
+  "edge_margin_mm": 25.4,
+  "part_count": 8,
+  "sheet_count": 2,
+  "placements": [
+    {
+      "part_id": "panels_base_A",
+      "sheet_index": 1,
+      "x": 30.0,
+      "y": 30.0,
+      "w": 1130.8126,
+      "h": 1596.1813,
+      "rotation_deg": 217.18
+    },
+    {
+      "part_id": "pb_splice_03",
+      "sheet_index": 1,
+      "x": 30.0,
+      "y": 30.0,
+      "w": 191.5135,
+      "h": 273.6199,
+      "rotation_deg": 0.0
+    },
+    {
+      "part_id": "pb_splice_05",
+      "sheet_index": 1,
+      "x": 500.0,
+      "y": 30.0,
+      "w": 300.0003,
+      "h": 38.1063,
+      "rotation_deg": 298.66
+    },
+    {
+      "part_id": "pb_splice_04",
+      "sheet_index": 1,
+      "x": 820.0,
+      "y": 30.0,
+      "w": 300.0019,
+      "h": 38.1109,
+      "rotation_deg": 307.45
+    },
+    {
+      "part_id": "pb_splice_02",
+      "sheet_index": 1,
+      "x": 1115.0,
+      "y": 30.0,
+      "w": 38.1144,
+      "h": 263.2262,
+      "rotation_deg": 148.4
+    },
+    {
+      "part_id": "pb_splice_06",
+      "sheet_index": 1,
+      "x": 30.0,
+      "y": 30.0,
+      "w": 115.1611,
+      "h": 37.2836,
+      "rotation_deg": 298.66
+    },
+    {
+      "part_id": "pb_splice_01",
+      "sheet_index": 1,
+      "x": 325.0,
+      "y": 75.0,
+      "w": 114.288,
+      "h": 74.7123,
+      "rotation_deg": 270.0
+    },
+    {
+      "part_id": "panels_base_B",
+      "sheet_index": 2,
+      "x": 30.0,
+      "y": 30.0,
+      "w": 726.916,
+      "h": 2007.175,
+      "rotation_deg": 33.88
+    }
+  ]
+}

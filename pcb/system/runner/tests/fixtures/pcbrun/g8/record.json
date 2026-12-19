@@ -1,0 +1,14 @@
+{
+ "kind": "gate_record",
+ "gate": "G8",
+ "title": "electrical budget reproduced from its declared generator; key rows recomputed; circuit binding; limits (SYSTEM_DESIGN 9.1)",
+ "design": "ExampleBoardPCB",
+ "pcbsys": "0.1.0",
+ "status": "FAIL",
+ "reason": "2 FAIL row(s): R14_usb_input_mA (501.1 vs <= 500.0); J2_connector_margin (26.2 vs >= 30.0); also BLOCKED rows ['R09_off_state_uA']; open G8 intent items ['D6b', 'K5', 'D8', 'D14b', 'D16', 'D22', 'D23', 'D26']",
+ "gate_input_id": "1db009f6d24131f5e0f4bbffff358ad1ea7523cea41d3ad25ec7489aff777fa8",
+ "exit_code": 1,
+ "started_at": "2026-09-23T13:15:23-07:00",
+ "finished_at": "2026-09-23T13:15:44-07:00",
+ "_fixture_note": "trimmed copy of ExampleBoardPCB/reports/gates/20250923_131523_G8/record.json (R14 rule tests)"
+}

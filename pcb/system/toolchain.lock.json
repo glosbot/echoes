@@ -1,0 +1,425 @@
+{
+ "schema": "echoes.pcb.toolchain_lock",
+ "lock_version": 2,
+ "written": "release",
+ "writer": "pcb engine release (pins as exercised by the original author)",
+ "state_vocabulary": {
+  "installed": "files present at the recorded path",
+  "runnable": "the recorded version command ran and printed the pinned version",
+  "demo_validated": "used by a passing step of the demo evidence named in demo_validated_by",
+  "validated_by": "per tool: the evidence file that exercised it (demo, testboard, fixture, calibration) or 'install-time tool'"
+ },
+ "demo_validated_by": {
+  "evidence": "CapabilityDemoPCB/results/20250922_205232/evidence.json",
+  "evidence_sha256": "b082c1c129159966f86e31d8e569e3f6de798695074fbd06cf103e499f5d61c3",
+  "summary": "37/37 steps PASS on KiCad 9.0.8 after the circuit venv was rebuilt from the hashed lock (33 capability steps incl. 3 negative fixtures, 1 in-process calibration record, atopile BLOCKED recorded as 2 expected-outcome steps)",
+  "rerun": ".tools\\venvs\\circuit\\Scripts\\python.exe CapabilityDemoPCB\\run_demo.py  (from pcb\\)",
+  "previous": {
+   "evidence": "CapabilityDemoPCB/results/20250922_194716/evidence.json",
+   "evidence_sha256": "b292d51a37aaea7511a5f66fdfc553265fdb1ecad1a5cad13e848cdf819f3453"
+  }
+ },
+ "circuit_authority_decision": {
+  "chosen": "SKiDL 2.3.0 (Python circuit source) + system/pcbsys/boardkit/sch_writer.py (kicad-sch-api 0.5.6) for the readable .kicad_sch; KiCad ERC/netlist/DRC as checks",
+  "rejected": "atopile 0.15.9 / 0.15.8: `ato` and `import pyzig` crash with 0xC000001D STATUS_ILLEGAL_INSTRUCTION on this CPU (native extension in the Windows cp314 wheel). Build, parts selection and auth behaviour could therefore not be evaluated.",
+  "also_rejected": "SKiDL generate_schematic(): overlapping, hard-to-read sheet on run 1, routing exception on run 2 (non-deterministic)",
+  "consequence": "Parts selection is NOT automated by SKiDL: SUPPLIER_PN numbers are explicit fields in the source and must be checked by G2 (check_fab.py)."
+ },
+ "tools": {
+  "kicad": {
+   "version": "9.0.8",
+   "commit": "b09c98053a892ff12d5c4f3c2070ca9bfca20106",
+   "source": "winget KiCad.KiCad 9.0.8 --scope user; installer https://github.com/KiCad/kicad-source-mirror/releases/download/9.0.8/kicad-9.0.8-x86_64.exe",
+   "installer_sha256": "f853f81dd6a90c769c521a35c438c5657fe39aaebe9967c8a74e743540920eb5",
+   "install_dir": "${LOCALAPPDATA}\\Programs\\KiCad\\9.0",
+   "libraries": {
+    "symbols": "${LOCALAPPDATA}\\Programs\\KiCad\\9.0\\share\\kicad\\symbols (224 files)",
+    "footprints": "${LOCALAPPDATA}\\Programs\\KiCad\\9.0\\share\\kicad\\footprints (155 .pretty)",
+    "3dmodels": "${LOCALAPPDATA}\\Programs\\KiCad\\9.0\\share\\kicad\\3dmodels (105 dirs, 4.6 GB)"
+   },
+   "user_config_note": "copied KiCad's template sym-lib-table into %APPDATA%\\kicad\\9.0 (it was missing; kicad-cli sch erc segfaulted, exit 139, without it)",
+   "not_installed": "KiCad 10.x (deliberately; winget default would be 10.0.6)",
+   "state": {
+    "installed": true,
+    "runnable": true,
+    "demo_validated": true
+   },
+   "chosen_reason": "9.0.8 was the newest 9.0.x in winget at install time. 9.0.9 (last 9.0 bug-fix release) exists only as a GitHub release asset; Status: installer downloaded and verified, install NOT yet done because KiCad was open.",
+   "next_pin": {
+    "version": "9.0.9",
+    "commit": "92e7567e8c97db7d713818576838599b8d0779b0",
+    "installer_url": "https://github.com/KiCad/kicad-source-mirror/releases/download/9.0.9/kicad-9.0.9-x86_64.exe",
+    "installer_sha256": "7f1d315c232e43961ab96c5df8bdbb6b7c0324bf2287b1d573e9509f4c4e6132",
+    "downloaded_to": "<REPO>\\pcb\\.tools\\downloads\\kicad-9.0.9-x86_64.exe",
+    "how": "close KiCad + stop pipeline runs, then install_tools.ps1 -KiCadVersion 9.0.9; re-run demo + testboard; then set tools.kicad.* from the new evidence (only an agent that re-ran the demo may do that)",
+    "status": "pending"
+   },
+   "validated_by": [
+    "CapabilityDemoPCB/results/20250922_205232/evidence.json",
+    "TestBoard1LedPCB/results/20250922_205328/evidence.json"
+   ],
+   "headless_config_home": {
+    "KICAD_CONFIG_HOME": "<REPO>\\pcb\\.tools\\kicad_config",
+    "why": "pcbnew python / kicad-cli rewrite <config>/9.0/kicad_common.json (e.g. system.working_dir); headless runs must not touch the user's %APPDATA%\\kicad\\9.0. Seeded with KiCad's template sym-lib-table and fp-lib-table (kicad-cli sch erc segfaults without a sym-lib-table). Verified: with it set, the user kicad_common.json mtime does not change.",
+    "lib_tables": {
+     "echoes_fab (fp)": "<REPO>\\pcb\\system\\libs\\fab\\echoes_fab.pretty",
+     "echoes_fab (sym)": "<REPO>\\pcb\\system\\libs\\fab\\echoes_fab.kicad_sym",
+     "set_by": "system/setup/headless_kicad_config.py (installer step); global tables of the headless config home only"
+    },
+    "env_vars": {
+     "ECHOES_FAB_3D": "<REPO>\\pcb\\system\\libs\\fab\\echoes_fab.3dshapes",
+     "where": "environment.vars in <KICAD_CONFIG_HOME>\\9.0\\kicad_common.json; runners may also export it"
+    }
+   },
+   "gui_prompts": "install_tools.ps1 runs setup/kicad_quiet.py on %APPDATA%\\kicad\\9.0 only while KiCad is closed: data_collection_prompt / update_check_prompt suppressed (not opted in), update checks off, first_run_shown true"
+  },
+  "kicad_cli": {
+   "path": "${LOCALAPPDATA}\\Programs\\KiCad\\9.0\\bin\\kicad-cli.exe",
+   "sha256": "cb73a9a60eba757e3cf3766da4c943dab06ea99e461656b8cea3dc1a302d7816",
+   "version_cmd": "kicad-cli version --format commit",
+   "validated_subcommands": [
+    "sch erc",
+    "sch export pdf",
+    "sch export svg",
+    "sch export netlist --format kicadsexpr",
+    "sch export bom",
+    "pcb drc --schematic-parity --exit-code-violations",
+    "pcb export gerbers",
+    "pcb export drill",
+    "pcb export pos",
+    "pcb export step",
+    "pcb render"
+   ],
+   "state": {
+    "installed": true,
+    "runnable": true,
+    "demo_validated": true
+   },
+   "validated_by": [
+    "CapabilityDemoPCB/results/20250922_205232/evidence.json",
+    "TestBoard1LedPCB/results/20250922_205328/evidence.json"
+   ]
+  },
+  "pcbnew_python": {
+   "path": "${LOCALAPPDATA}\\Programs\\KiCad\\9.0\\bin\\python.exe",
+   "sha256": "29d36a4d8cae001fa7d9194e844ccc5bd2d2578742edba803d553cd43223b18a",
+   "python": "3.11.5 (KiCad-bundled)",
+   "version_cmd": "python.exe -c \"import pcbnew; print(pcbnew.FullVersion())\" -> 9.0.8",
+   "validated_api": [
+    "NewBoard",
+    "LoadBoard",
+    "SaveBoard",
+    "FootprintLoad",
+    "FOOTPRINT.SetFPID/SetPath/Flip(FLIP_DIRECTION_LEFT_RIGHT)/SetOrientationDegrees",
+    "NETINFO_ITEM",
+    "PAD.SetNet",
+    "ExportSpecctraDSN(board, path)",
+    "ImportSpecctraSES(board, path)",
+    "BOARD.GetConnectivity().GetUnconnectedCount(False)"
+   ],
+   "state": {
+    "installed": true,
+    "runnable": true,
+    "demo_validated": true
+   },
+   "validated_by": [
+    "CapabilityDemoPCB/results/20250922_205232/evidence.json",
+    "TestBoard1LedPCB/results/20250922_205328/evidence.json"
+   ]
+  },
+  "uv": {
+   "version": "0.11.28",
+   "path": "<REPO>\\pcb\\.tools\\uv\\uv.exe",
+   "sha256": "533fe4044bc50b05ac89f4d07925597fdb5285369724e8986ecab356818f09ee",
+   "source_zip_sha256": "0a23463216d09c6a72ff80ef5dc5a795f07dc1575cb84d24596c2f124a441b7b",
+   "env": {
+    "UV_PYTHON_INSTALL_DIR": "<REPO>\\pcb\\.tools\\uv-python",
+    "UV_CACHE_DIR": "<REPO>\\pcb\\.tools\\uv-cache",
+    "UV_PYTHON_BIN_DIR": "<REPO>\\pcb\\.tools\\uv-python-bin",
+    "UV_NO_CONFIG": "1",
+    "UV_PYTHON_INSTALL_REGISTRY": "0"
+   },
+   "note": "PlatformIO's uv (.platformio\\penv\\Scripts\\uv) is on PATH and is NOT used",
+   "state": {
+    "installed": true,
+    "runnable": true,
+    "demo_validated": false
+   },
+   "path_rule": "Absolute Windows paths only. A Git-Bash '/c/...' or a relative value makes Windows uv write to C:\\c\\... . install_tools.ps1 refuses UV_* values that start with '/' or resolve outside pcb\\.tools and refuses a repository that lies under C:\\c. An existing C:\\c is left untouched; when C:\\c did not exist before the run, the installer fails if the run creates it. Always run uv from PowerShell (or cygpath -w in Bash).",
+   "powershell_note": "PowerShell 5.1 split an absolute requirements path containing \"<user>\" at the space when passed to uv as a positional argument; the installer passes lock files by relative name from setup/.",
+   "validated_by": "install-time tool (not exercised by the demo)"
+  },
+  "circuit_venv": {
+   "python": "CPython 3.12.13 (uv-managed, venv created with --python 3.12.13; home is the exact 3.12.13 dir)",
+   "path": "<REPO>\\pcb\\.tools\\venvs\\circuit\\Scripts\\python.exe",
+   "requirements": "system/setup/requirements-circuit.txt (top level)",
+   "packages": {
+    "skidl": "2.3.0",
+    "kicad-sch-api": "0.5.6",
+    "pymupdf": "1.26.4",
+    "jsonschema": "4.26.0",
+    "easyeda2kicad": "1.0.1"
+   },
+   "env_required": {
+    "KICAD9_SYMBOL_DIR": "<KiCad>\\share\\kicad\\symbols (SKiDL + sch_wired.py lib parser)"
+   },
+   "known_issues": [
+    "kicad-sch-api 0.5.x get_component_pin_position rotates 90/270 deg symbols the wrong way; sch_wired.py parses the library itself for pin geometry",
+    "kicad-sch-api 0.5.6 embeds DERIVED multi-unit symbols (e.g. Comparator:LM393 extends LM2903) so KiCad ERC warns lib_symbol_mismatch; use the root symbol (LM2903, value LM393). Derived single-unit (XC6206) is clean.",
+    "SKiDL 2.3.0 never finds the global fp-lib-table on Windows (non-f-string in kicad9/lib.py) and prints 5 warnings; footprints are loaded by pcbnew from explicit paths, so this is cosmetic",
+    "SKiDL writes skidl_REPL.erc/.log and <script>.erc/.log/_sklib.py into the cwd, and caches %APPDATA%\\skidl\\lib_pickle_dir (~12 MB)",
+    "SKiDL generate_schematic() is not used (non-deterministic autoplacer); sch_wired.py writes the schematic"
+   ],
+   "state": {
+    "installed": true,
+    "runnable": true,
+    "demo_validated": true
+   },
+   "sha256": "0a864203aee170314ece97beaad6e50e226e76f0a3d73380a93ec472ed74f040",
+   "lock": {
+    "file": "system/setup/requirements-circuit.lock.txt",
+    "sha256": "aed05d132ae7e0426f3110d441a7d5bcfb1f9c36f727dc9d330995e2ab843327",
+    "packages": 94,
+    "install": "uv pip sync --require-hashes --build-constraints build-constraints.txt requirements-circuit.lock.txt"
+   },
+   "build_constraints": {
+    "file": "system/setup/build-constraints.txt",
+    "sha256": "d0513571274647fe28b7a2c9e47b896d7fcef9f84ed2fc72f835ab110cc70fea"
+   },
+   "validated_by": [
+    "CapabilityDemoPCB/results/20250922_205232/evidence.json",
+    "TestBoard1LedPCB/results/20250922_205328/evidence.json",
+    "system/pcbsys/tests/fixtures/multiunit_lm393/results/20250922_205504/evidence.json"
+   ]
+  },
+  "java_for_freerouting": {
+   "version": "Temurin JRE 25.0.4.1+1",
+   "path": "<REPO>\\pcb\\.tools\\jre\\jdk-25.0.4.1+1-jre\\bin\\java.exe",
+   "sha256": "5808527e3dfc4eb285c7664ba356bc267055ef906e83ed4660d9f7976da7349b",
+   "source_zip_sha256": "4c95451cea98556def2c54f7782933f52a26d4a36bd85e1d59f0364464828b07",
+   "why": "freerouting-2.4.1.jar is class-file version 69 (Java 25); system Temurin 21.0.4 cannot load it. System Java 17/21 left untouched.",
+   "state": {
+    "installed": true,
+    "runnable": true,
+    "demo_validated": true
+   },
+   "validated_by": [
+    "CapabilityDemoPCB/results/20250922_205232/evidence.json",
+    "TestBoard1LedPCB/results/20250922_205328/evidence.json"
+   ]
+  },
+  "freerouting": {
+   "version": "2.4.1",
+   "path": "<REPO>\\pcb\\.tools\\freerouting\\freerouting-2.4.1.jar",
+   "sha256": "251101c3eeac22d7e7dfcf6796603279e5d1000283eb82d8f093780f7afc6aa9",
+   "source": "https://github.com/freerouting/freerouting/releases/download/v2.4.1/freerouting-2.4.1.jar (sha256 equals the release asset digest)",
+   "invocation": "java.exe -jar freerouting-2.4.1.jar -de in.dsn -do out.ses -mp 20 -mt 1 --gui.enabled=false --profile.allow_telemetry=false --usage_and_diagnostic_data.disable_analytics=true",
+   "side_effects": [
+    "writes %APPDATA%\\freerouting\\freerouting.json (persisted defaults still show allow_telemetry=true; the CLI overrides are per-run)",
+    "logs to %LOCALAPPDATA%\\freerouting\\logs",
+    "attempts an HTTP version check at start (failed offline here, non-fatal)"
+   ],
+   "state": {
+    "installed": true,
+    "runnable": true,
+    "demo_validated": true
+   },
+   "validated_by": [
+    "CapabilityDemoPCB/results/20250922_205232/evidence.json",
+    "TestBoard1LedPCB/results/20250922_205328/evidence.json"
+   ]
+  },
+  "fabrication_export": {
+   "chosen": "kicad-cli gerbers/drill/pos + system/pcbsys/boardkit/fab_export.py (BOM/CPL with set-equality and CPL-vs-CAD checks) as the gate path; Fabrication Toolkit CLI run beside it as a cross-check",
+   "fabrication_toolkit_plugin": {
+    "version": "5.3.1",
+    "zip_sha256": "80b05531c887cca4c7d801c6613e3fdbe17ae5ec8b802e87a6d16c3b9a0f4c45",
+    "source": "https://github.com/bennymeg/Fabrication-Toolkit/releases/download/5.3.1/Fabrication-Toolkit-5.3.1.zip",
+    "installed_to": "${REPO}\\pcb\\.tools\\fabtoolkit\\plugins\\fabrication_toolkit (repo-local; the KiCad GUI plugin folder ${DOCUMENTS}\\KiCad\\9.0\\scripting\\plugins\\fabrication_toolkit only with the installer switch -ConfigureUserKiCad)",
+    "cli_py_sha256": "dfed12557d348fde5cf3e1211a1c1c0e25d2b3d03671913045999d2601b29715",
+    "headless": "yes: cd <...>\\scripting\\plugins; <KiCad>\\bin\\python.exe -m fabrication_toolkit.cli -p <board> -nI -> <board dir>\\production\\{<title>_<rev>.zip, bom.csv, positions.csv, designators.csv, netlist.ipc}",
+    "caveats": [
+     "errors are only logged (exit 0); the runner checks production/ exists and 'Error' is absent",
+     "-nB/--noBackup is inverted in 5.3.1 (passing it CREATES backups); do not pass it",
+     "--autoTranslate must not be combined with pcbsys rotations.json"
+    ]
+   },
+   "open": "per-part fab rotation correction table (G6) not implemented; CPL rotation is KiCad's",
+   "state": {
+    "installed": true,
+    "runnable": true,
+    "demo_validated": true
+   },
+   "validated_by": [
+    "CapabilityDemoPCB/results/20250922_205232/evidence.json",
+    "TestBoard1LedPCB/results/20250922_205328/evidence.json"
+   ]
+  },
+  "atopile": {
+   "version": "0.15.9 (0.15.8 also probed)",
+   "requires_python": ">=3.14,<3.15",
+   "path": "<REPO>\\pcb\\.tools\\venvs\\atopile\\Scripts\\ato.exe",
+   "python": "CPython 3.14.6 (uv-managed)",
+   "result": "ato --version and `import pyzig` / `import pyzig_sexp` exit 0xC000001D (STATUS_ILLEGAL_INSTRUCTION) on the author's CPU; same for 0.15.8",
+   "state": {
+    "installed": true,
+    "runnable": false,
+    "demo_validated": false
+   }
+  },
+  "step_reader": {
+   "version": "cadquery-ocp 7.8.1.1.post1 (OpenCASCADE 7.8.1) + vtk 9.3.1, numpy 2.5.3 (deps as resolved by uv)",
+   "path": "<REPO>\\pcb\\.tools\\venvs\\step\\Scripts\\python.exe",
+   "sha256": "0a864203aee170314ece97beaad6e50e226e76f0a3d73380a93ec472ed74f040",
+   "python": "CPython 3.12.13 (uv-managed, isolated venv pcb/.tools/venvs/step)",
+   "install": "install_tools.ps1: uv venv --python 3.12.13 .tools\\venvs\\step; uv pip sync --require-hashes requirements-step.lock.txt (cadquery-ocp 7.8.1.1.post1, vtk 9.3.1, numpy 2.5.3, 13 packages).",
+   "installed_by": "pcbsys",
+   "state": {
+    "installed": true,
+    "runnable": true,
+    "demo_validated": true
+   },
+   "lock": {
+    "file": "system/setup/requirements-step.lock.txt",
+    "sha256": "39693b0f9506baad0fac47716946aab330134a408332e6592f4e6817dcfe3f18",
+    "packages": 13
+   },
+   "validated_by": [
+    "system/calibration/20250922_200233_step_z.json (calibration)",
+    "TestBoard1LedPCB/results/20250922_205328/evidence.json"
+   ]
+  },
+  "pcbsys_venv": {
+   "python": "CPython 3.12.13 (uv-managed)",
+   "path": "<REPO>\\pcb\\.tools\\venvs\\pcbsys\\Scripts\\python.exe",
+   "sha256": "0a864203aee170314ece97beaad6e50e226e76f0a3d73380a93ec472ed74f040",
+   "purpose": "pcbsys driver + checkers (replaces the unpinned global Python 3.11.0); run `python -m pcbsys ...` and pytest with this interpreter",
+   "lock": {
+    "file": "system/setup/requirements-pcbsys.lock.txt",
+    "sha256": "7778bc76b15a8d57942a4c303a899c92e11c8ce7491d18483cc321aad1a0a5f4",
+    "packages": 12
+   },
+   "packages": {
+    "jsonschema": "4.26.0",
+    "pytest": "9.1.1"
+   },
+   "validated_by": "installer import check only; pcbsys has not been run on it yet (pipeline owner switches)",
+   "state": {
+    "installed": true,
+    "runnable": true,
+    "demo_validated": false
+   }
+  },
+  "easyeda2kicad": {
+   "version": "1.0.1",
+   "where": "circuit venv (pinned + hashed in requirements-circuit.lock.txt)",
+   "use": "TestBoard1LedPCB/lib/fetch_lib.py: SUPPLIER_PN/EasyEDA footprint + STEP for parts KiCad's library lacks; network, run by hand; outputs hashed in lib/provenance.json",
+   "validated_by": [
+    {
+     "path": "system/libs/fab/manifest.json",
+     "sha256": "6626e0893f52bc309c4d44bf7d9bb32a16c9dcb6da07501d2c95f4125777b2e0",
+     "what": "pcbsys lib-import (fab parts into system/libs/fab)"
+    },
+    "TestBoard1LedPCB/results/20250922_205328/evidence.json"
+   ],
+   "state": {
+    "installed": true,
+    "runnable": true,
+    "demo_validated": true
+   },
+   "sha256": {
+    "easyeda2kicad-1.0.1-py3-none-any.whl": "b5a460650c5dd0af35a70658f433f63355fdbdf2c2b9e3bc411bc11ea98d06ed",
+    "easyeda2kicad-1.0.1.tar.gz": "122a48fafa3b918e730185c973dd342183928b8a0dbe24436d13d58b90290e84"
+   },
+   "pinned_in": "system/setup/requirements-circuit.txt + requirements-circuit.lock.txt (--require-hashes)"
+  }
+ },
+ "g0_items_open": [],
+ "g0_items_closed": [
+  {
+   "item": "D8 board-top Z: coarse STEP reader sees surfaces at z = -0.046, 0.0, 1.51 mm for a 1.6 mm default stackup; XY frame proven (bbox == CAD outline), Z interpretation needs a qualified OCC reader before G10",
+   "closed_by": "pcbsys step-cal: OCP reader, 4-layer boards t=1.0/1.2/1.6/2.0; top pad face z=t-0.05, bottom pad face z=-0.04, dielectric 0..t-0.09 (residual -0.01)",
+   "evidence": {
+    "path": "system/calibration/20250922_200233_step_z.json",
+    "sha256": "d73c327f8103eedf6790340f8cd4d8f40a24b4da40fa5cbd15486f493ef7a999"
+   }
+  },
+  {
+   "item": "demo board is 2-layer with a demo-local .kicad_dru; the 4-layer fab_4l_std_1oz_v1 profile file (pcbsys-owned) is not exercised",
+   "closed_by": "fab_rules/fab_4l_std_1oz_v1.kicad_dru written; kicad-cli DRC on a 4-layer board: 0.20 track clean, 0.10 track -> track_width violation",
+   "evidence": {
+    "path": "system/calibration/20250922_200329_rules_fab_4l_std_1oz_v1.json",
+    "sha256": "a25293b33311cc6348014997ce0306c53b3cdfc8a2f43f73d5b877392ef0f851"
+   }
+  },
+  {
+   "item": "fab capabilities page not re-read at this G0 (no network fetch was made for it)",
+   "closed_by": "page re-read (HTTP GET); capture your own snapshot and cite it in profiles.json",
+   "evidence": {
+    "path": "system/fab_rules/profiles.json",
+    "sha256": "40775a020feee9becc667d2f6711fd93a55b6ee1cfb8f5ad00989b48569dae25"
+   }
+  },
+  {
+   "item": "no pcbsys preflight yet; this lock is written by hand from the demo evidence",
+   "closed_by": "pcbsys hooks.verify_lock (python -m pcbsys tools / G0 checker) compares configured paths, executable sha256 and KiCad commit against this lock",
+   "evidence": {
+    "path": "system/calibration/20250922_200632_lock_verify.json",
+    "sha256": "d8b6ec55524a95e62ceb819c4bc306fcf64bb4f7988497709ec64cdb4fde4e02"
+   }
+  },
+  {
+   "item": "constrained routing round trip (SYSTEM_DESIGN 9.2): locked, pre-routed critical copper survives DSN -> Freerouting -> SES",
+   "closed_by": "pcbsys constrained-route calibration on a 4-layer fixture",
+   "evidence": {
+    "path": "system/calibration/20250922_204013_constrained_route_4l.json",
+    "sha256": "7aa6a9aa4d9c5af7308cddfcf5fc00e721a8b681d6743b7489ca8d078896ea6b"
+   }
+  }
+ ],
+ "testboard_validated_by": {
+  "evidence": "TestBoard1LedPCB/results/20250922_205328/evidence.json",
+  "evidence_sha256": "6cbb13aa5817b0556400b927971e2ffbe88d38a64936363c81729f256d03fff1",
+  "summary": "testboard_1led 41/41 steps PASS on KiCad 9.0.8: wired schematic ERC 0, source==schematic==board, Freerouting round trip 0 unconnected, DRC 0 errors + negative, gerber zip, fab BOM/CPL, Fabrication Toolkit CLI, STEP (OCP) geometry, renders",
+  "rerun": ".tools\\venvs\\circuit\\Scripts\\python.exe TestBoard1LedPCB\\build.py"
+ },
+ "fixtures_validated_by": {
+  "multiunit_lm393": {
+   "evidence": "system/pcbsys/tests/fixtures/multiunit_lm393/results/20250922_205504/evidence.json",
+   "evidence_sha256": "2dc88fb6b1adf47cb8472a11f503183d107a348dc4b968fccd956f876c0827d6",
+   "summary": "3-unit LM2903/LM393 placed and wired by sch_wired.py: ERC 0, netlist == source"
+  }
+ },
+ "amendments": [],
+ "portable_paths": {
+  "why": "tools.*.path values are the absolute paths of the machine that wrote this lock (pcbsys verify_lock compares them). On another machine/user/repo location they differ; resolve these templates instead. install_tools.ps1 writes the resolved values for the current machine to <REPO>\\pcb\\.tools\\paths.json.",
+  "vars": {
+   "REPO": "git top-level of the Echoes checkout",
+   "LOCALAPPDATA": "%LOCALAPPDATA%",
+   "APPDATA": "%APPDATA%",
+   "DOCUMENTS": "[Environment]::GetFolderPath('MyDocuments')"
+  },
+  "kicad_cli": "${LOCALAPPDATA}\\Programs\\KiCad\\9.0\\bin\\kicad-cli.exe",
+  "pcbnew_python": "${LOCALAPPDATA}\\Programs\\KiCad\\9.0\\bin\\python.exe",
+  "kicad_config_home": "${REPO}\\pcb\\.tools\\kicad_config",
+  "echoes_fab_3d": "${REPO}\\pcb\\system\\libs\\fab\\echoes_fab.3dshapes",
+  "uv": "${REPO}\\pcb\\.tools\\uv\\uv.exe",
+  "UV_PYTHON_INSTALL_DIR": "${REPO}\\pcb\\.tools\\uv-python",
+  "UV_CACHE_DIR": "${REPO}\\pcb\\.tools\\uv-cache",
+  "UV_PYTHON_BIN_DIR": "${REPO}\\pcb\\.tools\\uv-python-bin",
+  "java": "${REPO}\\pcb\\.tools\\jre\\jdk-25.0.4.1+1-jre\\bin\\java.exe",
+  "freerouting_jar": "${REPO}\\pcb\\.tools\\freerouting\\freerouting-2.4.1.jar",
+  "circuit_python": "${REPO}\\pcb\\.tools\\venvs\\circuit\\Scripts\\python.exe",
+  "step_python": "${REPO}\\pcb\\.tools\\venvs\\step\\Scripts\\python.exe",
+  "pcbsys_python": "${REPO}\\pcb\\.tools\\venvs\\pcbsys\\Scripts\\python.exe",
+  "fabrication_toolkit": "${REPO}\\pcb\\.tools\\fabtoolkit\\plugins\\fabrication_toolkit",
+  "open_issue": "pcbsys hooks.verify_lock compares absolute tools.*.path; for a fresh machine it must resolve portable_paths (or read .tools\\paths.json) and keep comparing sha256/commit. Owner: pcbsys."
+ },
+ "installer": {
+  "file": "system/setup/install_tools.ps1",
+  "self_test": "testboard_1led build --selftest + pcbsys G0; run it on your machine to produce your own result",
+  "selftest_evidence": "TestBoard1LedPCB/results/20250922_210040/evidence.json"
+ },
+ "g0_items_closed_path_base": "pcb/ (evidence paths are relative to the pcb directory)",
+ "release_note": "Evidence paths below (results/<stamp>/evidence.json, calibration/*.json) name result files written by the original author's runs on one Windows machine. They are NOT shipped. Re-run the capability demo, the test board and the calibrations on your machine and let your install write its own evidence (pcb/README.md). Until then G0 reports NOT_RUN / BLOCKED, never PASS."
+}

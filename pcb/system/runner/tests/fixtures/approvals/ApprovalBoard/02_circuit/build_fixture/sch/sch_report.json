@@ -1,0 +1,45 @@
+{
+ "project": "ApprovalBoard",
+ "checks": {
+  "pass": true
+ },
+ "sheets": [
+  {
+   "name": "USB input",
+   "file": "sheets/01_usb_input.kicad_sch",
+   "page": 2,
+   "hier_labels": [
+    "USB_DP",
+    "VBUS"
+   ],
+   "global_labels": [
+    "CC1"
+   ]
+  },
+  {
+   "name": "Charger",
+   "file": "sheets/02_charger.kicad_sch",
+   "page": 3,
+   "hier_labels": [
+    "EN",
+    "VBUS"
+   ],
+   "global_labels": [
+    "ISET"
+   ]
+  },
+  {
+   "name": "Charge temperature window",
+   "file": "sheets/03_charge_temp_window.kicad_sch",
+   "page": 4,
+   "hier_labels": [
+    "EN",
+    "USB_DP",
+    "VBUS"
+   ],
+   "global_labels": [
+    "NTC"
+   ]
+  }
+ ]
+}

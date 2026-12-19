@@ -1,0 +1,14 @@
+{
+  "schema_id": "echoes.pcb.flow",
+  "schema_version": "1.0.0",
+  "name": "hier_flow_fixture",
+  "note": "pcbsys test fixture (tests/test_flow_route.py): the 2-sheet sch_hier fixture (../sch_hier_fixture.py) as a flow: hierarchical schematic project (root + sheets/ + lib tables), board from KiCad's netlist of the hierarchy with symbol paths for schematic parity, a GND pour on B.Cu so the post-SES refill has something to refill, route settings from this file.",
+  "root": ".",
+  "circuit": {"script": "../sch_hier_fixture.py", "args": ["{out}"], "netlist": "fixture.net",
+              "schematic": "fixture.kicad_sch", "source_manifest": "source_manifest.json"},
+  "layout": {"script": "place_hier.py", "args": ["{sch_net}", "{board}", "{out}/placement.json", "{fp_dir}"],
+             "board": "fixture.kicad_pcb"},
+  "rules": {"rule_file": "hier_flow.kicad_dru"},
+  "route": {"timeout_s": 600, "passes": 12, "note": "fixture values, distinct from the defaults (900 s, 20 passes)"},
+  "bom_fields": "Reference,Value,Footprint,SUPPLIER_PN,${QUANTITY}"
+}

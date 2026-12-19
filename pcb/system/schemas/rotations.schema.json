@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://echoes.local/pcb/system/schemas/rotations.schema.json",
+  "title": "the fab CPL rotation/offset corrections (fab_rules/rotations.json)",
+  "description": "Per (supplier_pn, footprint) correction from the KiCad placement to the fab CPL. Only status VERIFIED entries are applied; a VERIFIED entry must carry evidence (the fab assembly preview or vendor orientation image, date, verifier). A boolean or a bare number is not an entry. Lines without a VERIFIED entry are NOT_VERIFIED and keep G6 from passing.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_id", "schema_version", "convention", "entries"],
+  "properties": {
+    "schema_id": {"const": "echoes.pcb.cpl_rotations"},
+    "schema_version": {"const": "1.0.0"},
+    "convention": {"type": "string", "minLength": 1},
+    "entries": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["supplier_pn", "footprint", "status", "rotation_offset_deg", "offset_xy_mm", "evidence"],
+        "properties": {
+          "supplier_pn": {"type": "string", "minLength": 1, "pattern": "^\\S+$", "description": "Your parts supplier's catalogue number, exactly as in the BOM."},
+          "footprint": {"type": "string", "minLength": 1, "description": "KiCad footprint name without library prefix, exactly as in the CPL/pos file."},
+          "status": {"enum": ["VERIFIED", "NOT_VERIFIED"]},
+          "rotation_offset_deg": {"type": ["number", "null"], "description": "Added to the KiCad rotation (degrees, CCW positive, fab convention). Applied identically on both sides unless rotation_offset_bottom_deg is given."},
+          "rotation_offset_bottom_deg": {"type": ["number", "null"]},
+          "offset_xy_mm": {"type": ["array", "null"], "items": {"type": "number"}, "minItems": 2, "maxItems": 2, "description": "Centroid offset in the part frame (before rotation), mm."},
+          "evidence": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["source", "verified_at", "verified_by"],
+            "properties": {
+              "source": {"type": ["string", "null"], "description": "the fab preview screenshot path (repo-relative) or vendor orientation image URL."},
+              "source_sha256": {"type": ["string", "null"], "pattern": "^[0-9a-f]{64}$"},
+              "verified_at": {"type": ["string", "null"], "format": "date"},
+              "verified_by": {"type": ["string", "null"]},
+              "note": {"type": "string"}
+            }
+          }
+        },
+        "allOf": [{
+          "if": {"properties": {"status": {"const": "VERIFIED"}}},
+          "then": {"properties": {
+            "rotation_offset_deg": {"type": "number"},
+            "offset_xy_mm": {"type": "array"},
+            "evidence": {"properties": {"source": {"type": "string", "minLength": 1},
+                                        "verified_at": {"type": "string"},
+                                        "verified_by": {"type": "string", "minLength": 1}}}}}
+        }]
+      }
+    }
+  }
+}

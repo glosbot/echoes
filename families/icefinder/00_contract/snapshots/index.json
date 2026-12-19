@@ -1,0 +1,15 @@
+{
+ "params": {},
+ "pcb": {
+  "path": "snapshots/pcbplaced_ae96433d9950.json",
+  "sha256": "ae96433d99504df811ee1f5af9e85b1dc724a54425ecc4803eec38c03313b0e1"
+ },
+ "plan": {
+  "path": "snapshots/plan_b52f52615ef9.json",
+  "sha256": "b52f52615ef978af0c3e3e620f316139ae4b1e2155c07ff4e87c17df50aa180f"
+ },
+ "plan03": {
+  "path": "snapshots/plan03_8f4c83b213d4.json",
+  "sha256": "8f4c83b213d473d6540184ef62807a9585462d20f91e5a37594f1e28cf96849c"
+ }
+}

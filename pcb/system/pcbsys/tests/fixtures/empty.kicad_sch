@@ -1,0 +1,15 @@
+(kicad_sch
+	(version 20250114)
+	(generator "pcbsys_test")
+	(generator_version "9.0")
+	(uuid "5b2d1c7e-0000-4000-8000-000000000001")
+	(paper "A4")
+	(lib_symbols)
+	(text "pcbsys hook test"
+		(exclude_from_sim no)
+		(at 50 50 0)
+		(effects (font (size 1.27 1.27)))
+		(uuid "5b2d1c7e-0000-4000-8000-000000000002")
+	)
+	(sheet_instances (path "/" (page "1")))
+)

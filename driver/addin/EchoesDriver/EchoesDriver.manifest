@@ -1,0 +1,14 @@
+{
+	"autodeskProduct":	"Fusion",
+	"type":	"addin",
+	"id":	"b6d1f3c2-6f0e-4c59-9a58-5b1d3f7e2a10",
+	"author":	"Echoes authors",
+	"description":	{
+		"":	"Echoes Driver: design in code, let agents build and verify the geometry"
+	},
+	"version":	"0.1.0",
+	"runOnStartup":	true,
+	"supportedOS":	"windows|mac",
+	"editEnabled":	true,
+	"iconFilename":	"EchoesDriver.svg"
+}
